@@ -37,7 +37,7 @@
 | Edición desde la UI | Editar un anuncio propio | Cambio visible | Correcto; título actualizado en el detalle |
 | Eliminación desde la UI | Eliminar con confirmación | Anuncio eliminado | Correcto; anuncio retirado tras confirmar |
 | Cámara de Capacitor | Hacer una foto desde crear/editar | Imagen adjunta | Correcto; permiso denegado con aviso y fallback, y captura real subida con el anuncio |
-| Cerrar sesión | Pulsar la acción de logout | Sesión eliminada | Correcto; regreso al login |
+| Cerrar sesión | Pulsar la acción de logout | Sesión eliminada | Correcto; regreso al login sin recargar |
 | Push real | Activar notificaciones y provocar un evento | Aviso recibido | Correcto; suscripción creada, “Nuevo favorito” recibido y baja al cerrar sesión |
 | Instalación PWA | Instalar la PWA en Chrome | App instalada | Correcto; Chrome mostró “Se ha instalado correctamente” |
 | Offline PWA | Recargar la PWA sin red | App servida por el service worker y aviso de sin conexión | Correcto; aviso visible y recarga offline correcta |
@@ -52,7 +52,7 @@
 | Consultar detalle | Identificador del anuncio | Detalle correcto | Correcto | `docs/evidencias/detalle.png`, `recorrido.mp4` |
 | Editar | Campo modificado | Cambio visible | Correcto | `recorrido.mp4` |
 | Eliminar | Identificador y confirmación | Anuncio eliminado | Correcto | `recorrido.mp4` |
-| Cerrar sesión | Acción de logout | Sesión eliminada | Correcto | `recorrido.mp4` |
+| Cerrar sesión | Acción de logout | Sesión eliminada | Correcto; regreso al login sin recargar | `recorrido.mp4` |
 
 ## 4. PWA
 

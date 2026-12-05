@@ -1,4 +1,3 @@
-import { useIonRouter } from '@ionic/vue'
 import { useSessionStore } from '../stores/session'
 import { useAnunciosStore } from '../stores/anuncios'
 import { useFavoritosStore } from '../stores/favoritos'
@@ -9,7 +8,6 @@ import { useValoracionesStore } from '../stores/valoraciones'
 import { useNotificacionesStore } from '../stores/notificaciones'
 
 export function useLogout() {
-  const ionRouter = useIonRouter()
   const session = useSessionStore()
   const anuncios = useAnunciosStore()
   const favoritos = useFavoritosStore()
@@ -31,6 +29,6 @@ export function useLogout() {
     perfilPublico.sincronizarSesion(version)
     mensajes.sincronizarSesion(version)
     valoraciones.sincronizarSesion(version)
-    ionRouter.push('/login', 'root', 'replace')
+    window.location.replace('/login')
   }
 }
