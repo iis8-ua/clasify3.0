@@ -34,6 +34,7 @@
 - [ ] T006 Implementar `stores/anuncios.js` con listado, filtros, detalle y estados en `frontend-ionic/src/stores/anuncios.js`.
 - [ ] T007 Implementar `stores/categorias.js` y el mapa `id → nombre` en `frontend-ionic/src/stores/categorias.js`.
 - [ ] T008 Crear `frontend-ionic/src/components/catalog/AnuncioCard.vue` y los componentes comunes de precio, fecha e imagen.
+- [ ] T009 Crear `frontend-ionic/src/components/common/PriceText.vue`, `frontend-ionic/src/components/common/DateText.vue` y `frontend-ionic/src/components/common/ImageWithFallback.vue`.
 
 ## Phase 3: User Story 1 - Explorar el listado de anuncios (Priority: P1)
 
@@ -43,13 +44,14 @@
 
 ### Tests for User Story 1
 
-- [ ] T009 [P] [US1] Crear `frontend-ionic/tests/catalog/catalogList.spec.js` y `pagination.spec.js`.
+- [ ] T010 [P] [US1] Crear `frontend-ionic/tests/catalog/catalogList.spec.js` y `pagination.spec.js`.
+- [ ] T011 [P] [US1] Crear `frontend-ionic/tests/catalog/anunciosService.spec.js` y `frontend-ionic/tests/catalog/anunciosStore.spec.js`.
 
 ### Implementation for User Story 1
 
-- [ ] T010 [US1] Implementar `frontend-ionic/src/pages/AnunciosListadoPage.vue` con `ion-list` y `ion-refresher`.
-- [ ] T011 [US1] Implementar `frontend-ionic/src/components/catalog/AnuncioCard.vue` con título, precio, imagen, estado y fecha.
-- [ ] T012 [US1] Conectar el estado del store con carga, vacío, error y actualización tras operaciones en `frontend-ionic/src/stores/anuncios.js`.
+- [ ] T012 [US1] Implementar `frontend-ionic/src/pages/AnunciosListadoPage.vue` con `ion-list` y `ion-refresher`.
+- [ ] T013 [US1] Implementar `frontend-ionic/src/components/catalog/AnuncioCard.vue` con título, precio, imagen, estado y fecha.
+- [ ] T014 [US1] Conectar el estado del store con carga, vacío, error y actualización tras operaciones en `frontend-ionic/src/stores/anuncios.js`.
 
 
 ## Phase 4: User Story 2 - Consultar el detalle de un anuncio (Priority: P1)
@@ -60,13 +62,14 @@
 
 ### Tests for User Story 2
 
-- [ ] T013 [P] [US2] Crear `frontend-ionic/tests/catalog/catalogDetail.spec.js`.
+- [ ] T015 [P] [US2] Crear `frontend-ionic/tests/catalog/catalogDetail.spec.js`.
 
 ### Implementation for User Story 2
 
-- [ ] T014 [US2] Implementar `frontend-ionic/src/pages/AnuncioDetallePage.vue` con datos, autor, categoría y favoritos.
-- [ ] T015 [US2] Mostrar acciones de autor solo si `id_autor` coincide con la sesión en `frontend-ionic/src/pages/AnuncioDetallePage.vue`.
-- [ ] T016 [US2] Implementar compartir y las secciones de relacionados y “Más de este vendedor” en `frontend-ionic/src/pages/AnuncioDetallePage.vue`.
+- [ ] T016 [US2] Implementar `frontend-ionic/src/pages/AnuncioDetallePage.vue` con datos, autor, categoría y favoritos.
+- [ ] T017 [US2] Mostrar acciones de autor solo si `id_autor` coincide con la sesión en `frontend-ionic/src/pages/AnuncioDetallePage.vue`.
+- [ ] T018 [US2] Implementar compartir y las secciones de relacionados y “Más de este vendedor” en `frontend-ionic/src/pages/AnuncioDetallePage.vue`.
+- [ ] T019 [US2] Crear `frontend-ionic/src/components/catalog/CompartirAnuncio.vue` y `frontend-ionic/src/components/catalog/AnunciosRelacionados.vue`.
 
 
 ## Phase 5: User Story 3 - Buscar y filtrar anuncios (Priority: P2)
@@ -77,13 +80,13 @@
 
 ### Tests for User Story 3
 
-- [ ] T017 [P] [US3] Crear `frontend-ionic/tests/catalog/catalogFilters.spec.js`.
+- [ ] T020 [P] [US3] Crear `frontend-ionic/tests/catalog/catalogFilters.spec.js`.
 
 ### Implementation for User Story 3
 
-- [ ] T018 [US3] Implementar `frontend-ionic/src/components/catalog/FiltrosModal.vue` con búsqueda y filtros.
-- [ ] T019 [US3] Conectar los filtros con el store y el reinicio a la página 1 en `frontend-ionic/src/stores/anuncios.js`.
-- [ ] T020 [US3] Añadir la indicación de filtros activos y el estado vacío específico en `frontend-ionic/src/components/catalog/FiltrosModal.vue`.
+- [ ] T021 [US3] Implementar `frontend-ionic/src/components/catalog/FiltrosModal.vue` con búsqueda y filtros.
+- [ ] T022 [US3] Conectar los filtros con el store y el reinicio a la página 1 en `frontend-ionic/src/stores/anuncios.js`.
+- [ ] T023 [US3] Añadir la indicación de filtros activos y el estado vacío específico en `frontend-ionic/src/components/catalog/FiltrosModal.vue`.
 
 
 ## Phase 6: User Story 4 - Recorrer todas las páginas (Priority: P2)
@@ -94,20 +97,20 @@
 
 ### Tests for User Story 4
 
-- [ ] T021 [P] [US4] Crear `frontend-ionic/tests/catalog/pagination.spec.js` y `catalogPageError.spec.js`.
+- [ ] T024 [P] [US4] Crear `frontend-ionic/tests/catalog/pagination.spec.js` y `catalogPageError.spec.js`.
 
 ### Implementation for User Story 4
 
-- [ ] T022 [US4] Implementar `frontend-ionic/src/composables/usePaginacionMovil.js` con carga acumulativa y fin de listado.
-- [ ] T023 [US4] Conectar `ion-infinite-scroll` y el error de página adicional en `AnunciosListadoPage.vue` en `frontend-ionic/src/pages/AnunciosListadoPage.vue`.
-- [ ] T024 [US4] Conservar filtros, orden y posición al volver desde el detalle en `frontend-ionic/src/pages/AnuncioDetallePage.vue`.
+- [ ] T025 [US4] Implementar `frontend-ionic/src/composables/usePaginacionMovil.js` con carga acumulativa y fin de listado.
+- [ ] T026 [US4] Conectar `ion-infinite-scroll` y el error de página adicional en `AnunciosListadoPage.vue` en `frontend-ionic/src/pages/AnunciosListadoPage.vue`.
+- [ ] T027 [US4] Conservar filtros, orden y posición al volver desde el detalle en `frontend-ionic/src/pages/AnuncioDetallePage.vue`.
 
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T025 Revisar accesibilidad de listado, detalle y filtros en `frontend-ionic/src/pages/AnuncioDetallePage.vue`.
-- [ ] T026 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/tests/integracion/backendReal.spec.js`.
-- [ ] T027 Actualizar `README.md` y `docs/validacion-p5.md` con las comprobaciones del catálogo.
+- [ ] T028 Revisar accesibilidad de listado, detalle y filtros en `frontend-ionic/src/pages/AnuncioDetallePage.vue`.
+- [ ] T029 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
+- [ ] T030 Actualizar `README.md` y `docs/validacion-p5.md` con las comprobaciones del catálogo.
 
 ## Dependencies & Execution Order
 
