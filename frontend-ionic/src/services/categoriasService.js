@@ -1,1 +1,1 @@
-export { categoriasService } from '../../../shared/api/categoriasService.js'
+export { categoriasService } from '../shared/api/categoriasService.js'

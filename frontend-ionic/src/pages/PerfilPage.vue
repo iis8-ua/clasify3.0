@@ -81,8 +81,8 @@
             <ion-infinite-scroll :disabled="!hayMasAnuncios" @ion-infinite="cargarMasAnuncios">
               <ion-infinite-scroll-content loading-text="Cargando más anuncios…" />
             </ion-infinite-scroll>
-            <ion-button v-if="estadoAnuncios === 'empty'" expand="block" @click="crearAnuncio">Publicar un anuncio</ion-button>
           </StatePanel>
+          <ion-button v-if="estadoAnuncios === 'empty'" expand="block" @click="crearAnuncio">Publicar un anuncio</ion-button>
         </div>
       </StatePanel>
     </ion-content>

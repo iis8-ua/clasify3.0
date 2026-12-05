@@ -1,1 +1,1 @@
-export { configurarHttp, http } from '../../../shared/api/http.js'
+export { configurarHttp, http } from '../shared/api/http.js'

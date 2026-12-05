@@ -1,1 +1,1 @@
-export { anunciosService } from '../../../shared/api/anunciosService.js'
+export { anunciosService } from '../shared/api/anunciosService.js'

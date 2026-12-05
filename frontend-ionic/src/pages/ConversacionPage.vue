@@ -40,6 +40,7 @@
         </div>
       </ion-toolbar>
     </ion-footer>
+    <ion-toast :is-open="toast.abierto" :message="toast.mensaje" :duration="2200" @did-dismiss="toast.abierto = false" />
   </ion-page>
 </template>
 
@@ -132,7 +133,7 @@ async function enviar() {
 
 async function desplazarAlFinal() {
   await nextTick()
-  contenido.value?.$el?.querySelector('ion-content')?.scrollToBottom?.(300)
+  contenido.value?.scrollToBottom?.(300)
 }
 
 function formatearFecha(valor) {

@@ -7,4 +7,4 @@ export {
   normalizarErrorHttp,
   normalizarErrorConexion,
   normalizarError
-} from '../../../shared/api/errors.js'
+} from '../shared/api/errors.js'
