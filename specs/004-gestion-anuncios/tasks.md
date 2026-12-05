@@ -44,12 +44,13 @@
 ### Tests for User Story 1
 
 - [ ] T009 [P] [US1] Crear `frontend-ionic/tests/gestion/anuncioForm.spec.js` con válido e inválido.
+- [ ] T010 [P] [US1] Crear `frontend-ionic/tests/gestion/anunciosService.spec.js` con las operaciones de gestión.
 
 ### Implementation for User Story 1
 
-- [ ] T010 [US1] Implementar `frontend-ionic/src/pages/AnuncioCrearPage.vue` y el formulario de creación.
-- [ ] T011 [US1] Enviar `FormData` cuando hay imagen y JSON cuando no la hay en `frontend-ionic/src/components/anuncios/AnuncioForm.vue`.
-- [ ] T012 [US1] Tras crear, mostrar toast, abrir el detalle y actualizar el listado en `frontend-ionic/src/pages/AnuncioCrearPage.vue`.
+- [ ] T011 [US1] Implementar `frontend-ionic/src/pages/AnuncioCrearPage.vue` y el formulario de creación.
+- [ ] T012 [US1] Enviar `FormData` cuando hay imagen y JSON cuando no la hay en `frontend-ionic/src/components/anuncios/AnuncioForm.vue`.
+- [ ] T013 [US1] Tras crear, mostrar toast, abrir el detalle y actualizar el listado en `frontend-ionic/src/pages/AnuncioCrearPage.vue`.
 
 
 ## Phase 4: User Story 2 - Editar un anuncio (Priority: P1)
@@ -60,13 +61,13 @@
 
 ### Tests for User Story 2
 
-- [ ] T013 [P] [US2] Crear `frontend-ionic/tests/gestion/editarAnuncio.spec.js`.
+- [ ] T014 [P] [US2] Crear `frontend-ionic/tests/gestion/editarAnuncio.spec.js`.
 
 ### Implementation for User Story 2
 
-- [ ] T014 [US2] Implementar `frontend-ionic/src/pages/AnuncioEditarPage.vue` con valores actuales.
-- [ ] T015 [US2] Enviar solo campos modificados y `multipart/form-data` si hay imagen nueva en `frontend-ionic/src/components/anuncios/AnuncioForm.vue`.
-- [ ] T016 [US2] Actualizar store, detalle y listado tras la edición en `frontend-ionic/src/stores/anuncios.js`.
+- [ ] T015 [US2] Implementar `frontend-ionic/src/pages/AnuncioEditarPage.vue` con valores actuales.
+- [ ] T016 [US2] Enviar solo campos modificados y `multipart/form-data` si hay imagen nueva en `frontend-ionic/src/components/anuncios/AnuncioForm.vue`.
+- [ ] T017 [US2] Actualizar store, detalle y listado tras la edición en `frontend-ionic/src/stores/anuncios.js`.
 
 
 ## Phase 5: User Story 3 - Cancelar una edición (Priority: P1)
@@ -77,13 +78,13 @@
 
 ### Tests for User Story 3
 
-- [ ] T017 [P] [US3] Crear `frontend-ionic/tests/gestion/cancelarEdicion.spec.js`.
+- [ ] T018 [P] [US3] Crear `frontend-ionic/tests/gestion/cancelarEdicion.spec.js`.
 
 ### Implementation for User Story 3
 
-- [ ] T018 [US3] Implementar la confirmación de descarte con `IonAlert` en `frontend-ionic/src/pages/AnuncioEditarPage.vue`.
-- [ ] T019 [US3] Restaurar valores originales y limpiar errores e imagen nueva en `frontend-ionic/src/components/anuncios/AnuncioForm.vue`.
-- [ ] T020 [US3] Conectar cancelar y el botón atrás con el mismo comportamiento en `frontend-ionic/src/pages/AnuncioEditarPage.vue`.
+- [ ] T019 [US3] Implementar la confirmación de descarte con `IonAlert` en `frontend-ionic/src/pages/AnuncioEditarPage.vue`.
+- [ ] T020 [US3] Restaurar valores originales y limpiar errores e imagen nueva en `frontend-ionic/src/components/anuncios/AnuncioForm.vue`.
+- [ ] T021 [US3] Conectar cancelar y el botón atrás con el mismo comportamiento en `frontend-ionic/src/pages/AnuncioEditarPage.vue`.
 
 
 ## Phase 6: User Story 4 - Eliminar un anuncio (Priority: P1)
@@ -94,13 +95,13 @@
 
 ### Tests for User Story 4
 
-- [ ] T021 [P] [US4] Crear `frontend-ionic/tests/gestion/confirmaciones.spec.js`.
+- [ ] T022 [P] [US4] Crear `frontend-ionic/tests/gestion/confirmaciones.spec.js`.
 
 ### Implementation for User Story 4
 
-- [ ] T022 [US4] Implementar `IonAlert` de confirmación con el título del anuncio en `frontend-ionic/src/components/anuncios/AccionesAnuncio.vue`.
-- [ ] T023 [US4] Eliminar en el store, quitar el detalle de la pila y volver al listado en `frontend-ionic/src/stores/anuncios.js`.
-- [ ] T024 [US4] Mostrar toast y manejar `403`, `404`, `401` y error de conexión en `frontend-ionic/src/components/anuncios/AnuncioForm.vue`.
+- [ ] T023 [US4] Implementar `IonAlert` de confirmación con el título del anuncio en `frontend-ionic/src/components/anuncios/AccionesAnuncio.vue`.
+- [ ] T024 [US4] Eliminar en el store, quitar el detalle de la pila y volver al listado en `frontend-ionic/src/stores/anuncios.js`.
+- [ ] T025 [US4] Mostrar toast y manejar `403`, `404`, `401` y error de conexión en `frontend-ionic/src/components/anuncios/AnuncioForm.vue`.
 
 
 ## Phase 7: User Story 5 - Cambiar el estado del anuncio (Priority: P2)
@@ -111,20 +112,20 @@
 
 ### Tests for User Story 5
 
-- [ ] T025 [P] [US5] Crear `frontend-ionic/tests/gestion/estadoAnuncio.spec.js`.
+- [ ] T026 [P] [US5] Crear `frontend-ionic/tests/gestion/estadoAnuncio.spec.js`.
 
 ### Implementation for User Story 5
 
-- [ ] T026 [US5] Añadir la acción de estado en `AccionesAnuncio.vue` y el store en `frontend-ionic/src/stores/anuncios.js`.
-- [ ] T027 [US5] Pedir confirmación antes de marcar como vendido en `frontend-ionic/src/components/anuncios/AccionesAnuncio.vue`.
-- [ ] T028 [US5] Actualizar detalle y listado tras el cambio en `frontend-ionic/src/pages/AnuncioDetallePage.vue`.
+- [ ] T027 [US5] Añadir la acción de estado en `AccionesAnuncio.vue` y el store en `frontend-ionic/src/stores/anuncios.js`.
+- [ ] T028 [US5] Pedir confirmación antes de marcar como vendido en `frontend-ionic/src/components/anuncios/AccionesAnuncio.vue`.
+- [ ] T029 [US5] Actualizar detalle y listado tras el cambio en `frontend-ionic/src/pages/AnuncioDetallePage.vue`.
 
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T029 Revisar teclado decimal, errores por campo y accesibilidad de formularios en `frontend-ionic/src/components/anuncios/AnuncioForm.vue`.
-- [ ] T030 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/tests/integracion/backendReal.spec.js`.
-- [ ] T031 Actualizar `README.md` y `docs/validacion-p5.md` con las comprobaciones de gestión.
+- [ ] T030 Revisar teclado decimal, errores por campo y accesibilidad de formularios en `frontend-ionic/src/components/anuncios/AnuncioForm.vue`.
+- [ ] T031 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
+- [ ] T032 Actualizar `README.md` y `docs/validacion-p5.md` con las comprobaciones de gestión.
 
 ## Dependencies & Execution Order
 
