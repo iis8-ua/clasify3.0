@@ -1,4 +1,5 @@
 import { IonicVue } from '@ionic/vue'
+import { Capacitor } from '@capacitor/core'
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 
@@ -26,8 +27,12 @@ const app = createApp(App).use(IonicVue).use(pinia).use(router)
 const session = useSessionStore(pinia)
 useTemaStore(pinia).aplicar()
 
+const apiUrl = Capacitor.isNativePlatform()
+  ? (import.meta.env.VITE_API_URL_NATIVE ?? import.meta.env.VITE_API_URL ?? 'http://10.0.2.2:3000/clasify_api')
+  : (import.meta.env.VITE_API_URL ?? 'http://localhost:3000/clasify_api')
+
 configurarHttp({
-  baseUrl: import.meta.env.VITE_API_URL ?? 'http://localhost:3000/clasify_api',
+  baseUrl: apiUrl,
   getToken: () => session.token,
   onUnauthorized: (error) => {
     session.manejarNoAutorizado(error)
