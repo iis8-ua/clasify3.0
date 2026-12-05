@@ -30,9 +30,10 @@
 ## Phase 2: Foundational (Blocking Prerequisites)
 
 - [ ] T004 Implementar `valoracionesService` con listar, crear/actualizar y eliminar en `frontend-ionic/src/services/valoracionesService.js`.
-- [ ] T005 Implementar `stores/valoraciones.js` con listas y mutaciones en `frontend-ionic/src/stores/session.js`.
-- [ ] T006 Crear `ValoracionItem.vue` y `ListaValoraciones.vue` en `frontend-ionic/src/pages/AnuncioCrearPage.vue`.
-- [ ] T007 Crear `FormularioValoracion.vue` con puntuación y comentario en `frontend-ionic/src/pages/AnuncioCrearPage.vue`.
+- [ ] T005 Implementar `stores/valoraciones.js` con listas y mutaciones en `frontend-ionic/src/stores/valoraciones.js`.
+- [ ] T006 Crear `frontend-ionic/src/components/valoraciones/ValoracionItem.vue` y `frontend-ionic/src/components/valoraciones/ListaValoraciones.vue`.
+- [ ] T007 Crear `FormularioValoracion.vue` con puntuación y comentario en `frontend-ionic/src/components/valoraciones/FormularioValoracion.vue`.
+- [ ] T008 Crear `frontend-ionic/src/components/valoraciones/MisValoracionesSection.vue`.
 
 ## Phase 3: User Story 1 - Valorar a otro usuario (Priority: P1)
 
@@ -42,13 +43,15 @@
 
 ### Tests for User Story 1
 
-- [ ] T008 [P] [US1] Crear `frontend-ionic/tests/valoraciones/formularioValoracion.spec.js`.
+- [ ] T009 [P] [US1] Crear `frontend-ionic/tests/valoraciones/formularioValoracion.spec.js`.
+- [ ] T010 [P] [US1] Crear `frontend-ionic/tests/valoraciones/valoracionesService.spec.js`.
 
 ### Implementation for User Story 1
 
-- [ ] T009 [US1] Implementar `FormularioValoracion.vue` en `frontend-ionic/src/components/valoraciones/FormularioValoracion.vue`.
-- [ ] T010 [US1] Conectar `PUT /usuarios/:id/valoracion` y actualizar perfil y listas en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T011 [US1] Validar puntuación 1-5 y comentario máximo 500 en `frontend-ionic/src/components/valoraciones/FormularioValoracion.vue`.
+- [ ] T011 [US1] Implementar `FormularioValoracion.vue` en `frontend-ionic/src/components/valoraciones/FormularioValoracion.vue`.
+- [ ] T012 [US1] Conectar `PUT /usuarios/:id/valoracion` y actualizar perfil y listas en `frontend-ionic/src/components/valoraciones/FormularioValoracion.vue`.
+- [ ] T013 [US1] Validar puntuación 1-5 y comentario máximo 500 en `frontend-ionic/src/components/valoraciones/FormularioValoracion.vue`.
+- [ ] T014 [US1] Bloquear la autovaloración en `frontend-ionic/src/components/valoraciones/FormularioValoracion.vue`.
 
 
 ## Phase 4: User Story 2 - Actualizar mi valoración (Priority: P2)
@@ -59,13 +62,13 @@
 
 ### Tests for User Story 2
 
-- [ ] T012 [P] [US2] Crear `frontend-ionic/tests/valoraciones/actualizarValoracion.spec.js`.
+- [ ] T015 [P] [US2] Crear `frontend-ionic/tests/valoraciones/actualizarValoracion.spec.js`.
 
 ### Implementation for User Story 2
 
-- [ ] T013 [US2] Cargar la valoración existente en el formulario en `frontend-ionic/src/components/valoraciones/FormularioValoracion.vue`.
-- [ ] T014 [US2] Enviar la actualización y actualizar las listas en `frontend-ionic/src/services/pwa.js`.
-- [ ] T015 [US2] Manejar errores de permisos y sesión en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
+- [ ] T016 [US2] Cargar la valoración existente en el formulario en `frontend-ionic/src/components/valoraciones/FormularioValoracion.vue`.
+- [ ] T017 [US2] Enviar la actualización y actualizar las listas en `frontend-ionic/src/components/valoraciones/FormularioValoracion.vue`.
+- [ ] T018 [US2] Manejar errores de permisos y sesión en `frontend-ionic/src/components/valoraciones/FormularioValoracion.vue`.
 
 
 ## Phase 5: User Story 3 - Eliminar mi valoración (Priority: P2)
@@ -76,13 +79,13 @@
 
 ### Tests for User Story 3
 
-- [ ] T016 [P] [US3] Crear `frontend-ionic/tests/valoraciones/eliminarValoracion.spec.js`.
+- [ ] T019 [P] [US3] Crear `frontend-ionic/tests/valoraciones/eliminarValoracion.spec.js`.
 
 ### Implementation for User Story 3
 
-- [ ] T017 [US3] Añadir la acción de eliminar en `ValoracionItem.vue` en `frontend-ionic/src/components/anuncios/AccionesAnuncio.vue`.
-- [ ] T018 [US3] Confirmar con `IonAlert` y actualizar listas en `frontend-ionic/src/components/valoraciones/ValoracionItem.vue`.
-- [ ] T019 [US3] Mostrar toast y manejar errores en `frontend-ionic/src/components/valoraciones/ValoracionItem.vue`.
+- [ ] T020 [US3] Añadir la acción de eliminar en `ValoracionItem.vue` en `frontend-ionic/src/components/valoraciones/ValoracionItem.vue`.
+- [ ] T021 [US3] Confirmar con `IonAlert` y actualizar listas en `frontend-ionic/src/components/valoraciones/ValoracionItem.vue`.
+- [ ] T022 [US3] Mostrar toast y manejar errores en `frontend-ionic/src/components/valoraciones/ValoracionItem.vue`.
 
 
 ## Phase 6: User Story 4 - Consultar valoraciones recibidas y escritas (Priority: P1)
@@ -93,20 +96,20 @@
 
 ### Tests for User Story 4
 
-- [ ] T020 [P] [US4] Crear `frontend-ionic/tests/valoraciones/listas.spec.js`.
+- [ ] T023 [P] [US4] Crear `frontend-ionic/tests/valoraciones/listas.spec.js`.
 
 ### Implementation for User Story 4
 
-- [ ] T021 [US4] Implementar `MisValoracionesSection.vue` y las listas del perfil propio en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T022 [US4] Reutilizar `ListaValoraciones.vue` en el perfil público en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T023 [US4] Añadir paginación y enlaces al perfil del autor en `frontend-ionic/src/components/valoraciones/ListaValoraciones.vue`.
+- [ ] T024 [US4] Implementar `MisValoracionesSection.vue` y las listas del perfil propio en `frontend-ionic/src/components/valoraciones/MisValoracionesSection.vue`.
+- [ ] T025 [US4] Reutilizar `ListaValoraciones.vue` en el perfil público en `frontend-ionic/src/components/valoraciones/ListaValoraciones.vue`.
+- [ ] T026 [US4] Añadir paginación y enlaces al perfil del autor en `frontend-ionic/src/components/valoraciones/ListaValoraciones.vue`.
 
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T024 Revisar accesibilidad del formulario y de las listas en `frontend-ionic/src/components/valoraciones/FormularioValoracion.vue`.
-- [ ] T025 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/tests/integracion/backendReal.spec.js`.
-- [ ] T026 Actualizar `README.md` y `docs/validacion-p5.md` con las comprobaciones de valoraciones.
+- [ ] T027 Revisar accesibilidad del formulario y de las listas en `frontend-ionic/src/components/valoraciones/FormularioValoracion.vue`.
+- [ ] T028 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
+- [ ] T029 Actualizar `README.md` y `docs/validacion-p5.md` con las comprobaciones de valoraciones.
 
 ## Dependencies & Execution Order
 
