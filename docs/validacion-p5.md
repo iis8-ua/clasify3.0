@@ -39,7 +39,7 @@
 | Cámara de Capacitor | Hacer una foto desde crear/editar | Imagen adjunta | Correcto; permiso denegado con aviso y fallback, y captura real subida con el anuncio |
 | Cerrar sesión | Pulsar la acción de logout | Sesión eliminada | Correcto; regreso al login |
 | Push real | Activar notificaciones y provocar un evento | Aviso recibido | Correcto; suscripción creada, “Nuevo favorito” recibido y baja al cerrar sesión |
-| Instalación PWA | Comprobar instalabilidad en Chrome | Sin errores de instalabilidad | Correcto; Chrome no reporta errores, el clic manual de instalación no se automatizó |
+| Instalación PWA | Instalar la PWA en Chrome | App instalada | Correcto; Chrome mostró “Se ha instalado correctamente” |
 | Offline PWA | Recargar la PWA sin red | App servida por el service worker y aviso de sin conexión | Correcto; aviso visible y recarga offline correcta |
 
 ## 3. Recorrido completo
@@ -60,7 +60,7 @@
 - `manifest.webmanifest`, `sw.js` e iconos responden con `200`.
 - El build genera service worker en modo `injectManifest` y precachea 15 recursos.
 - La PWA se sirve con un service worker activo y controla la página tras la primera recarga.
-- Chrome no reporta errores de instalabilidad; el clic manual de instalación no se ha automatizado.
+- La PWA se instaló desde Chrome; el navegador mostró la confirmación “Se ha instalado correctamente”.
 - El modo offline se comprobó con Chrome: aparece el aviso “Sin conexión” y la recarga offline se
   sirve desde el service worker.
 - La PWA desplegada usa un backend temporal de Cloudflare Quick Tunnel; las peticiones de login,
@@ -110,6 +110,7 @@
 - `docs/evidencias/pwa-vercel-listado.png`: listado de la PWA usando el backend temporal.
 - `docs/evidencias/pwa-offline.png`: aviso de sin conexión en la PWA.
 - `docs/evidencias/pwa-push-activadas.png`: notificaciones push activadas desde la PWA.
+- `docs/evidencias/pwa-instalada.png`: confirmación de instalación de la PWA en Chrome.
 
 ## 8. Limitaciones conocidas
 
@@ -121,7 +122,7 @@
   permanente hay que desplegar el backend. El procedimiento está en
   [`docs/despliegue-temporal.md`](despliegue-temporal.md).
 - En iOS, las notificaciones push requieren la PWA instalada en la pantalla de inicio.
-- La instalación manual de la PWA desde la UI de Chrome no se ha automatizado; sí se ha comprobado
-  que Chrome no reporta errores de instalabilidad.
+- La PWA se ha instalado en Chrome de escritorio; no se ha probado la instalación en un dispositivo
+  físico.
 - El push se ha validado en Chrome de escritorio; no se ha probado en un dispositivo físico.
 - La cámara se ha validado en el emulador; no se ha probado en un dispositivo físico.

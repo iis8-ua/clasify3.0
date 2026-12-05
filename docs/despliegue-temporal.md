@@ -202,7 +202,7 @@ La prueba se realizó el 2026-12-05 con el túnel
 | Login desde Vercel | Correcto con `ana@example.com` |
 | Peticiones a la API | Login, categorías y anuncios contra el túnel |
 | Service worker | Registrado, activo y controlando la página tras la recarga |
-| Instalabilidad PWA | Chrome no reporta errores de instalabilidad |
+| Instalación PWA | Instalada desde Chrome con confirmación “Se ha instalado correctamente” |
 | Modo offline | Aviso de sin conexión y recarga offline servida por el service worker |
 | Push | Suscripción creada, notificación “Nuevo favorito” recibida y suscripción eliminada al cerrar sesión |
 
@@ -212,3 +212,4 @@ Evidencias:
 - `docs/evidencias/pwa-vercel-listado.png`
 - `docs/evidencias/pwa-offline.png`
 - `docs/evidencias/pwa-push-activadas.png`
+- `docs/evidencias/pwa-instalada.png`
