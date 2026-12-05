@@ -42,8 +42,8 @@
 | Cámara de Capacitor | Hacer una foto desde crear/editar | Imagen adjunta | Correcto; permiso denegado con aviso y fallback, y captura real subida con el anuncio |
 | Cerrar sesión | Pulsar la acción de logout | Sesión eliminada | Correcto; regreso al login sin recargar |
 | Push real | Activar notificaciones y provocar un evento | Aviso recibido | Correcto; suscripción creada, “Nuevo favorito” recibido y baja al cerrar sesión |
-| Instalación PWA | Instalar la PWA en Chrome | App instalada | Correcto; Chrome mostró “Se ha instalado correctamente” |
-| Offline PWA | Recargar la PWA sin red | App servida por el service worker y aviso de sin conexión | Correcto; aviso visible y recarga offline correcta |
+| Instalación PWA | Instalar la PWA en Chrome | App instalada | Correcto; instalada en Chrome de escritorio y en Chrome del emulador Android |
+| Offline PWA | Abrir y recargar la PWA sin red | App servida por el service worker y aviso de sin conexión | Correcto; aviso y recarga offline en escritorio y en la PWA instalada del emulador Android |
 
 ## 3. Recorrido completo
 
@@ -63,9 +63,10 @@
 - `manifest.webmanifest`, `sw.js` e iconos responden con `200`.
 - El build genera service worker en modo `injectManifest` y precachea 15 recursos.
 - La PWA se sirve con un service worker activo y controla la página tras la primera recarga.
-- La PWA se instaló desde Chrome; el navegador mostró la confirmación “Se ha instalado correctamente”.
-- El modo offline se comprobó con Chrome: aparece el aviso “Sin conexión” y la recarga offline se
-  sirve desde el service worker.
+- La PWA se instaló desde Chrome de escritorio y desde Chrome del emulador Android.
+- En el emulador se abrió como aplicación independiente desde el icono de inicio.
+- El modo offline se comprobó con Chrome de escritorio y con la PWA instalada en el emulador:
+  aparece el aviso “Sin conexión” y la recarga offline se sirve desde el service worker.
 - La PWA desplegada usa un backend temporal de Cloudflare Quick Tunnel; las peticiones de login,
   categorías y anuncios van al túnel y no a `localhost`.
 - Vercel tiene configuradas `VITE_API_URL` y `VITE_VAPID_PUBLIC_KEY` para Production.
@@ -113,7 +114,11 @@
 - `docs/evidencias/pwa-vercel-listado.png`: listado de la PWA usando el backend temporal.
 - `docs/evidencias/pwa-offline.png`: aviso de sin conexión en la PWA.
 - `docs/evidencias/pwa-push-activadas.png`: notificaciones push activadas desde la PWA.
-- `docs/evidencias/pwa-instalada.png`: confirmación de instalación de la PWA en Chrome.
+- `docs/evidencias/pwa-instalada.png`: confirmación de instalación de la PWA en Chrome de escritorio.
+- `docs/evidencias/pwa-android-instalada.png`: PWA instalada y abierta en el emulador Android.
+- `docs/evidencias/pwa-android-offline.png`: aviso de sin conexión en la PWA del emulador.
+- `docs/evidencias/pwa-android-offline-reload.png`: PWA abierta de nuevo sin red desde el icono de inicio.
+- `docs/evidencias/pwa-android.mp4`: instalación, apertura y prueba offline en el emulador Android.
 
 ## 8. Limitaciones conocidas
 
@@ -125,7 +130,7 @@
   permanente hay que desplegar el backend. El procedimiento está en
   [`docs/despliegue-temporal.md`](despliegue-temporal.md).
 - En iOS, las notificaciones push requieren la PWA instalada en la pantalla de inicio.
-- La PWA se ha instalado en Chrome de escritorio; no se ha probado la instalación en un dispositivo
-  físico.
+- La PWA se ha instalado y probado offline en Chrome de escritorio y en Chrome del emulador Android;
+  no se ha probado en un dispositivo físico.
 - El push se ha validado en Chrome de escritorio; no se ha probado en un dispositivo físico.
 - La cámara se ha validado en el emulador; no se ha probado en un dispositivo físico.
