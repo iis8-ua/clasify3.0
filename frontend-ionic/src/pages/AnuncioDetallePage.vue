@@ -72,6 +72,21 @@
 
             <ion-button expand="block" fill="clear" @click="compartir">Compartir anuncio</ion-button>
 
+            <div v-if="anuncio.ultimos_mensajes?.length" class="relacionados">
+              <h2>Últimos mensajes</h2>
+              <ion-list>
+                <ion-item v-for="mensaje in anuncio.ultimos_mensajes" :key="mensaje.id">
+                  <ion-label>
+                    <p>{{ mensaje.texto }}</p>
+                    <p>{{ formatearFecha(mensaje.fecha) }}</p>
+                  </ion-label>
+                </ion-item>
+              </ion-list>
+              <ion-button v-if="anuncio.conversacion" fill="clear" @click="abrirConversacion">
+                Ver conversación
+              </ion-button>
+            </div>
+
             <div v-if="otrosDelVendedor.length > 0" class="relacionados">
               <h2>Más de este vendedor</h2>
               <AnuncioCard
@@ -234,6 +249,20 @@ async function cargarSimilares() {
   } catch {
     similares.value = []
   }
+}
+
+function abrirConversacion() {
+  if (anuncio.value?.conversacion?.id) {
+    router.push(`/tabs/mensajes/${anuncio.value.conversacion.id}`)
+  }
+}
+
+function formatearFecha(valor) {
+  if (!valor) return ''
+  const fecha = new Date(valor)
+  return Number.isNaN(fecha.getTime())
+    ? ''
+    : new Intl.DateTimeFormat('es-ES', { dateStyle: 'short', timeStyle: 'short' }).format(fecha)
 }
 
 function abrirAutor() {
