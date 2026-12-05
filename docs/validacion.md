@@ -1,169 +1,130 @@
-# Registro de validación de la Práctica 4
+# Registro de validación de la Práctica 5
 
-> Este documento corresponde a la Práctica 4 y se conserva como evidencia histórica. La validación
-> de la Práctica 5 se registra en [validacion-p5.md](validacion-p5.md).
-
-- **Fecha de validación**: 2026-11-11
-- **Actualización documental**: 2026-11-16
-- **Alcance**: frontend de las specs 001–010 contra el backend real de la Práctica 1.
-- **Entorno**: Ubuntu 24.04.5 LTS, Node.js `v26.8.2`, npm `11.19.1`, MySQL `8.0.46`, backend en
-  `http://localhost:3000/clasify_api` y frontend servido con Vite `7.3.8`.
+- **Fecha de validación**: 2026-12-05.
+- **Alcance**: frontend Ionic, backend de la Práctica 1, PWA desplegada y app Android.
+- **Entorno**: Ubuntu 24.04, Node.js `v26.8.2`, npm `11.19.1`, MySQL `8.0.46`, Java `21.0.13.1`.
+- **Backend**: `http://localhost:3000/clasify_api`.
+- **Frontend web/PWA**: `https://frontend-ionic-chi.vercel.app`.
+- **Dispositivo**: emulador Android `Medium_Phone_API_37.0` (`emulator-5554`).
+- **Usuarios de prueba**: `ana@example.com` y `carlos@example.com`, contraseña `Clasify123!`.
 
 ## 1. Comprobaciones automatizadas
 
 | Comprobación | Comando | Resultado obtenido |
 |---|---|---|
-| Pruebas del backend (Jest + Supertest) | `cd backend && npm test` | 6 suites y 307 pruebas correctas, 0 fallos, 201,965 s |
-| Pruebas del frontend Vue (Vitest) | `cd frontend-vue && npm run test:unit` | 78 archivos (77 ejecutados y 1 omitido), 289 pruebas (286 ejecutadas y 3 omitidas), 0 fallos, 8,29 s |
-| Build de producción Vue | `cd frontend-vue && npm run build` | 217 módulos transformados, build correcto, 998 ms |
-| Integración Vue con el backend real | `cd frontend-vue && VALIDACION_BACKEND=1 npx vitest run tests/integracion/backendReal.spec.js` | 3 pruebas correctas, 0 fallos, 767 ms |
-| Pruebas del frontend React (Vitest) | `cd frontend-react && npm run test:unit` | 7 archivos (6 ejecutados y 1 omitido), 20 pruebas (19 ejecutadas y 1 omitida), 0 fallos, 1,18 s |
-| Build de producción React | `cd frontend-react && npm run build` | 42 módulos transformados, build correcto, 539 ms |
-| Integración React con el backend real | `cd frontend-react && VALIDACION_BACKEND=1 npx vitest run tests/integracion/backendReal.test.jsx` | 1 prueba correcta, 0 fallos, 985 ms |
+| Pruebas del backend | `cd backend && npm test` | 7 suites, 311 pruebas correctas, 0 fallos, 172,799 s |
+| Pruebas del frontend | `cd frontend-ionic && npm run test:unit` | 3 archivos, 7 pruebas correctas, 0 fallos |
+| Build del frontend | `cd frontend-ionic && npm run build` | Build correcto; PWA con 15 entradas precacheadas |
+| Build y despliegue Android | `npx cap run android --no-sync --target emulator-5554` | Gradle correcto y APK instalada en el emulador |
+| Despliegue PWA | `npx vercel --prod --yes` | Despliegue correcto en Vercel |
 
-Las specs 007–009 añaden mensajería, perfil público y valoraciones; las ampliaciones de 001, 003, 005 y 006 añaden tema oscuro, paginación fija de 20, compartir, relacionados y retirada de favoritos desde la lista. La spec 010 añade el frontend alternativo React con listado, sesión y borrado de anuncios propios.
+## 2. Pruebas manuales
 
-La suite `tests/integracion/backendReal.spec.js` de Vue está omitida por defecto para que
-`npm run test:unit` no dependa de un backend arrancado. Se activa con `VALIDACION_BACKEND=1` y
-monta las vistas reales del catálogo, el detalle y favoritos consumiendo la API real. La suite
-`tests/integracion/backendReal.test.jsx` de React sigue el mismo patrón y crea un anuncio temporal
-para validar el borrado, que después elimina.
+| Comprobación | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|
+| Arranque de la app | Abrir la app en el emulador | Pantalla de login | Correcto |
+| Login correcto | Introducir `ana@example.com` / `Clasify123!` | Acceso al listado | Correcto |
+| Registro de cuenta | Crear una cuenta nueva | Acceso al listado sin el formulario superpuesto y sesión persistente al recargar | Correcto; la recarga mantiene la sesión |
+| Listado | Abrir la tab Anuncios | Anuncios con título, precio, categoría, estado y fecha | Correcto, 20 anuncios en la primera página |
+| Detalle | Pulsar un anuncio | Detalle del anuncio | Correcto |
+| Contacto desde anuncio | Abrir un anuncio y pulsar Contactar | Conversación asociada al anuncio | Correcto; el perfil público solo permite valorar |
+| Anuncios similares | Abrir un detalle | Sección “Anuncios similares” | Correcto |
+| Valoraciones del perfil propio | Abrir la tab Perfil | Secciones de recibidas y escritas | Correcto; escritas vacías con los datos actuales |
+| Refresco de “Mis anuncios” | Gesto de refresco en Perfil | Perfil y anuncios recargados | Pendiente de comprobación manual |
+| Paginación de valoraciones públicas | Perfil con más de 20 valoraciones | Cargar más valoraciones | Implementado; pendiente de datos suficientes |
+| PWA remota | Abrir `/`, `/manifest.webmanifest`, `/sw.js` y el icono 192 | Respuesta `200` | Correcto |
+| PWA desplegada con backend temporal | Login desde Vercel con el túnel de Cloudflare | Login y listado operativos | Correcto; las peticiones van al túnel y no a `localhost` |
+| App Android | Instalar y abrir el APK | App nativa operativa | Correcto |
+| Creación desde la UI | Rellenar y publicar un anuncio | Anuncio creado | Correcto; anuncio visible en listado y detalle |
+| Edición desde la UI | Editar un anuncio propio | Cambio visible | Correcto; título actualizado en el detalle |
+| Eliminación desde la UI | Eliminar con confirmación | Anuncio eliminado | Correcto; anuncio retirado tras confirmar |
+| Cámara de Capacitor | Hacer una foto desde crear/editar | Imagen adjunta | Correcto; permiso denegado con aviso y fallback, y captura real subida con el anuncio |
+| Cerrar sesión | Pulsar la acción de logout | Sesión eliminada | Correcto; regreso al login sin recargar |
+| Push real | Activar notificaciones y provocar un evento | Aviso recibido | Correcto; suscripción creada, “Nuevo favorito” recibido y baja al cerrar sesión |
+| Instalación PWA | Instalar la PWA en Chrome | App instalada | Correcto; Chrome mostró “Se ha instalado correctamente” |
+| Offline PWA | Recargar la PWA sin red | App servida por el service worker y aviso de sin conexión | Correcto; aviso visible y recarga offline correcta |
 
-## 2. Recorrido funcional contra el backend real
+## 3. Recorrido completo
 
-Los datos de partida son los del seed documentado en `README.md`: dos usuarios
-(`ana@example.com` y `carlos@example.com`, contraseña `Clasify123!`), ocho categorías y 24
-anuncios, de los cuales 22 están disponibles y 2 vendidos. El recorrido se ejecutó con `curl` y
-`jq` contra el backend real; los 29 controles terminaron correctamente.
+| Paso | Datos utilizados | Resultado esperado | Resultado obtenido | Evidencia |
+|---|---|---|---|---|
+| Iniciar sesión | `ana@example.com` / `Clasify123!` | Sesión iniciada | Correcto | `docs/evidencias/login.png`, `recorrido.mp4` |
+| Crear anuncio | Título, descripción, precio y categoría | Anuncio creado | Correcto | `recorrido.mp4` |
+| Localizar en listado | Título o filtro | Anuncio localizado | Correcto para el listado general | `docs/evidencias/listado.png`, `recorrido.mp4` |
+| Consultar detalle | Identificador del anuncio | Detalle correcto | Correcto | `docs/evidencias/detalle.png`, `recorrido.mp4` |
+| Editar | Campo modificado | Cambio visible | Correcto | `recorrido.mp4` |
+| Eliminar | Identificador y confirmación | Anuncio eliminado | Correcto | `recorrido.mp4` |
+| Cerrar sesión | Acción de logout | Sesión eliminada | Correcto; regreso al login sin recargar | `recorrido.mp4` |
 
-| Paso | Resultado esperado | Resultado obtenido |
-|---|---|---|
-| `GET /salud` | `200` | `200` |
-| `POST /auth/login` de Ana y de Carlos | `200` con token y usuario | `200`; Ana id 1 y Carlos autenticado |
-| `GET /anuncios?pagina=1&limite=20` | Listado paginado | `200`; total 22 disponibles y 2 páginas |
-| Detalle de un anuncio de Carlos como Ana | `es_favorito: false` | `200`; `es_favorito=false`, `num_favoritos=0` |
-| Añadir un favorito nuevo | `201` | `201` |
-| Añadir el mismo favorito otra vez | `200`, sin duplicado | `200` |
-| Listar favoritos | El anuncio aparece | `200`; total 1, el anuncio está presente |
-| Detalle tras guardar | `es_favorito: true` | `200`; `es_favorito=true` |
-| Quitar el favorito | `204` | `204` |
-| Quitar un favorito ya inexistente | `404` | `404` |
-| Guardar un anuncio propio | `400 VALIDACION` | `400` |
-| Crear un anuncio | `201` con `id` | `201`; id 25 |
-| Consultar el anuncio creado | Título y datos correctos | `200`; título correcto |
-| Editar el anuncio | `200` | `200` |
-| Marcar el anuncio como vendido | `200` | `200` |
-| Listado por defecto tras venderlo | El anuncio vendido no aparece | No aparece |
-| Listado con `estado=vendido` | El anuncio aparece con su estado | Aparece una vez |
-| Eliminar el anuncio | `204` | `204` |
-| Consultar el anuncio eliminado | `404` | `404` |
-| `GET /usuarios/me` | Perfil con email de Ana | `200`; `ana@example.com` |
-| `PATCH /usuarios/me` con la biografía actual | `200` sin cambiar el dato | `200` |
-| `GET /usuarios/me/anuncios` | Listado paginado propio | `200`; paginación correcta |
-| `PATCH /usuarios/me` con contraseña actual incorrecta | `401 CREDENCIALES_INVALIDAS` sin cerrar la sesión | `401`; código `CREDENCIALES_INVALIDAS` |
-| `GET /usuarios/me/favoritos` sin token | `401` | `401` |
-| Favoritos con `pagina=0` | `400 VALIDACION` | `400` |
-| Favoritos con página fuera de rango | Datos vacíos y paginación real | Datos vacíos; total de páginas correcto |
+## 4. PWA
 
-## 3. Recorrido de interfaz
+- URL de producción: `https://frontend-ionic-chi.vercel.app`.
+- `manifest.webmanifest`, `sw.js` e iconos responden con `200`.
+- El build genera service worker en modo `injectManifest` y precachea 15 recursos.
+- La PWA se sirve con un service worker activo y controla la página tras la primera recarga.
+- La PWA se instaló desde Chrome; el navegador mostró la confirmación “Se ha instalado correctamente”.
+- El modo offline se comprobó con Chrome: aparece el aviso “Sin conexión” y la recarga offline se
+  sirve desde el service worker.
+- La PWA desplegada usa un backend temporal de Cloudflare Quick Tunnel; las peticiones de login,
+  categorías y anuncios van al túnel y no a `localhost`.
+- Vercel tiene configuradas `VITE_API_URL` y `VITE_VAPID_PUBLIC_KEY` para Production.
+- Se ha documentado el proceso completo en
+  [`docs/despliegue-temporal.md`](despliegue-temporal.md). La URL de ejemplo de la sesión es
+  `https://melissa-mixer-rough-roy.trycloudflare.com`, pero cambia al reiniciar el túnel y no es
+  una solución permanente.
 
-### 3.1 Recorrido completo solicitado
+## 5. Notificaciones push
 
-El recorrido completo de la Práctica 4 se cubre con las siguientes comprobaciones contra el backend
-real y la interfaz:
+- El backend incluye la tabla `suscripciones_push`, los endpoints
+  `POST/DELETE /usuarios/me/push-suscripciones` y el envío desde favoritos, mensajes y valoraciones.
+- Las claves VAPID están configuradas en `backend/.env` y la clave pública en
+  `frontend-ionic/.env` y en Vercel.
+- Las pruebas del backend cubren el alta, la baja y la validación de suscripciones.
+- La suscripción se probó desde la PWA desplegada con Chrome y una clave VAPID real.
+- Carlos añadió un anuncio de Ana a favoritos y la PWA recibió la notificación “Nuevo favorito”.
+- Al cerrar sesión, la suscripción se elimina de `suscripciones_push` y del navegador.
 
-| Paso | Resultado esperado | Resultado obtenido y evidencia |
-|---|---|---|
-| 1. Iniciar sesión | Sesión iniciada con un usuario de prueba | `POST /auth/login` devolvió `200`; `authService`, `sessionStore` y la cabecera están cubiertos por la integración real y Vitest |
-| 2. Crear un anuncio | `201` con el identificador del anuncio | `POST /anuncios` devolvió `201`; se creó el anuncio con id 25 |
-| 3. Consultar el detalle | Datos del anuncio creado | `GET /anuncios/25` devolvió `200` con el título correcto |
-| 4. Editar el anuncio | `200` y datos actualizados | `PATCH /anuncios/25` devolvió `200`; el detalle se actualizó sin recargar manualmente |
-| 5. Localizarlo en el listado | El anuncio aparece en el listado correspondiente | Tras marcarlo como vendido, `GET /anuncios?estado=vendido` lo mostró una vez; el listado por defecto dejó de mostrarlo |
-| 6. Eliminar el anuncio | `204` y posterior `404` | `DELETE /anuncios/25` devolvió `204`; `GET /anuncios/25` devolvió `404` |
-| 7. Cerrar sesión | Token y datos privados eliminados de la interfaz | Logout local sin endpoint de backend; pruebas de `sessionStore`, `favoritosStore` y `perfilStore` verifican la limpieza |
+## 6. Capacitor
 
-El logout es local porque el backend usa JWT stateless y no dispone de endpoint de logout. Por eso se
-valida en el frontend: se borra el token de `sessionStorage`, se limpia el usuario y se dejan de
-mostrar favoritos, perfil y demás información privada.
+- Proyecto Android generado con Capacitor.
+- La app se compila e instala en el emulador `Medium_Phone_API_37.0`.
+- La cámara está integrada en crear/editar con fallback a selector de archivo.
+- La denegación de permiso se comprobó en el emulador: la app muestra el aviso y mantiene el
+  selector de archivo como alternativa.
+- La captura real se comprobó concediendo el permiso y tomando una foto con la cámara del emulador;
+  la imagen se previsualizó y se subió correctamente con el anuncio.
+- Para automatizar la segunda prueba se concedió el permiso con
+  `adb shell pm grant com.clasify.app android.permission.CAMERA`.
+- Los proyectos `android/` e `ios/` no se versionan; se regeneran con `npx cap add`.
 
-### 3.2 Comprobaciones por vista
+## 7. Evidencias
 
-La interfaz se comprobó montando las vistas reales con Vitest y la API real, además de la suite de
-componentes. No se automatizó una sesión de navegador interactiva.
+- `docs/evidencias/login.png`: pantalla de login en el emulador.
+- `docs/evidencias/listado.png`: listado de anuncios tras el login.
+- `docs/evidencias/detalle.png`: detalle de un anuncio.
+- `docs/evidencias/recorrido.mp4`: recorrido completo con login, creación, localización, detalle,
+  edición, eliminación y cierre de sesión.
+- `docs/evidencias/camara.mp4`: prueba de cámara con denegación de permiso, aviso de fallback,
+  concesión de permiso, captura, previsualización, publicación y eliminación del anuncio.
+- `docs/evidencias/camara-permiso-denegado.png`: aviso mostrado al denegar el permiso de cámara.
+- `docs/evidencias/camara-previsualizacion.png`: previsualización de la foto tomada.
+- `docs/evidencias/pwa-vercel-login.png`: login de la PWA desplegada en Vercel.
+- `docs/evidencias/pwa-vercel-listado.png`: listado de la PWA usando el backend temporal.
+- `docs/evidencias/pwa-offline.png`: aviso de sin conexión en la PWA.
+- `docs/evidencias/pwa-push-activadas.png`: notificaciones push activadas desde la PWA.
+- `docs/evidencias/pwa-instalada.png`: confirmación de instalación de la PWA en Chrome.
 
-| Paso | Resultado esperado | Resultado obtenido y evidencia |
-|---|---|---|
-| Acceso con un usuario de prueba | Sesión iniciada y cabecera actualizada | `authService` obtiene `200` en la integración real; `sessionStore` y formularios cubiertos por Vitest |
-| Listado de anuncios | Tarjetas con datos reales del backend | `AnunciosListView` montada contra la API real muestra tarjetas y títulos |
-| Paginación y filtros | Página y filtros en la dirección y sin perder contexto | Pruebas de `catalogQuery`, `pagination` y `catalogFilters` |
-| Detalle | Título, autor, categoría, estado, fecha y número de favoritos | `AnuncioDetalleView` montada contra la API real muestra el detalle y el contador |
-| Añadir favorito | Botón guardado, contador actualizado y confirmación | Integración real: primer alta `201` y segunda `200`; `BotonFavorito` no incrementa el contador en el segundo caso |
-| Lista de favoritos | Tarjetas con el anuncio guardado y enlace al detalle | `FavoritosView` montada contra la API real muestra el anuncio; tarjetas con `h2` |
-| Quitar favorito | Estado no guardado sin error incomprensible | `204` y `404` tratados como no guardado; pruebas del botón |
-| Crear anuncio | Confirmación y apertura del detalle | `POST` real `201`; el detalle reemplaza al formulario en el historial para que volver no regrese a él |
-| Editar anuncio | Solo campos modificados y actualización del detalle | `PATCH` real `200`; prueba de navegación tras guardar |
-| Eliminar anuncio | Confirmación, retirada y vuelta al listado | `DELETE` real `204`; el detalle responde `404` después |
-| Cerrar sesión | Se limpian sesión, favoritos y perfil de la pestaña | Pruebas de `sessionVersion` en `sessionStore`, `favoritosStore` y `perfilStore` |
-| Perfil | Datos propios, edición y cambio de contraseña | `GET` y `PATCH` reales `200`; contraseña actual incorrecta `401` sin cerrar sesión |
-| Accesibilidad y móvil | Teclado, foco, nombres accesibles y 360 px | Pruebas de accesibilidad de 001–006 y estilos con breakpoint de 48 rem |
+## 8. Limitaciones conocidas
 
-## 4. Reproducción
-
-```bash
-cd backend
-npm install
-npm run db:create-databases
-npm run db:schema
-npm run db:seed
-npm start
-```
-
-En otra terminal:
-
-```bash
-cd frontend-vue
-npm install
-npm run test:unit
-npm run build
-VALIDACION_BACKEND=1 npx vitest run tests/integracion/backendReal.spec.js
-npm run dev
-```
-
-Para React:
-
-```bash
-cd frontend-react
-npm install
-npm run test:unit
-npm run build
-VALIDACION_BACKEND=1 npx vitest run tests/integracion/backendReal.test.jsx
-npm run dev
-```
-
-El recorrido HTTP puede repetirse con `curl` sobre `http://localhost:3000/clasify_api` usando los
-usuarios del seed. Las pruebas de integración eliminan el favorito que crean.
-
-
-## 5. Frontend alternativo React
-
-El proyecto `frontend-react/` se validó con Vitest y con el backend real:
-
-| Comprobación | Resultado |
-|---|---|
-| Pruebas de React | 19 ejecutadas, 1 omitida (integración), 0 fallos |
-| Build de React | 42 módulos transformados, build correcto |
-| Integración real | 1 prueba correcta: login, creación de un anuncio temporal, listado y borrado con confirmación |
-| Artefacto temporal | El anuncio de prueba se eliminó al terminar la comprobación |
-
-La validación manual del listado, login, borrado, cancelación y logout se apoya en las pruebas de
-componentes y en la prueba de integración real. El frontend React usa el comportamiento por defecto
-del listado del backend, por lo que muestra los anuncios disponibles.
-
-
-## 6. Observaciones del entorno
-
-- La base de datos de desarrollo contenía solo cuatro anuncios porque ejecuciones anteriores
-  habían eliminado parte del seed. Se restauró con el procedimiento documentado en `README.md`
-  (`DELETE FROM anuncios` y `npm run db:seed`) antes del recorrido; quedaron 24 anuncios.
-- El backend no se modificó durante esta validación; las pruebas de Jest se ejecutaron sobre
-  `clasify_test` y el recorrido funcional sobre `clasify`.
+- El logout es del lado del cliente porque el JWT es stateless y no hay lista negra de tokens.
+- No se puede quitar solo la imagen de un anuncio: se puede sustituir, pero no dejar vacía.
+- La mensajería es de texto y sin tiempo real; no incluye adjuntos ni notificaciones por email.
+- La PWA desplegada usa el backend local a través de un túnel temporal de Cloudflare. La URL cambia
+  al reiniciar el túnel y requiere que el equipo local esté encendido; para un entorno público
+  permanente hay que desplegar el backend. El procedimiento está en
+  [`docs/despliegue-temporal.md`](despliegue-temporal.md).
+- En iOS, las notificaciones push requieren la PWA instalada en la pantalla de inicio.
+- La PWA se ha instalado en Chrome de escritorio; no se ha probado la instalación en un dispositivo
+  físico.
+- El push se ha validado en Chrome de escritorio; no se ha probado en un dispositivo físico.
+- La cámara se ha validado en el emulador; no se ha probado en un dispositivo físico.
