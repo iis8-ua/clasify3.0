@@ -29,10 +29,10 @@
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-- [ ] T004 Implementar `mensajesService` con bandeja, hilo, envío y contacto en `frontend-ionic/src/pages/ConversacionPage.vue`.
-- [ ] T005 Implementar `stores/mensajes.js` con conversaciones, hilo y no leídos en `frontend-ionic/src/pages/ConversacionPage.vue`.
-- [ ] T006 Crear `TarjetaConversacion.vue`, `HiloMensajes.vue` y `FormularioMensaje.vue` en `frontend-ionic/src/pages/ConversacionPage.vue`.
-- [ ] T007 Crear `UltimosMensajes.vue` y conectarlo al detalle en `frontend-ionic/src/pages/MensajesPage.vue`.
+- [ ] T004 Implementar `mensajesService` con bandeja, hilo, envío y contacto en `frontend-ionic/src/services/mensajesService.js`.
+- [ ] T005 Implementar `stores/mensajes.js` con conversaciones, hilo y no leídos en `frontend-ionic/src/stores/mensajes.js`.
+- [ ] T006 Crear `frontend-ionic/src/components/mensajeria/TarjetaConversacion.vue`, `frontend-ionic/src/components/mensajeria/HiloMensajes.vue` y `frontend-ionic/src/components/mensajeria/FormularioMensaje.vue`.
+- [ ] T007 Crear `frontend-ionic/src/components/mensajeria/UltimosMensajes.vue` y conectarlo al detalle.
 
 ## Phase 3: User Story 1 - Contactar con un vendedor (Priority: P1)
 
@@ -60,12 +60,13 @@
 ### Tests for User Story 2
 
 - [ ] T012 [P] [US2] Crear `frontend-ionic/tests/mensajeria/bandeja.spec.js`.
+- [ ] T013 [P] [US2] Crear `frontend-ionic/tests/mensajeria/mensajesService.spec.js`.
 
 ### Implementation for User Story 2
 
-- [ ] T013 [US2] Implementar `MensajesPage.vue` con lista y estados en `frontend-ionic/src/pages/MensajesPage.vue`.
-- [ ] T014 [US2] Implementar `TarjetaConversacion.vue` en `frontend-ionic/src/pages/ConversacionPage.vue`.
-- [ ] T015 [US2] Cargar más conversaciones y actualizar no leídos en `frontend-ionic/src/pages/ConversacionPage.vue`.
+- [ ] T014 [US2] Implementar `MensajesPage.vue` con lista y estados en `frontend-ionic/src/pages/MensajesPage.vue`.
+- [ ] T015 [US2] Implementar `TarjetaConversacion.vue` en `frontend-ionic/src/components/mensajeria/TarjetaConversacion.vue`.
+- [ ] T016 [US2] Cargar más conversaciones y actualizar no leídos en `frontend-ionic/src/pages/ConversacionPage.vue`.
 
 
 ## Phase 5: User Story 3 - Leer y responder un hilo (Priority: P1)
@@ -76,13 +77,13 @@
 
 ### Tests for User Story 3
 
-- [ ] T016 [P] [US3] Crear `frontend-ionic/tests/mensajeria/conversacion.spec.js`.
+- [ ] T017 [P] [US3] Crear `frontend-ionic/tests/mensajeria/conversacion.spec.js`.
 
 ### Implementation for User Story 3
 
-- [ ] T017 [US3] Implementar `ConversacionPage.vue` y `HiloMensajes.vue` en `frontend-ionic/src/pages/ConversacionPage.vue`.
-- [ ] T018 [US3] Implementar `FormularioMensaje.vue` con límite de 1000 caracteres en `frontend-ionic/src/pages/MensajesPage.vue`.
-- [ ] T019 [US3] Actualizar hilo y bandeja tras enviar en `frontend-ionic/src/pages/ConversacionPage.vue`.
+- [ ] T018 [US3] Implementar `ConversacionPage.vue` y `HiloMensajes.vue` en `frontend-ionic/src/components/mensajeria/HiloMensajes.vue`.
+- [ ] T019 [US3] Implementar `FormularioMensaje.vue` con límite de 1000 caracteres en `frontend-ionic/src/components/mensajeria/FormularioMensaje.vue`.
+- [ ] T020 [US3] Actualizar hilo y bandeja tras enviar en `frontend-ionic/src/pages/ConversacionPage.vue`.
 
 
 ## Phase 6: User Story 4 - Ver últimos mensajes en el detalle (Priority: P2)
@@ -93,20 +94,20 @@
 
 ### Tests for User Story 4
 
-- [ ] T020 [P] [US4] Crear `frontend-ionic/tests/mensajeria/ultimosMensajes.spec.js`.
+- [ ] T021 [P] [US4] Crear `frontend-ionic/tests/mensajeria/ultimosMensajes.spec.js`.
 
 ### Implementation for User Story 4
 
-- [ ] T021 [US4] Implementar `UltimosMensajes.vue` en `frontend-ionic/src/pages/MensajesPage.vue`.
-- [ ] T022 [US4] Conectarlo al detalle solo para participantes en `frontend-ionic/src/pages/AnuncioDetallePage.vue`.
-- [ ] T023 [US4] Manejar ausencia de mensajes y errores en `frontend-ionic/src/pages/MensajesPage.vue`.
+- [ ] T022 [US4] Implementar `UltimosMensajes.vue` en `frontend-ionic/src/components/mensajeria/UltimosMensajes.vue`.
+- [ ] T023 [US4] Conectarlo al detalle solo para participantes en `frontend-ionic/src/pages/AnuncioDetallePage.vue`.
+- [ ] T024 [US4] Manejar ausencia de mensajes y errores en `frontend-ionic/src/pages/MensajesPage.vue`.
 
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T024 Revisar accesibilidad de bandeja, hilo y formulario en `frontend-ionic/src/pages/ConversacionPage.vue`.
-- [ ] T025 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/tests/integracion/backendReal.spec.js`.
-- [ ] T026 Actualizar `README.md` y `docs/validacion-p5.md` con las comprobaciones de mensajería.
+- [ ] T025 Revisar accesibilidad de bandeja, hilo y formulario en `frontend-ionic/src/pages/ConversacionPage.vue`.
+- [ ] T026 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
+- [ ] T027 Actualizar `README.md` y `docs/validacion-p5.md` con las comprobaciones de mensajería.
 
 ## Dependencies & Execution Order
 
