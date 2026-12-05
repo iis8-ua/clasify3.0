@@ -204,7 +204,7 @@ La prueba se realizó el 2026-12-05 con el túnel
 | Service worker | Registrado, activo y controlando la página tras la recarga |
 | Instalación PWA | Instalada en Chrome de escritorio y en Chrome del emulador Android |
 | Modo offline | Aviso de sin conexión y recarga offline en escritorio y en el emulador Android |
-| Push | Suscripción creada, notificación “Nuevo favorito” recibida y suscripción eliminada al cerrar sesión |
+| Push | Suscripción desde Chrome de escritorio y desde la PWA del emulador Android, notificación “Nuevo favorito” recibida y suscripción eliminada al cerrar sesión |
 
 Evidencias:
 
@@ -217,3 +217,5 @@ Evidencias:
 - `docs/evidencias/pwa-android-offline.png`
 - `docs/evidencias/pwa-android-offline-reload.png`
 - `docs/evidencias/pwa-android.mp4`
+- `docs/evidencias/push-android.png`
+- `docs/evidencias/push-android.mp4`

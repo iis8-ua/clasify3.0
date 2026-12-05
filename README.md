@@ -187,12 +187,13 @@ páginas. Dos anuncios están vendidos.
 | PWA desplegada con túnel | Login, listado y PWA operativos contra el backend temporal; peticiones al túnel y no a `localhost` |
 | PWA instalada | Instalada en Chrome de escritorio y en Chrome del emulador Android |
 | PWA offline | Aviso de sin conexión y recarga offline en escritorio y en el emulador Android |
-| Push real en Chrome | Suscripción creada, notificación “Nuevo favorito” recibida y baja al cerrar sesión |
+| Push real | Suscripción desde Chrome de escritorio y desde la PWA del emulador Android; notificación “Nuevo favorito” recibida y baja al cerrar sesión |
 | Vercel | Despliegue correcto en https://frontend-ionic-chi.vercel.app |
 
 El registro detallado está en [`docs/validacion.md`](docs/validacion.md). Incluye capturas, los
-vídeos `docs/evidencias/recorrido.mp4`, `docs/evidencias/camara.mp4` y
-`docs/evidencias/pwa-android.mp4`, y las capturas de la PWA en `docs/evidencias/pwa-*.png`.
+vídeos `docs/evidencias/recorrido.mp4`, `docs/evidencias/camara.mp4`,
+`docs/evidencias/pwa-android.mp4` y `docs/evidencias/push-android.mp4`, y las capturas de la PWA en
+`docs/evidencias/pwa-*.png`.
 
 ## Funcionalidades adicionales de la Práctica 5
 
@@ -213,7 +214,8 @@ vídeos `docs/evidencias/recorrido.mp4`, `docs/evidencias/camara.mp4` y
 - En iOS, las notificaciones push requieren la PWA instalada en la pantalla de inicio.
 - La PWA se ha instalado y probado offline en Chrome de escritorio y en Chrome del emulador Android;
   no se ha probado en un dispositivo físico.
-- El push se ha validado en Chrome de escritorio; no se ha probado en un dispositivo físico.
+- El push se ha validado en Chrome de escritorio y en la PWA del emulador Android; no se ha probado
+  en un dispositivo físico.
 - La cámara se ha validado en el emulador; no se ha probado en un dispositivo físico.
 - El frontend de la Práctica 4 y el frontend React se conservan como referencia, pero no forman
   parte de la app móvil de la Práctica 5.

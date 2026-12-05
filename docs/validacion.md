@@ -41,7 +41,7 @@
 | Eliminación desde la UI | Eliminar con confirmación | Anuncio eliminado | Correcto; anuncio retirado tras confirmar |
 | Cámara de Capacitor | Hacer una foto desde crear/editar | Imagen adjunta | Correcto; permiso denegado con aviso y fallback, y captura real subida con el anuncio |
 | Cerrar sesión | Pulsar la acción de logout | Sesión eliminada | Correcto; regreso al login sin recargar |
-| Push real | Activar notificaciones y provocar un evento | Aviso recibido | Correcto; suscripción creada, “Nuevo favorito” recibido y baja al cerrar sesión |
+| Push real | Activar notificaciones y provocar un evento | Aviso recibido | Correcto; suscripción creada desde la PWA del emulador Android, “Nuevo favorito” recibido y baja al cerrar sesión |
 | Instalación PWA | Instalar la PWA en Chrome | App instalada | Correcto; instalada en Chrome de escritorio y en Chrome del emulador Android |
 | Offline PWA | Abrir y recargar la PWA sin red | App servida por el service worker y aviso de sin conexión | Correcto; aviso y recarga offline en escritorio y en la PWA instalada del emulador Android |
 
@@ -83,7 +83,9 @@
   `frontend-ionic/.env` y en Vercel.
 - Las pruebas del backend cubren el alta, la baja y la validación de suscripciones.
 - La suscripción se probó desde la PWA desplegada con Chrome y una clave VAPID real.
+- También se probó desde la PWA instalada en Chrome del emulador Android, con suscripción FCM.
 - Carlos añadió un anuncio de Ana a favoritos y la PWA recibió la notificación “Nuevo favorito”.
+- La notificación se mostró en la bandeja del emulador Android.
 - Al cerrar sesión, la suscripción se elimina de `suscripciones_push` y del navegador.
 
 ## 6. Capacitor
@@ -119,6 +121,8 @@
 - `docs/evidencias/pwa-android-offline.png`: aviso de sin conexión en la PWA del emulador.
 - `docs/evidencias/pwa-android-offline-reload.png`: PWA abierta de nuevo sin red desde el icono de inicio.
 - `docs/evidencias/pwa-android.mp4`: instalación, apertura y prueba offline en el emulador Android.
+- `docs/evidencias/push-android.png`: notificación “Nuevo favorito” en la bandeja de Android.
+- `docs/evidencias/push-android.mp4`: activación de notificaciones y recepción del push en la PWA del emulador.
 
 ## 8. Limitaciones conocidas
 
@@ -132,5 +136,6 @@
 - En iOS, las notificaciones push requieren la PWA instalada en la pantalla de inicio.
 - La PWA se ha instalado y probado offline en Chrome de escritorio y en Chrome del emulador Android;
   no se ha probado en un dispositivo físico.
-- El push se ha validado en Chrome de escritorio; no se ha probado en un dispositivo físico.
+- El push se ha validado en Chrome de escritorio y en la PWA del emulador Android; no se ha probado
+  en un dispositivo físico.
 - La cámara se ha validado en el emulador; no se ha probado en un dispositivo físico.
