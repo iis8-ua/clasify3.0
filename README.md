@@ -121,6 +121,11 @@ Internet, el backend debe estar accesible por HTTPS y su origen debe añadirse a
 En Vercel deben configurarse `VITE_API_URL` con la URL pública del backend y
 `VITE_VAPID_PUBLIC_KEY` con la clave pública VAPID en Project Settings → Environment Variables.
 
+Para pruebas rápidas sin desplegar el backend se puede usar un túnel temporal de Cloudflare. La guía
+completa está en [`docs/despliegue-temporal.md`](docs/despliegue-temporal.md). La URL del túnel cambia
+al reiniciar y depende de que el equipo local, MySQL, el backend y `cloudflared` estén encendidos; no
+sustituye a un backend público permanente.
+
 ## App Android
 
 ```bash
@@ -194,8 +199,10 @@ vídeos `docs/evidencias/recorrido.mp4` y `docs/evidencias/camara.mp4`.
 - El logout es del lado del cliente: el JWT es stateless y no hay lista negra de tokens.
 - No se puede quitar solo la imagen de un anuncio: se puede sustituir, pero no dejar vacía.
 - La mensajería es de texto y sin tiempo real; no incluye adjuntos ni notificaciones por email.
-- La PWA desplegada usa el backend local; para un entorno público hay que desplegar el backend o
-  exponerlo por HTTPS.
+- La PWA desplegada usa el backend local a través de un túnel temporal de Cloudflare. La URL cambia
+  al reiniciar el túnel y requiere que el equipo local esté encendido; para una entrega permanente
+  hay que desplegar el backend en una VM o servicio público. El procedimiento está en
+  [`docs/despliegue-temporal.md`](docs/despliegue-temporal.md).
 - En iOS, las notificaciones push requieren la PWA instalada en la pantalla de inicio.
 - La instalación de la PWA, el modo offline y la recepción real de push siguen pendientes de una
   comprobación específica con una suscripción y un backend público.
