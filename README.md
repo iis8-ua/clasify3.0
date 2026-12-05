@@ -175,10 +175,12 @@ páginas. Dos anuncios están vendidos.
 | Frontend `npm run test:unit` | 3 archivos, 7 pruebas correctas |
 | Frontend `npm run build` | Correcto; PWA con 15 recursos precacheados |
 | Android `npx cap run android` | Build e instalación correctos en emulador |
+| Recorrido completo en emulador | Login, creación, localización, detalle, edición, eliminación y logout correctos |
+| Cámara en emulador | Permiso denegado con aviso y fallback; captura y subida de foto correctas |
 | Vercel | Despliegue correcto en https://frontend-ionic-chi.vercel.app |
 
-El registro detallado está en [`docs/validacion-p5.md`](docs/validacion-p5.md). Incluye capturas de
-login, listado y detalle.
+El registro detallado está en [`docs/validacion-p5.md`](docs/validacion-p5.md). Incluye capturas y los
+vídeos `docs/evidencias/recorrido.mp4` y `docs/evidencias/camara.mp4`.
 
 ## Funcionalidades adicionales de la Práctica 5
 
@@ -195,8 +197,9 @@ login, listado y detalle.
 - La PWA desplegada usa el backend local; para un entorno público hay que desplegar el backend o
   exponerlo por HTTPS.
 - En iOS, las notificaciones push requieren la PWA instalada en la pantalla de inicio.
-- El recorrido completo, la captura con cámara y el vídeo final quedan pendientes de comprobación
-  manual en el dispositivo o emulador.
+- La instalación de la PWA, el modo offline y la recepción real de push siguen pendientes de una
+  comprobación específica con una suscripción y un backend público.
+- La cámara se ha validado en el emulador; no se ha probado en un dispositivo físico.
 - El frontend de la Práctica 4 y el frontend React se conservan como referencia, pero no forman
   parte de la app móvil de la Práctica 5.
 

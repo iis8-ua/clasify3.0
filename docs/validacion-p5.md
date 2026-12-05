@@ -32,10 +32,11 @@
 | Paginación de valoraciones públicas | Perfil con más de 20 valoraciones | Cargar más valoraciones | Implementado; pendiente de datos suficientes |
 | PWA remota | Abrir `/`, `/manifest.webmanifest`, `/sw.js` y el icono 192 | Respuesta `200` | Correcto |
 | App Android | Instalar y abrir el APK | App nativa operativa | Correcto |
-| Creación desde la UI | Rellenar y publicar un anuncio | Anuncio creado | Pendiente de comprobación manual |
-| Edición desde la UI | Editar un anuncio propio | Cambio visible | Pendiente de comprobación manual |
-| Eliminación desde la UI | Eliminar con confirmación | Anuncio eliminado | Pendiente de comprobación manual |
-| Cámara de Capacitor | Hacer una foto desde crear/editar | Imagen adjunta | Pendiente de comprobación manual |
+| Creación desde la UI | Rellenar y publicar un anuncio | Anuncio creado | Correcto; anuncio visible en listado y detalle |
+| Edición desde la UI | Editar un anuncio propio | Cambio visible | Correcto; título actualizado en el detalle |
+| Eliminación desde la UI | Eliminar con confirmación | Anuncio eliminado | Correcto; anuncio retirado tras confirmar |
+| Cámara de Capacitor | Hacer una foto desde crear/editar | Imagen adjunta | Correcto; permiso denegado con aviso y fallback, y captura real subida con el anuncio |
+| Cerrar sesión | Pulsar la acción de logout | Sesión eliminada | Correcto; regreso al login |
 | Push real | Activar notificaciones y provocar un evento | Aviso recibido | Pendiente de comprobación con suscripción real |
 | Instalación PWA | Instalar la PWA en el emulador | App instalada | Pendiente de comprobación manual |
 | Offline PWA | Abrir la PWA sin red | Mensaje de sin conexión | Pendiente de comprobación manual |
@@ -44,13 +45,13 @@
 
 | Paso | Datos utilizados | Resultado esperado | Resultado obtenido | Evidencia |
 |---|---|---|---|---|
-| Iniciar sesión | `ana@example.com` / `Clasify123!` | Sesión iniciada | Correcto | `docs/evidencias/login.png` |
-| Crear anuncio | Título, descripción, precio y categoría | Anuncio creado | Pendiente | — |
-| Localizar en listado | Título o filtro | Anuncio localizado | Correcto para el listado general | `docs/evidencias/listado.png` |
-| Consultar detalle | Identificador del anuncio | Detalle correcto | Correcto | `docs/evidencias/detalle.png` |
-| Editar | Campo modificado | Cambio visible | Pendiente | — |
-| Eliminar | Identificador y confirmación | Anuncio eliminado | Pendiente | — |
-| Cerrar sesión | Acción de logout | Sesión eliminada | Pendiente de comprobación manual | — |
+| Iniciar sesión | `ana@example.com` / `Clasify123!` | Sesión iniciada | Correcto | `docs/evidencias/login.png`, `recorrido.mp4` |
+| Crear anuncio | Título, descripción, precio y categoría | Anuncio creado | Correcto | `recorrido.mp4` |
+| Localizar en listado | Título o filtro | Anuncio localizado | Correcto para el listado general | `docs/evidencias/listado.png`, `recorrido.mp4` |
+| Consultar detalle | Identificador del anuncio | Detalle correcto | Correcto | `docs/evidencias/detalle.png`, `recorrido.mp4` |
+| Editar | Campo modificado | Cambio visible | Correcto | `recorrido.mp4` |
+| Eliminar | Identificador y confirmación | Anuncio eliminado | Correcto | `recorrido.mp4` |
+| Cerrar sesión | Acción de logout | Sesión eliminada | Correcto | `recorrido.mp4` |
 
 ## 4. PWA
 
@@ -78,7 +79,12 @@
 - Proyecto Android generado con Capacitor.
 - La app se compila e instala en el emulador `Medium_Phone_API_37.0`.
 - La cámara está integrada en crear/editar con fallback a selector de archivo.
-- La captura real con cámara y la denegación de permiso quedan pendientes de comprobación manual.
+- La denegación de permiso se comprobó en el emulador: la app muestra el aviso y mantiene el
+  selector de archivo como alternativa.
+- La captura real se comprobó concediendo el permiso y tomando una foto con la cámara del emulador;
+  la imagen se previsualizó y se subió correctamente con el anuncio.
+- Para automatizar la segunda prueba se concedió el permiso con
+  `adb shell pm grant com.clasify.app android.permission.CAMERA`.
 - Los proyectos `android/` e `ios/` no se versionan; se regeneran con `npx cap add`.
 
 ## 7. Evidencias
@@ -86,7 +92,12 @@
 - `docs/evidencias/login.png`: pantalla de login en el emulador.
 - `docs/evidencias/listado.png`: listado de anuncios tras el login.
 - `docs/evidencias/detalle.png`: detalle de un anuncio.
-- Pendiente: vídeo del recorrido completo en dispositivo o emulador.
+- `docs/evidencias/recorrido.mp4`: recorrido completo con login, creación, localización, detalle,
+  edición, eliminación y cierre de sesión.
+- `docs/evidencias/camara.mp4`: prueba de cámara con denegación de permiso, aviso de fallback,
+  concesión de permiso, captura, previsualización, publicación y eliminación del anuncio.
+- `docs/evidencias/camara-permiso-denegado.png`: aviso mostrado al denegar el permiso de cámara.
+- `docs/evidencias/camara-previsualizacion.png`: previsualización de la foto tomada.
 
 ## 8. Limitaciones conocidas
 
@@ -96,5 +107,6 @@
 - La PWA desplegada usa el backend local; para un entorno público hay que desplegar el backend o
   exponerlo por HTTPS.
 - En iOS, las notificaciones push requieren la PWA instalada en la pantalla de inicio.
-- El recorrido completo, la cámara y el vídeo final quedan pendientes de la comprobación manual en
-  el dispositivo o emulador.
+- La instalación de la PWA, el modo offline y la recepción real de push siguen pendientes de una
+  comprobación específica con una suscripción y un backend público.
+- La cámara se ha validado en el emulador; no se ha probado en un dispositivo físico.
