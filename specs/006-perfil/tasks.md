@@ -30,9 +30,9 @@
 ## Phase 2: Foundational (Blocking Prerequisites)
 
 - [ ] T004 Implementar `usuariosService` con perfil, edición y anuncios propios en `frontend-ionic/src/services/usuariosService.js`.
-- [ ] T005 Implementar `stores/perfil.js` con usuario, anuncios y estados en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T006 Crear `PerfilDatos.vue` y `PerfilForm.vue` en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T007 Crear `CambioContrasenaForm.vue` y `MisAnunciosSection.vue` en `frontend-ionic/src/pages/AnuncioCrearPage.vue`.
+- [ ] T005 Implementar `stores/perfil.js` con usuario, anuncios y estados en `frontend-ionic/src/stores/perfil.js`.
+- [ ] T006 Crear `frontend-ionic/src/components/perfil/PerfilDatos.vue` y `frontend-ionic/src/components/perfil/PerfilForm.vue`.
+- [ ] T007 Crear `frontend-ionic/src/components/perfil/CambioContrasenaForm.vue` y `frontend-ionic/src/components/perfil/MisAnunciosSection.vue`.
 
 ## Phase 3: User Story 1 - Consultar mi perfil (Priority: P1)
 
@@ -43,12 +43,13 @@
 ### Tests for User Story 1
 
 - [ ] T008 [P] [US1] Crear `frontend-ionic/tests/perfil/perfilView.spec.js`.
+- [ ] T009 [P] [US1] Crear `frontend-ionic/tests/perfil/perfilStore.spec.js` con carga, edición y limpieza.
 
 ### Implementation for User Story 1
 
-- [ ] T009 [US1] Implementar `PerfilPage.vue` y `PerfilDatos.vue` en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T010 [US1] Cargar perfil con estado de carga y error en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T011 [US1] Mostrar email solo al propio usuario en `frontend-ionic/src/pages/PerfilPage.vue`.
+- [ ] T010 [US1] Implementar `PerfilPage.vue` y `PerfilDatos.vue` en `frontend-ionic/src/components/perfil/PerfilDatos.vue`.
+- [ ] T011 [US1] Cargar perfil con estado de carga y error en `frontend-ionic/src/pages/PerfilPage.vue`.
+- [ ] T012 [US1] Mostrar email solo al propio usuario en `frontend-ionic/src/pages/PerfilPage.vue`.
 
 
 ## Phase 4: User Story 2 - Editar nombre y biografía (Priority: P1)
@@ -59,13 +60,13 @@
 
 ### Tests for User Story 2
 
-- [ ] T012 [P] [US2] Crear `frontend-ionic/tests/perfil/perfilForm.spec.js`.
+- [ ] T013 [P] [US2] Crear `frontend-ionic/tests/perfil/perfilForm.spec.js`.
 
 ### Implementation for User Story 2
 
-- [ ] T013 [US2] Implementar `PerfilForm.vue` con validación y errores por campo en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T014 [US2] Guardar cambios en `usuariosService` y actualizar el store en `frontend-ionic/src/services/usuariosService.js`.
-- [ ] T015 [US2] Mostrar toast y conservar datos ante fallo en `frontend-ionic/src/pages/PerfilPage.vue`.
+- [ ] T014 [US2] Implementar `PerfilForm.vue` con validación y errores por campo en `frontend-ionic/src/components/perfil/PerfilForm.vue`.
+- [ ] T015 [US2] Guardar cambios en `usuariosService` y actualizar el store en `frontend-ionic/src/stores/perfil.js`.
+- [ ] T016 [US2] Mostrar toast y conservar datos ante fallo en `frontend-ionic/src/components/perfil/PerfilForm.vue`.
 
 
 ## Phase 5: User Story 3 - Cambiar la contraseña (Priority: P2)
@@ -76,13 +77,13 @@
 
 ### Tests for User Story 3
 
-- [ ] T016 [P] [US3] Crear `frontend-ionic/tests/perfil/cambioContrasena.spec.js`.
+- [ ] T017 [P] [US3] Crear `frontend-ionic/tests/perfil/cambioContrasena.spec.js`.
 
 ### Implementation for User Story 3
 
-- [ ] T017 [US3] Implementar `CambioContrasenaForm.vue` en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T018 [US3] Validar longitud mínima y errores del sistema en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T019 [US3] No cerrar sesión ante contraseña actual incorrecta en `frontend-ionic/src/components/perfil/CambioContrasenaForm.vue`.
+- [ ] T018 [US3] Implementar `CambioContrasenaForm.vue` en `frontend-ionic/src/components/perfil/CambioContrasenaForm.vue`.
+- [ ] T019 [US3] Validar longitud mínima y errores del sistema en `frontend-ionic/src/pages/PerfilPage.vue`.
+- [ ] T020 [US3] No cerrar sesión ante contraseña actual incorrecta en `frontend-ionic/src/components/perfil/CambioContrasenaForm.vue`.
 
 
 ## Phase 6: User Story 4 - Consultar mis anuncios (Priority: P1)
@@ -93,13 +94,13 @@
 
 ### Tests for User Story 4
 
-- [ ] T020 [P] [US4] Crear `frontend-ionic/tests/perfil/misAnuncios.spec.js`.
+- [ ] T021 [P] [US4] Crear `frontend-ionic/tests/perfil/misAnuncios.spec.js`.
 
 ### Implementation for User Story 4
 
-- [ ] T021 [US4] Implementar `MisAnunciosSection.vue` con paginación móvil en `frontend-ionic/src/pages/AnunciosListadoPage.vue`.
-- [ ] T022 [US4] Incluir anuncios vendidos y estado vacío con acción de crear en `frontend-ionic/src/components/perfil/MisAnunciosSection.vue`.
-- [ ] T023 [US4] Conservar la posición al volver del detalle en `frontend-ionic/src/pages/AnuncioDetallePage.vue`.
+- [ ] T022 [US4] Implementar `MisAnunciosSection.vue` con paginación móvil en `frontend-ionic/src/components/perfil/MisAnunciosSection.vue`.
+- [ ] T023 [US4] Incluir anuncios vendidos y estado vacío con acción de crear en `frontend-ionic/src/components/perfil/MisAnunciosSection.vue`.
+- [ ] T024 [US4] Conservar la posición al volver del detalle en `frontend-ionic/src/components/perfil/MisAnunciosSection.vue`.
 
 
 ## Phase 7: User Story 5 - Acceder a preferencias y sesión (Priority: P2)
@@ -110,20 +111,20 @@
 
 ### Tests for User Story 5
 
-- [ ] T024 [P] [US5] Crear `frontend-ionic/tests/perfil/preferencias.spec.js`.
+- [ ] T025 [P] [US5] Crear `frontend-ionic/tests/perfil/preferencias.spec.js`.
 
 ### Implementation for User Story 5
 
-- [ ] T025 [US5] Añadir enlaces a tema, notificaciones y perfil público en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T026 [US5] Conectar el logout de 002 en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T027 [US5] Revisar accesibilidad de los accesos en `frontend-ionic/src/pages/PerfilPage.vue`.
+- [ ] T026 [US5] Añadir enlaces a tema, notificaciones y perfil público en `frontend-ionic/src/pages/PerfilPage.vue`.
+- [ ] T027 [US5] Conectar el logout de 002 en `frontend-ionic/src/pages/PerfilPage.vue`.
+- [ ] T028 [US5] Revisar accesibilidad de los accesos en `frontend-ionic/src/pages/PerfilPage.vue`.
 
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T028 Revisar accesibilidad de formularios y listas del perfil en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T029 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/tests/integracion/backendReal.spec.js`.
-- [ ] T030 Actualizar `README.md` y `docs/validacion-p5.md` con las comprobaciones del perfil.
+- [ ] T029 Revisar accesibilidad de formularios y listas del perfil en `frontend-ionic/src/pages/PerfilPage.vue`.
+- [ ] T030 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
+- [ ] T031 Actualizar `README.md` y `docs/validacion-p5.md` con las comprobaciones del perfil.
 
 ## Dependencies & Execution Order
 
