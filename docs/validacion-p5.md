@@ -31,15 +31,16 @@
 | Refresco de “Mis anuncios” | Gesto de refresco en Perfil | Perfil y anuncios recargados | Pendiente de comprobación manual |
 | Paginación de valoraciones públicas | Perfil con más de 20 valoraciones | Cargar más valoraciones | Implementado; pendiente de datos suficientes |
 | PWA remota | Abrir `/`, `/manifest.webmanifest`, `/sw.js` y el icono 192 | Respuesta `200` | Correcto |
+| PWA desplegada con backend temporal | Login desde Vercel con el túnel de Cloudflare | Login y listado operativos | Correcto; las peticiones van al túnel y no a `localhost` |
 | App Android | Instalar y abrir el APK | App nativa operativa | Correcto |
 | Creación desde la UI | Rellenar y publicar un anuncio | Anuncio creado | Correcto; anuncio visible en listado y detalle |
 | Edición desde la UI | Editar un anuncio propio | Cambio visible | Correcto; título actualizado en el detalle |
 | Eliminación desde la UI | Eliminar con confirmación | Anuncio eliminado | Correcto; anuncio retirado tras confirmar |
 | Cámara de Capacitor | Hacer una foto desde crear/editar | Imagen adjunta | Correcto; permiso denegado con aviso y fallback, y captura real subida con el anuncio |
 | Cerrar sesión | Pulsar la acción de logout | Sesión eliminada | Correcto; regreso al login |
-| Push real | Activar notificaciones y provocar un evento | Aviso recibido | Pendiente de comprobación con suscripción real |
-| Instalación PWA | Instalar la PWA en el emulador | App instalada | Pendiente de comprobación manual |
-| Offline PWA | Abrir la PWA sin red | Mensaje de sin conexión | Pendiente de comprobación manual |
+| Push real | Activar notificaciones y provocar un evento | Aviso recibido | Correcto; suscripción creada, “Nuevo favorito” recibido y baja al cerrar sesión |
+| Instalación PWA | Comprobar instalabilidad en Chrome | Sin errores de instalabilidad | Correcto; Chrome no reporta errores, el clic manual de instalación no se automatizó |
+| Offline PWA | Recargar la PWA sin red | App servida por el service worker y aviso de sin conexión | Correcto; aviso visible y recarga offline correcta |
 
 ## 3. Recorrido completo
 
@@ -58,14 +59,16 @@
 - URL de producción: `https://frontend-ionic-chi.vercel.app`.
 - `manifest.webmanifest`, `sw.js` e iconos responden con `200`.
 - El build genera service worker en modo `injectManifest` y precachea 15 recursos.
-- La instalación y el modo offline quedan pendientes de comprobar en el emulador.
-- La PWA desplegada apunta al backend local; para usarla con login real desde Internet hay que
-  configurar `VITE_API_URL` con una URL pública del backend y añadirla a `FRONTEND_ORIGIN`.
-  En Vercel hay que definir `VITE_API_URL` y `VITE_VAPID_PUBLIC_KEY` en las variables de entorno del
-  proyecto.
-- Se ha documentado el despliegue temporal con Cloudflare Quick Tunnel en
+- La PWA se sirve con un service worker activo y controla la página tras la primera recarga.
+- Chrome no reporta errores de instalabilidad; el clic manual de instalación no se ha automatizado.
+- El modo offline se comprobó con Chrome: aparece el aviso “Sin conexión” y la recarga offline se
+  sirve desde el service worker.
+- La PWA desplegada usa un backend temporal de Cloudflare Quick Tunnel; las peticiones de login,
+  categorías y anuncios van al túnel y no a `localhost`.
+- Vercel tiene configuradas `VITE_API_URL` y `VITE_VAPID_PUBLIC_KEY` para Production.
+- Se ha documentado el proceso completo en
   [`docs/despliegue-temporal.md`](despliegue-temporal.md). La URL de ejemplo de la sesión es
-  `https://losing-law-frequent-lunch.trycloudflare.com`, pero cambia al reiniciar el túnel y no es
+  `https://melissa-mixer-rough-roy.trycloudflare.com`, pero cambia al reiniciar el túnel y no es
   una solución permanente.
 
 ## 5. Notificaciones push
@@ -73,10 +76,11 @@
 - El backend incluye la tabla `suscripciones_push`, los endpoints
   `POST/DELETE /usuarios/me/push-suscripciones` y el envío desde favoritos, mensajes y valoraciones.
 - Las claves VAPID están configuradas en `backend/.env` y la clave pública en
-  `frontend-ionic/.env`.
+  `frontend-ionic/.env` y en Vercel.
 - Las pruebas del backend cubren el alta, la baja y la validación de suscripciones.
-- La recepción real de una notificación queda pendiente de probar con una suscripción de un
-  dispositivo o emulador.
+- La suscripción se probó desde la PWA desplegada con Chrome y una clave VAPID real.
+- Carlos añadió un anuncio de Ana a favoritos y la PWA recibió la notificación “Nuevo favorito”.
+- Al cerrar sesión, la suscripción se elimina de `suscripciones_push` y del navegador.
 
 ## 6. Capacitor
 
@@ -102,6 +106,10 @@
   concesión de permiso, captura, previsualización, publicación y eliminación del anuncio.
 - `docs/evidencias/camara-permiso-denegado.png`: aviso mostrado al denegar el permiso de cámara.
 - `docs/evidencias/camara-previsualizacion.png`: previsualización de la foto tomada.
+- `docs/evidencias/pwa-vercel-login.png`: login de la PWA desplegada en Vercel.
+- `docs/evidencias/pwa-vercel-listado.png`: listado de la PWA usando el backend temporal.
+- `docs/evidencias/pwa-offline.png`: aviso de sin conexión en la PWA.
+- `docs/evidencias/pwa-push-activadas.png`: notificaciones push activadas desde la PWA.
 
 ## 8. Limitaciones conocidas
 
@@ -113,6 +121,7 @@
   permanente hay que desplegar el backend. El procedimiento está en
   [`docs/despliegue-temporal.md`](despliegue-temporal.md).
 - En iOS, las notificaciones push requieren la PWA instalada en la pantalla de inicio.
-- La instalación de la PWA, el modo offline y la recepción real de push siguen pendientes de una
-  comprobación específica con una suscripción y un backend público.
+- La instalación manual de la PWA desde la UI de Chrome no se ha automatizado; sí se ha comprobado
+  que Chrome no reporta errores de instalabilidad.
+- El push se ha validado en Chrome de escritorio; no se ha probado en un dispositivo físico.
 - La cámara se ha validado en el emulador; no se ha probado en un dispositivo físico.

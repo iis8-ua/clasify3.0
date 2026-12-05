@@ -20,7 +20,7 @@ encendido. Al final de la guía se indican alternativas.
 En la sesión de validación del 2026-12-05 se obtuvo esta URL:
 
 ```text
-https://losing-law-frequent-lunch.trycloudflare.com
+https://melissa-mixer-rough-roy.trycloudflare.com
 ```
 
 Se usa solo como ejemplo. En una ejecución nueva, Cloudflare generará otra URL. Antes de reutilizarla,
@@ -74,7 +74,7 @@ cloudflared tunnel --url http://localhost:3000
 Cloudflare mostrará una URL parecida a:
 
 ```text
-https://losing-law-frequent-lunch.trycloudflare.com
+https://melissa-mixer-rough-roy.trycloudflare.com
 ```
 
 La terminal del túnel debe permanecer abierta. Si se pulsa `Ctrl+C`, la URL deja de funcionar. Los
@@ -85,7 +85,7 @@ avisos de Cloudflare sobre ICMP o el tamaño del buffer son normales y no impide
 Sustituye la URL de ejemplo por la que haya generado Cloudflare:
 
 ```bash
-curl https://losing-law-frequent-lunch.trycloudflare.com/clasify_api/salud
+curl https://melissa-mixer-rough-roy.trycloudflare.com/clasify_api/salud
 ```
 
 Debe devolver el mismo JSON de salud. Si devuelve un error 502 o similar, comprobar que el backend
@@ -97,7 +97,7 @@ La PWA se compila con las variables de entorno de Vercel. Hay que indicar la URL
 y la clave pública VAPID:
 
 ```env
-VITE_API_URL=https://losing-law-frequent-lunch.trycloudflare.com/clasify_api
+VITE_API_URL=https://melissa-mixer-rough-roy.trycloudflare.com/clasify_api
 VITE_VAPID_PUBLIC_KEY=la_clave_publica_vapid
 ```
 
@@ -115,7 +115,7 @@ También se puede hacer con la CLI:
 cd /home/israelizqdo/Escritorio/4Carrera/ADI/P5/frontend-ionic
 
 npx vercel env add VITE_API_URL production
-# Pegar: https://losing-law-frequent-lunch.trycloudflare.com/clasify_api
+# Pegar: https://melissa-mixer-rough-roy.trycloudflare.com/clasify_api
 
 npx vercel env add VITE_VAPID_PUBLIC_KEY production
 # Pegar la clave pública VAPID
@@ -188,3 +188,27 @@ caminos:
 
 Si se elige la segunda opción, basta con sustituir `VITE_API_URL` por la URL permanente y volver a
 desplegar la PWA.
+
+## 10. Resultado de la validación
+
+La prueba se realizó el 2026-12-05 con el túnel
+`https://melissa-mixer-rough-roy.trycloudflare.com` y la PWA
+`https://frontend-ionic-chi.vercel.app`.
+
+| Comprobación | Resultado |
+|---|---|
+| Variables de Vercel | `VITE_API_URL` y `VITE_VAPID_PUBLIC_KEY` configuradas para Production |
+| Bundle desplegado | Apunta al túnel y ya no usa `localhost` para la API del navegador |
+| Login desde Vercel | Correcto con `ana@example.com` |
+| Peticiones a la API | Login, categorías y anuncios contra el túnel |
+| Service worker | Registrado, activo y controlando la página tras la recarga |
+| Instalabilidad PWA | Chrome no reporta errores de instalabilidad |
+| Modo offline | Aviso de sin conexión y recarga offline servida por el service worker |
+| Push | Suscripción creada, notificación “Nuevo favorito” recibida y suscripción eliminada al cerrar sesión |
+
+Evidencias:
+
+- `docs/evidencias/pwa-vercel-login.png`
+- `docs/evidencias/pwa-vercel-listado.png`
+- `docs/evidencias/pwa-offline.png`
+- `docs/evidencias/pwa-push-activadas.png`

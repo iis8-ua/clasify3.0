@@ -182,10 +182,15 @@ páginas. Dos anuncios están vendidos.
 | Android `npx cap run android` | Build e instalación correctos en emulador |
 | Recorrido completo en emulador | Login, creación, localización, detalle, edición, eliminación y logout correctos |
 | Cámara en emulador | Permiso denegado con aviso y fallback; captura y subida de foto correctas |
+| PWA desplegada con túnel | Login, listado y PWA operativos contra el backend temporal; peticiones al túnel y no a `localhost` |
+| PWA instalable | Chrome no reporta errores de instalabilidad; el clic manual de instalación no se automatizó |
+| PWA offline | Aviso de sin conexión y recarga offline servida por el service worker |
+| Push real en Chrome | Suscripción creada, notificación “Nuevo favorito” recibida y baja al cerrar sesión |
 | Vercel | Despliegue correcto en https://frontend-ionic-chi.vercel.app |
 
-El registro detallado está en [`docs/validacion-p5.md`](docs/validacion-p5.md). Incluye capturas y los
-vídeos `docs/evidencias/recorrido.mp4` y `docs/evidencias/camara.mp4`.
+El registro detallado está en [`docs/validacion-p5.md`](docs/validacion-p5.md). Incluye capturas, los
+vídeos `docs/evidencias/recorrido.mp4` y `docs/evidencias/camara.mp4`, y las capturas de la PWA en
+`docs/evidencias/pwa-*.png`.
 
 ## Funcionalidades adicionales de la Práctica 5
 
@@ -204,8 +209,9 @@ vídeos `docs/evidencias/recorrido.mp4` y `docs/evidencias/camara.mp4`.
   hay que desplegar el backend en una VM o servicio público. El procedimiento está en
   [`docs/despliegue-temporal.md`](docs/despliegue-temporal.md).
 - En iOS, las notificaciones push requieren la PWA instalada en la pantalla de inicio.
-- La instalación de la PWA, el modo offline y la recepción real de push siguen pendientes de una
-  comprobación específica con una suscripción y un backend público.
+- La instalación manual de la PWA desde la UI de Chrome no se ha automatizado; sí se ha comprobado
+  que Chrome no reporta errores de instalabilidad.
+- El push se ha validado en Chrome de escritorio; no se ha probado en un dispositivo físico.
 - La cámara se ha validado en el emulador; no se ha probado en un dispositivo físico.
 - El frontend de la Práctica 4 y el frontend React se conservan como referencia, pero no forman
   parte de la app móvil de la Práctica 5.
