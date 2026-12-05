@@ -1,7 +1,8 @@
 # Registro de validación de la Práctica 5
 
 - **Fecha de validación**: 2026-12-05.
-- **Alcance**: frontend Ionic, backend de la Práctica 1, PWA desplegada y app Android.
+- **Alcance**: frontend Ionic, backend de la Práctica 1, PWA desplegada y app Android. iOS queda fuera
+  de alcance.
 - **Entorno**: Ubuntu 24.04, Node.js `v26.8.2`, npm `11.19.1`, MySQL `8.0.46`, Java `21.0.13.1`.
 - **Backend**: `http://localhost:3000/clasify_api`.
 - **Frontend web/PWA**: `https://frontend-ionic-chi.vercel.app`.
@@ -99,7 +100,8 @@
   la imagen se previsualizó y se subió correctamente con el anuncio.
 - Para automatizar la segunda prueba se concedió el permiso con
   `adb shell pm grant com.clasify.app android.permission.CAMERA`.
-- Los proyectos `android/` e `ios/` no se versionan; se regeneran con `npx cap add`.
+- El proyecto `android/` no se versiona; se regenera con `npx cap add android`. iOS queda fuera de
+  alcance y no se incluye.
 
 ## 7. Evidencias
 
@@ -133,7 +135,6 @@
   al reiniciar el túnel y requiere que el equipo local esté encendido; para un entorno público
   permanente hay que desplegar el backend. El procedimiento está en
   [`docs/despliegue-temporal.md`](despliegue-temporal.md).
-- En iOS, las notificaciones push requieren la PWA instalada en la pantalla de inicio.
 - La PWA se ha instalado y probado offline en Chrome de escritorio y en Chrome del emulador Android;
   no se ha probado en un dispositivo físico.
 - El push se ha validado en Chrome de escritorio y en la PWA del emulador Android; no se ha probado

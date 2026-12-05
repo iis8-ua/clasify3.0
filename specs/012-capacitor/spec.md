@@ -115,7 +115,7 @@ dispositivo y comprobar que la cámara funciona.
 
 ### Functional Requirements
 
-- **FR-001**: El sistema MUST ofrecer una aplicación nativa para Android o iOS que pueda ejecutarse
+- **FR-001**: El sistema MUST ofrecer una aplicación nativa para Android que pueda ejecutarse
   en un emulador o dispositivo.
 - **FR-002**: La creación y la edición de anuncios MUST ofrecer la opción de capturar una foto con
   la cámara del dispositivo.
@@ -150,7 +150,7 @@ dispositivo y comprobar que la cámara funciona.
 
 - **Imagen del anuncio**: Foto capturada o seleccionada para un anuncio.
 - **Permiso de cámara**: Estado concedido, denegado o no solicitado.
-- **Proyecto nativo**: Proyecto Android o iOS generado y regenerable.
+- **Proyecto nativo**: Proyecto Android generado y regenerable.
 - **Ejecución nativa**: App ejecutada en emulador o dispositivo.
 
 ## Success Criteria *(mandatory)*
@@ -181,7 +181,7 @@ dispositivo y comprobar que la cámara funciona.
 
 ## Assumptions
 
-- La app nativa se genera para Android o iOS y se ejecuta en un emulador o dispositivo.
+- La app nativa se genera para Android y se ejecuta en un emulador o dispositivo.
 - La cámara es el único plugin nativo necesario para este apartado.
 - El selector de archivo es la alternativa en navegador y cuando la cámara no está disponible.
 - La imagen respeta los formatos y el tamaño admitidos por el anuncio.

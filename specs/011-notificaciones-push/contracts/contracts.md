@@ -24,7 +24,7 @@
 - Explicación antes de pedir permiso; nunca al abrir la app sin contexto.
 - Estados: no soportado, no solicitado, concedido, denegado, suscrito y error.
 - Al cerrar sesión se elimina o desactiva la suscripción.
-- En iOS se requiere la app instalada en la pantalla de inicio.
+- En Android se valida con la PWA instalada.
 
 ## Errores y estados
 

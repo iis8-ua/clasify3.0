@@ -18,7 +18,7 @@ Implementar suscripción push, permisos y envío de notificaciones por favorito,
 
 **Testing**: Vitest para servicios, stores y componentes; Playwright opcional para extremo a extremo; validación manual en dispositivo o emulador.
 
-**Target Platform**: Web móvil y PWA; Android/iOS mediante Capacitor en 012; navegadores modernos.
+**Target Platform**: Web móvil y PWA; Android mediante Capacitor en 012; iOS fuera de alcance; navegadores modernos.
 
 **Project Type**: Aplicación móvil Ionic Vue sobre un backend REST existente.
 

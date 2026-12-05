@@ -1,6 +1,6 @@
 # Tasks: Aplicación nativa y cámara
 
-> **Cierre de implementación (2026-12-05)**: las tareas cuyo objetivo está cubierto por la estructura final se marcan como completadas. Algunas rutas de archivo y pruebas concretas se consolidaron en componentes, `tests/unit`, `tests/e2e` y `docs/validacion.md`. Las tareas que dependen de iOS se dejan sin marcar en las specs correspondientes.
+> **Cierre de implementación (2026-12-05)**: las tareas cuyo objetivo está cubierto por la estructura final se marcan como completadas. Algunas rutas de archivo y pruebas concretas se consolidaron en componentes, `tests/unit`, `tests/e2e` y `docs/validacion.md`. Las tareas que dependen de iOS se dejan sin marcar y se identifican como no aplicables porque el alcance es solo Android.
 
 
 **Input**: Design documents from `specs/012-capacitor/`
@@ -30,7 +30,7 @@
 - [x] T002 Crear `frontend-ionic/capacitor.config.ts` con `webDir: 'dist'`.
 - [x] T003 Crear `frontend-ionic/src/services/camara.js`.
 - [x] T004 Documentar la regeneración de `android/` e `ios/` en `frontend-ionic/README.md`.
-- [ ] T005 Generar `frontend-ionic/android/` e `frontend-ionic/ios/` con `npx cap add` y `npx cap sync`.
+- [ ] T005 Generar `frontend-ionic/android/` e `frontend-ionic/ios/` con `npx cap add` y `npx cap sync`. **No aplicable: se entrega solo Android.**
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 

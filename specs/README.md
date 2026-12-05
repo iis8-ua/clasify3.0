@@ -118,7 +118,8 @@ como punto de entrada para los comandos de Spec Kit.
 ### 012-capacitor
 
 - **Historias:** 22.
-- **Incluye:** proyecto Android/iOS, cámara, permisos, fallback en navegador y regeneración.
+- **Incluye:** proyecto Android, cámara, permisos, fallback en navegador y regeneración. iOS queda
+  fuera de alcance.
 - **No incluye:** publicación en tiendas ni otros plugins.
 - **Cierre:** la cámara funciona en emulador o dispositivo y se explica la denegación.
 

@@ -9,7 +9,7 @@
 
 #### Especificación (spec)
 
-Se genera un proyecto Android o iOS con Capacitor y se ejecuta en un emulador o dispositivo. La app
+Se genera un proyecto Android con Capacitor y se ejecuta en un emulador o dispositivo. La app
 nativa usa el mismo frontend Ionic y el mismo backend.
 
 Se integra el plugin de **Cámara** de Capacitor en la creación y edición de anuncios. El usuario
@@ -28,7 +28,7 @@ Si la PWA o Capacitor usan orígenes distintos, se añaden a `FRONTEND_ORIGIN` d
 
 #### Criterios de aceptación
 
-- Existe un proyecto Android o iOS generado con Capacitor.
+- Existe un proyecto Android generado con Capacitor.
 - La app se ejecuta en un emulador o dispositivo.
 - La creación de anuncio ofrece usar la cámara.
 - La edición de anuncio ofrece usar la cámara.

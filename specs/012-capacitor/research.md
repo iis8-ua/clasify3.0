@@ -31,8 +31,9 @@
 
 ## Decisiones específicas
 
-### Capacitor con Android/iOS
-- **Decision**: Generar proyectos Android e iOS con Capacitor y ejecutar en emulador o dispositivo.
+### Capacitor con Android
+- **Decision**: Generar el proyecto Android con Capacitor y ejecutarlo en emulador o dispositivo. iOS
+  queda fuera de alcance.
 - **Rationale**: Es la vía exigida para el apartado de app nativa y permite usar la cámara.
 - **Alternatives considered**: Solo PWA. Se descarta porque no cumple el apartado nativo.
 

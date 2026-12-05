@@ -39,8 +39,8 @@ valoraciones. Los endpoints definitivos se fijan en la spec y el plan; como prop
 
 Los cambios de backend deben documentarse y probarse con Jest y Supertest. El cambio de backend no
 añade una puntuación independiente: el punto corresponde al apartado de notificaciones push. La PWA
-y el service worker son requisitos previos. En iOS solo funciona con la PWA instalada en la
-pantalla de inicio. Se graba un vídeo del funcionamiento en un móvil o emulador.
+y el service worker son requisitos previos. Se graba un vídeo del funcionamiento en un móvil o
+emulador Android.
 
 #### Criterios de aceptación
 
@@ -54,7 +54,7 @@ pantalla de inicio. Se graba un vídeo del funcionamiento en un móvil o emulado
 - El actor de la acción no recibe su propia notificación.
 - Al cerrar sesión se elimina o desactiva la suscripción.
 - Al volver a iniciar sesión se puede volver a suscribir si hay permiso.
-- La app funciona con la PWA instalada en iOS.
+- La app funciona con la PWA instalada en Android.
 - Se graba un vídeo en móvil o emulador mostrando la recepción.
 - Los cambios de backend están documentados.
 - Las pruebas del backend pasan.

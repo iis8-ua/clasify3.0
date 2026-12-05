@@ -38,4 +38,4 @@
   contratos) se resolverán en `plan.md`.
 - No quedan marcadores `[NEEDS CLARIFICATION]`.
 - Cobertura revisada: permiso, suscripción, tres eventos, no auto-notificación, denegación, logout,
-  iOS, accesibilidad, documentación y pruebas de los cambios de sistema.
+  Android, accesibilidad, documentación y pruebas de los cambios de sistema.

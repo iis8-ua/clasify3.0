@@ -413,7 +413,7 @@ Los cambios de backend deben documentarse y verificarse con Jest y Supertest.
 | `009-valoraciones` | 19 | Crear, editar, eliminar valoración, recibidas y escritas, paginación móvil | Moderación, respuestas, votos | Se valora a otro usuario y se consultan las valoraciones |
 | `010-pwa` | 20 | Manifest, iconos, service worker, offline, HTTPS, despliegue, instalación | Push, sync en segundo plano | La app se instala y muestra un mensaje comprensible sin conexión |
 | `011-notificaciones-push` | 21 | Permiso, suscripción, baja, VAPID, eventos de favorito/mensaje/valoración, backend y pruebas | Email, SMS, marketing | El usuario recibe push de los tres eventos y se limpia al cerrar sesión |
-| `012-capacitor` | 22 | Proyecto Android/iOS, cámara, permisos, fallback en navegador, regeneración | Publicación en tiendas, otros plugins | La cámara funciona en emulador o dispositivo y se explica la denegación |
+| `012-capacitor` | 22 | Proyecto Android, cámara, permisos, fallback en navegador, regeneración | Publicación en tiendas, otros plugins | La cámara funciona en emulador o dispositivo y se explica la denegación |
 | `013-validacion-movil` | 23 | Casos móviles, recorrido completo, dispositivo/emulador, vídeos, evidencias | CI/CD, auditoría de seguridad | El recorrido completo y las ampliaciones quedan documentados y son repetibles |
 
 ## 8. Prompts para Spec Kit

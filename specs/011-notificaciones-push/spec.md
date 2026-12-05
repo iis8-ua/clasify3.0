@@ -131,7 +131,7 @@ y comprobar que la suscripción se elimina o desactiva.
 - El actor intenta notificarse a sí mismo.
 - El evento se produce varias veces seguidas.
 - La notificación no se puede entregar.
-- El usuario usa iOS con la aplicación instalada en la pantalla de inicio.
+- El usuario usa Android con la PWA instalada.
 
 ## Requirements *(mandatory)*
 
@@ -163,7 +163,7 @@ y comprobar que la suscripción se elimina o desactiva.
 - **FR-015**: Al volver a iniciar sesión con permiso, el usuario MUST poder reactivar la suscripción.
 - **FR-016**: El sistema MUST documentar y probar los cambios necesarios para almacenar
   suscripciones y enviar notificaciones desde el sistema que gestiona los eventos.
-- **FR-017**: En iOS, las notificaciones MUST funcionar cuando la aplicación esté instalada en la
+- **FR-017**: En Android, las notificaciones MUST funcionar cuando la PWA esté instalada y abierta.
   pantalla de inicio.
 - **FR-018**: La configuración de notificaciones MUST ser operable con teclado y lector de pantalla.
 - **FR-019**: El sistema MUST usar los datos y servicios existentes de favoritos, mensajes y
@@ -222,7 +222,7 @@ y comprobar que la suscripción se elimina o desactiva.
   del destinatario.
 - El usuario puede revocar el permiso desde el sistema operativo.
 - Los cambios de sistema se documentan y se prueban.
-- En iOS se requiere la aplicación instalada en la pantalla de inicio.
+- En Android se valida con la PWA instalada.
 - No se envían notificaciones de marketing.
 
 ## Out of Scope

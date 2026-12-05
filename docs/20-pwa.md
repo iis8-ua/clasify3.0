@@ -22,8 +22,8 @@ La PWA se despliega con HTTPS en un hosting como Firebase Hosting, Netlify o Ver
 instalarse desde el móvil y abrirse en modo standalone. Se comprueba en un dispositivo real o
 emulado, no solo en el navegador de escritorio.
 
-La app debe indicar cuándo hay una actualización disponible y permitir recargar. En iOS se añaden
-las etiquetas y recursos necesarios para la instalación. La interfaz respeta las áreas seguras.
+La app debe indicar cuándo hay una actualización disponible y permitir recargar. La interfaz respeta
+las áreas seguras.
 
 #### Criterios de aceptación
 

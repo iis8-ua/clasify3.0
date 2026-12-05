@@ -212,7 +212,7 @@ vídeos `docs/evidencias/recorrido.mp4`, `docs/evidencias/camara.mp4`,
   al reiniciar el túnel y requiere que el equipo local esté encendido; para una entrega permanente
   hay que desplegar el backend en una VM o servicio público. El procedimiento está en
   [`docs/despliegue-temporal.md`](docs/despliegue-temporal.md).
-- En iOS, las notificaciones push requieren la PWA instalada en la pantalla de inicio.
+- La entrega se limita a Android; no se incluye proyecto iOS.
 - La PWA se ha instalado y probado offline en Chrome de escritorio y en Chrome del emulador Android;
   no se ha probado en un dispositivo físico.
 - El push se ha validado en Chrome de escritorio y en la PWA del emulador Android; no se ha probado

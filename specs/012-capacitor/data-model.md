@@ -11,7 +11,7 @@
 - **Reglas**: si se deniega, se ofrece galería o selector.
 
 ## ProyectoNativo
-- **Campos**: plataforma Android/iOS, configuración de Capacitor.
+- **Campos**: plataforma Android, configuración de Capacitor.
 - **Reglas**: se regenera desde el código fuente y no se incluye en el zip.
 
 ## Reglas transversales
