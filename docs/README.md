@@ -4,6 +4,8 @@ Documentación de referencia para construir el frontend Ionic de Clasify contra 
 existente. Estas historias describen el trabajo del frontend móvil y, en la historia 21, los cambios
 de backend necesarios para las notificaciones push.
 
+La guía para ejecutar y corregir la entrega está en [guia-corrector.md](guia-corrector.md).
+
 ## Alcance vigente
 
 El alcance acordado es **todo el frontend de la Práctica 4 adaptado a Ionic**, más las ampliaciones

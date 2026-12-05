@@ -9,6 +9,9 @@ Capacitor sobre el backend REST existente.
 - **PWA desplegada**: https://frontend-ionic-chi.vercel.app
 - **App nativa**: proyecto Android generado con Capacitor; se ejecuta en emulador o dispositivo.
 
+> **Para el corrector:** la guía paso a paso para ejecutar la práctica desde el zip, sin túnel o
+> con túnel, está en [`docs/guia-corrector.md`](docs/guia-corrector.md).
+
 ## Estructura
 
 ```text
