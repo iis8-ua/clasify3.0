@@ -118,6 +118,8 @@ npm run preview
 
 La PWA de producción está en https://frontend-ionic-chi.vercel.app. Para que el login funcione desde
 Internet, el backend debe estar accesible por HTTPS y su origen debe añadirse a `FRONTEND_ORIGIN`.
+En Vercel deben configurarse `VITE_API_URL` con la URL pública del backend y
+`VITE_VAPID_PUBLIC_KEY` con la clave pública VAPID en Project Settings → Environment Variables.
 
 ## App Android
 

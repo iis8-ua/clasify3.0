@@ -56,6 +56,8 @@
 - La instalación y el modo offline quedan pendientes de comprobar en el emulador.
 - La PWA desplegada apunta al backend local; para usarla con login real desde Internet hay que
   configurar `VITE_API_URL` con una URL pública del backend y añadirla a `FRONTEND_ORIGIN`.
+  En Vercel hay que definir `VITE_API_URL` y `VITE_VAPID_PUBLIC_KEY` en las variables de entorno del
+  proyecto.
 
 ## 5. Notificaciones push
 
