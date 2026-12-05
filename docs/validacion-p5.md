@@ -26,6 +26,10 @@
 | Login correcto | Introducir `ana@example.com` / `Clasify123!` | Acceso al listado | Correcto |
 | Listado | Abrir la tab Anuncios | Anuncios con título, precio, categoría, estado y fecha | Correcto, 20 anuncios en la primera página |
 | Detalle | Pulsar un anuncio | Detalle del anuncio | Correcto |
+| Anuncios similares | Abrir un detalle | Sección “Anuncios similares” | Correcto |
+| Valoraciones del perfil propio | Abrir la tab Perfil | Secciones de recibidas y escritas | Correcto; escritas vacías con los datos actuales |
+| Refresco de “Mis anuncios” | Gesto de refresco en Perfil | Perfil y anuncios recargados | Pendiente de comprobación manual |
+| Paginación de valoraciones públicas | Perfil con más de 20 valoraciones | Cargar más valoraciones | Implementado; pendiente de datos suficientes |
 | PWA remota | Abrir `/`, `/manifest.webmanifest`, `/sw.js` y el icono 192 | Respuesta `200` | Correcto |
 | App Android | Instalar y abrir el APK | App nativa operativa | Correcto |
 | Creación desde la UI | Rellenar y publicar un anuncio | Anuncio creado | Pendiente de comprobación manual |
