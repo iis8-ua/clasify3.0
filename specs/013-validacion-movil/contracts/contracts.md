@@ -21,7 +21,7 @@
 
 - No se implementa interfaz nueva.
 - Se validan navegación, formularios, estados y accesibilidad.
-- Se registran los resultados en `docs/validacion-p5.md`.
+- Se registran los resultados en `docs/validacion.md`.
 - Se documentan las limitaciones en el README.
 
 ## Errores y estados

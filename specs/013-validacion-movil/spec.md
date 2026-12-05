@@ -198,7 +198,7 @@ las limitaciones coinciden con lo observado.
 - Usuarios de prueba del seed.
 - Dispositivo móvil real o emulador.
 - Herramientas de prueba y grabación disponibles.
-- Documentación `README.md` y `docs/validacion-p5.md`.
+- Documentación `README.md` y `docs/validacion.md`.
 
 ## Assumptions
 

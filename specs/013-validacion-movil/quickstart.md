@@ -51,7 +51,7 @@ npm run dev
 **Resultado esperado**: la cámara y el fallback funcionan y se graba el vídeo.
 
 ### Documentación
-1. Completar `docs/validacion-p5.md`.
+1. Completar `docs/validacion.md`.
 2. Revisar limitaciones en el README.
 
 **Resultado esperado**: la validación se puede repetir y no contiene resultados hipotéticos.
@@ -59,5 +59,5 @@ npm run dev
 ## Evidencias
 
 - Registrar el comando, el entorno, el dispositivo o emulador y el resultado.
-- Documentar los resultados en `docs/validacion-p5.md`.
+- Documentar los resultados en `docs/validacion.md`.
 - Si se modifica el backend, ejecutar `cd backend && npm test`.

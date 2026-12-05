@@ -51,5 +51,5 @@ npm run dev
 ## Evidencias
 
 - Registrar el comando, el entorno, el dispositivo o emulador y el resultado.
-- Documentar los resultados en `docs/validacion-p5.md`.
+- Documentar los resultados en `docs/validacion.md`.
 - Si se modifica el backend, ejecutar `cd backend && npm test`.

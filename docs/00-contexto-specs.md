@@ -542,7 +542,7 @@ Además, según las ampliaciones:
 - Registrar comandos, entorno, dispositivo o emulador y resultados.
 - Grabar al menos un vídeo del recorrido completo en dispositivo o emulador.
 - Grabar vídeos específicos de PWA, push y Capacitor.
-- Documentar los resultados en `docs/validacion-p5.md`.
+- Documentar los resultados en `docs/validacion.md`.
 - Documentar las limitaciones conocidas en el `README.md`.
 
 ### Definición de terminado

@@ -18,7 +18,7 @@
 
 - Frontend: `frontend-ionic/src/` y `frontend-ionic/tests/`
 - Backend (solo 011 y CORS de 012): `backend/src/` y `backend/tests/`
-- Documentación de validación: `docs/validacion-p5.md`
+- Documentación de validación: `docs/validacion.md`
 
 
 ## Phase 1: Setup (Shared Infrastructure)
@@ -50,7 +50,7 @@
 
 - [ ] T011 [US1] Completar el manifest con nombre, iconos, colores y `display: standalone` en `frontend-ionic/public/manifest.webmanifest`.
 - [ ] T012 [US1] Configurar el registro del service worker y la instalación en `frontend-ionic/src/sw.js`.
-- [ ] T013 [US1] Documentar la instalación y la URL de despliegue en `docs/validacion-p5.md`.
+- [ ] T013 [US1] Documentar la instalación y la URL de despliegue en `docs/validacion.md`.
 
 
 ## Phase 4: User Story 2 - Usar la aplicación sin conexión (Priority: P1)
@@ -84,14 +84,14 @@
 
 - [ ] T019 [US3] Implementar el aviso de actualización en `pwa.js` en `frontend-ionic/src/services/pwa.js`.
 - [ ] T020 [US3] Permitir recargar conservando la sesión en `frontend-ionic/src/services/pwa.js`.
-- [ ] T021 [US3] Documentar el flujo de actualización en `docs/validacion-p5.md`.
+- [ ] T021 [US3] Documentar el flujo de actualización en `docs/validacion.md`.
 
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
 - [ ] T022 Ejecutar `cd frontend-ionic && npm run build` y `npm run preview` en `frontend-ionic/package.json`.
 - [ ] T023 Comprobar instalación y offline en dispositivo o emulador en `frontend-ionic/src/sw.js`.
-- [ ] T024 Actualizar `README.md` y `docs/validacion-p5.md` con la URL de despliegue y los resultados.
+- [ ] T024 Actualizar `README.md` y `docs/validacion.md` con la URL de despliegue y los resultados.
 - [ ] T025 Crear `frontend-ionic/tests/pwa/pwa.spec.js` con instalación, offline y actualización.
 
 ## Dependencies & Execution Order
@@ -118,5 +118,5 @@
 - Las tareas de prueba se ejecutan antes de la implementación correspondiente.
 - Detenerse al finalizar cada tarea y validar antes de continuar.
 - No añadir comentarios al código.
-- Actualizar `docs/validacion-p5.md` y el README cuando cambie el comportamiento.
+- Actualizar `docs/validacion.md` y el README cuando cambie el comportamiento.
 - No modificar el backend salvo en `011-notificaciones-push` y los orígenes CORS de `012-capacitor`.

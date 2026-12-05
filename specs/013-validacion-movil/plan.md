@@ -88,7 +88,7 @@ backend/                      # solo 011 o CORS de 012
 
 **Files for this feature**:
 
-- `docs/validacion-p5.md`
+- `docs/validacion.md`
 - `frontend-ionic/tests/integracion/backendReal.spec.js`
 - `frontend-ionic/tests/e2e/recorrido.spec.js`
 - `frontend-ionic/playwright.config.js`

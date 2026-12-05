@@ -178,6 +178,7 @@ páginas. Dos anuncios están vendidos.
 |---|---|
 | Backend `npm test` | 7 suites, 311 pruebas correctas |
 | Frontend `npm run test:unit` | 3 archivos, 7 pruebas correctas |
+| Frontend `npm run test:e2e` | 2 pruebas correctas en Chrome móvil |
 | Frontend `npm run build` | Correcto; PWA con 15 recursos precacheados |
 | Android `npx cap run android` | Build e instalación correctos en emulador |
 | Registro y recarga de sesión | Registro correcto, sin formulario superpuesto; la recarga mantiene la sesión |
@@ -189,7 +190,7 @@ páginas. Dos anuncios están vendidos.
 | Push real en Chrome | Suscripción creada, notificación “Nuevo favorito” recibida y baja al cerrar sesión |
 | Vercel | Despliegue correcto en https://frontend-ionic-chi.vercel.app |
 
-El registro detallado está en [`docs/validacion-p5.md`](docs/validacion-p5.md). Incluye capturas, los
+El registro detallado está en [`docs/validacion.md`](docs/validacion.md). Incluye capturas, los
 vídeos `docs/evidencias/recorrido.mp4` y `docs/evidencias/camara.mp4`, y las capturas de la PWA en
 `docs/evidencias/pwa-*.png`, incluida `pwa-instalada.png`.
 

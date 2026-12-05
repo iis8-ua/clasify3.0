@@ -18,7 +18,7 @@
 
 - Frontend: `frontend-ionic/src/` y `frontend-ionic/tests/`
 - Backend (solo 011 y CORS de 012): `backend/src/` y `backend/tests/`
-- Documentación de validación: `docs/validacion-p5.md`
+- Documentación de validación: `docs/validacion.md`
 
 
 ## Phase 1: Setup (Shared Infrastructure)
@@ -114,7 +114,7 @@
 
 - [ ] T032 Crear `frontend-ionic/src/pages/NotFoundPage.vue` y conectarla al 404.
 - [ ] T033 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
-- [ ] T034 Actualizar `README.md`, `docs/validacion-p5.md` y las notas de la spec 001.
+- [ ] T034 Actualizar `README.md`, `docs/validacion.md` y las notas de la spec 001.
 
 ## Dependencies & Execution Order
 
@@ -141,5 +141,5 @@
 - Las tareas de prueba se ejecutan antes de la implementación correspondiente.
 - Detenerse al finalizar cada tarea y validar antes de continuar.
 - No añadir comentarios al código.
-- Actualizar `docs/validacion-p5.md` y el README cuando cambie el comportamiento.
+- Actualizar `docs/validacion.md` y el README cuando cambie el comportamiento.
 - No modificar el backend salvo en `011-notificaciones-push` y los orígenes CORS de `012-capacitor`.

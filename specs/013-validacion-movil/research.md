@@ -42,7 +42,7 @@
 - **Alternatives considered**: Capturas estáticas o modo responsive de escritorio. Se descartan porque no demuestran la app móvil.
 
 ### Registro de evidencias
-- **Decision**: Documentar en `docs/validacion-p5.md` pasos, datos, resultados esperados y obtenidos, entorno, dispositivo y comandos.
+- **Decision**: Documentar en `docs/validacion.md` pasos, datos, resultados esperados y obtenidos, entorno, dispositivo y comandos.
 - **Rationale**: Permite repetir y auditar la validación.
 - **Alternatives considered**: Resultados solo en el README. Se descarta por falta de detalle.
 

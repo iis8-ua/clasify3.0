@@ -43,13 +43,13 @@ Se graba un vídeo del recorrido completo y vídeos específicos de PWA, push y 
 documentación indica el dispositivo o emulador, cómo se accedió a la app, los datos o usuario
 necesarios y los resultados obtenidos.
 
-Los resultados se registran en `docs/validacion-p5.md`. Si se modifica el backend, se ejecuta
+Los resultados se registran en `docs/validacion.md`. Si se modifica el backend, se ejecuta
 `cd backend && npm test` y se registran los resultados. Los errores conocidos se documentan en el
 README.
 
 #### Criterios de aceptación
 
-- Existe un documento `docs/validacion-p5.md` con el registro de comprobaciones.
+- Existe un documento `docs/validacion.md` con el registro de comprobaciones.
 - Se documentan los comandos ejecutados y sus resultados.
 - Se documenta el entorno, el dispositivo o emulador y la fecha.
 - Se cubren los casos mínimos enumerados en la especificación.

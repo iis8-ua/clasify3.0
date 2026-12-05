@@ -18,7 +18,7 @@
 
 - Frontend: `frontend-ionic/src/` y `frontend-ionic/tests/`
 - Backend (solo 011 y CORS de 012): `backend/src/` y `backend/tests/`
-- Documentación de validación: `docs/validacion-p5.md`
+- Documentación de validación: `docs/validacion.md`
 
 
 ## Phase 1: Setup (Shared Infrastructure)
@@ -120,14 +120,14 @@
 - [ ] T028 [US5] Mostrar el estado denegado y la ayuda de configuración en `frontend-ionic/src/pages/PerfilNotificacionesPage.vue`.
 - [ ] T029 [US5] Eliminar o desactivar la suscripción al cerrar sesión en `frontend-ionic/src/services/notificacionesService.js`.
 - [ ] T030 [US5] Permitir reactivar la suscripción tras un nuevo login con permiso en `frontend-ionic/src/pages/PerfilNotificacionesPage.vue`.
-- [ ] T031 [US5] Documentar y comprobar el requisito de PWA instalada en iOS en `docs/validacion-p5.md`.
+- [ ] T031 [US5] Documentar y comprobar el requisito de PWA instalada en iOS en `docs/validacion.md`.
 
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
 - [ ] T032 Documentar los endpoints y la tabla en `backend/README.md` o `docs/`.
 - [ ] T033 Ejecutar `cd backend && npm test` y `cd frontend-ionic && npm run test:unit` en `backend/package.json`.
-- [ ] T034 Grabar el vídeo de recepción en móvil o emulador y actualizar `docs/validacion-p5.md`.
+- [ ] T034 Grabar el vídeo de recepción en móvil o emulador y actualizar `docs/validacion.md`.
 
 ## Dependencies & Execution Order
 
@@ -153,5 +153,5 @@
 - Las tareas de prueba se ejecutan antes de la implementación correspondiente.
 - Detenerse al finalizar cada tarea y validar antes de continuar.
 - No añadir comentarios al código.
-- Actualizar `docs/validacion-p5.md` y el README cuando cambie el comportamiento.
+- Actualizar `docs/validacion.md` y el README cuando cambie el comportamiento.
 - No modificar el backend salvo en `011-notificaciones-push` y los orígenes CORS de `012-capacitor`.

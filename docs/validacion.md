@@ -14,6 +14,7 @@
 |---|---|---|
 | Pruebas del backend | `cd backend && npm test` | 7 suites, 311 pruebas correctas, 0 fallos, 172,799 s |
 | Pruebas del frontend | `cd frontend-ionic && npm run test:unit` | 3 archivos, 7 pruebas correctas, 0 fallos |
+| Pruebas E2E del frontend | `cd frontend-ionic && npm run test:e2e` | 2 pruebas correctas en Chrome móvil |
 | Build del frontend | `cd frontend-ionic && npm run build` | Build correcto; PWA con 15 entradas precacheadas |
 | Build y despliegue Android | `npx cap run android --no-sync --target emulator-5554` | Gradle correcto y APK instalada en el emulador |
 | Despliegue PWA | `npx vercel --prod --yes` | Despliegue correcto en Vercel |

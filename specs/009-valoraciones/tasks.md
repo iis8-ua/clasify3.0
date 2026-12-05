@@ -18,7 +18,7 @@
 
 - Frontend: `frontend-ionic/src/` y `frontend-ionic/tests/`
 - Backend (solo 011 y CORS de 012): `backend/src/` y `backend/tests/`
-- Documentación de validación: `docs/validacion-p5.md`
+- Documentación de validación: `docs/validacion.md`
 
 
 ## Phase 1: Setup (Shared Infrastructure)
@@ -109,7 +109,7 @@
 
 - [ ] T027 Revisar accesibilidad del formulario y de las listas en `frontend-ionic/src/components/valoraciones/FormularioValoracion.vue`.
 - [ ] T028 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
-- [ ] T029 Actualizar `README.md` y `docs/validacion-p5.md` con las comprobaciones de valoraciones.
+- [ ] T029 Actualizar `README.md` y `docs/validacion.md` con las comprobaciones de valoraciones.
 
 ## Dependencies & Execution Order
 
@@ -135,5 +135,5 @@
 - Las tareas de prueba se ejecutan antes de la implementación correspondiente.
 - Detenerse al finalizar cada tarea y validar antes de continuar.
 - No añadir comentarios al código.
-- Actualizar `docs/validacion-p5.md` y el README cuando cambie el comportamiento.
+- Actualizar `docs/validacion.md` y el README cuando cambie el comportamiento.
 - No modificar el backend salvo en `011-notificaciones-push` y los orígenes CORS de `012-capacitor`.

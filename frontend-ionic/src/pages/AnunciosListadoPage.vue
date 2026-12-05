@@ -39,6 +39,14 @@
       </StatePanel>
     </ion-content>
 
+    <ion-toast
+      :is-open="toast.abierto"
+      :message="toast.mensaje"
+      :color="toast.color"
+      :duration="2500"
+      @did-dismiss="toast.abierto = false"
+    />
+
     <ion-modal :is-open="mostrarFiltros" @did-dismiss="mostrarFiltros = false">
       <ion-header>
         <ion-toolbar>
@@ -105,6 +113,7 @@ import {
   IonSelect,
   IonSelectOption,
   IonTitle,
+  IonToast,
   IonToolbar,
   onIonViewWillEnter
 } from '@ionic/vue'
@@ -126,6 +135,7 @@ const pagina = ref(1)
 const paginas = ref(0)
 const cargando = ref(false)
 const mostrarFiltros = ref(false)
+const toast = reactive({ abierto: false, mensaje: '', color: 'danger' })
 const filtros = reactive({
   texto: '',
   categoria: '',
@@ -158,6 +168,9 @@ async function cargarPagina(numero, reemplazar) {
     if (reemplazar) {
       estado.value = 'error'
       mensajeError.value = error?.mensaje ?? 'No se ha podido cargar el listado.'
+    } else {
+      toast.mensaje = error?.mensaje ?? 'No se ha podido cargar la página siguiente.'
+      toast.abierto = true
     }
   } finally {
     cargando.value = false

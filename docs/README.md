@@ -106,6 +106,5 @@ proyecto.
 
 ## Validación
 
-La validación de la Práctica 4 se conserva en [validacion.md](validacion.md). La validación de la
-Práctica 5 se registra en [validacion-p5.md](validacion-p5.md), con dispositivo o emulador, comandos,
-resultados y vídeos.
+La validación de la Práctica 5 se registra en [validacion.md](validacion.md), con dispositivo o
+emulador, comandos, resultados y vídeos.
