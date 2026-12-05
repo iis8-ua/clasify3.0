@@ -201,3 +201,19 @@ http://ionicframework.com/docs/theming/ */
   color: var(--ion-color-medium);
   font-size: 0.9rem;
 }
+
+.actualizacion {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  font-size: 0.9rem;
+}
