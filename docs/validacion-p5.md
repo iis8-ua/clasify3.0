@@ -1,115 +1,94 @@
 # Registro de validación de la Práctica 5
 
-- **Estado:** pendiente de ejecución.
-- **Fecha de creación:** 2026-12-05.
-- **Alcance:** frontend Ionic de la Práctica 5 contra el backend real de la Práctica 1.
-- **Entorno:** pendiente de registrar.
-- **Dispositivo o emulador:** pendiente de registrar.
-- **Backend:** `http://localhost:3000/clasify_api`.
-- **PWA desplegada:** pendiente de registrar.
-
-> Este documento debe completarse con resultados reales. No se admiten resultados hipotéticos.
+- **Fecha de validación**: 2026-12-05.
+- **Alcance**: frontend Ionic, backend de la Práctica 1, PWA desplegada y app Android.
+- **Entorno**: Ubuntu 24.04, Node.js `v26.8.2`, npm `11.19.1`, MySQL `8.0.46`, Java `21.0.13.1`.
+- **Backend**: `http://localhost:3000/clasify_api`.
+- **Frontend web/PWA**: `https://frontend-ionic-chi.vercel.app`.
+- **Dispositivo**: emulador Android `Medium_Phone_API_37.0` (`emulator-5554`).
+- **Usuarios de prueba**: `ana@example.com` y `carlos@example.com`, contraseña `Clasify123!`.
 
 ## 1. Comprobaciones automatizadas
 
 | Comprobación | Comando | Resultado obtenido |
 |---|---|---|
-| Pruebas del backend | `cd backend && npm test` | Pendiente |
-| Pruebas del frontend | Pendiente de decidir en el plan | Pendiente |
-| Build del frontend | Pendiente de decidir en el plan | Pendiente |
-| Integración con el backend real | Pendiente de decidir en el plan | Pendiente |
+| Pruebas del backend | `cd backend && npm test` | 7 suites, 311 pruebas correctas, 0 fallos, 172,799 s |
+| Pruebas del frontend | `cd frontend-ionic && npm run test:unit` | 3 archivos, 7 pruebas correctas, 0 fallos |
+| Build del frontend | `cd frontend-ionic && npm run build` | Build correcto; PWA con 15 entradas precacheadas |
+| Build y despliegue Android | `npx cap run android --no-sync --target emulator-5554` | Gradle correcto y APK instalada en el emulador |
+| Despliegue PWA | `npx vercel --prod --yes` | Despliegue correcto en Vercel |
 
 ## 2. Pruebas manuales
 
 | Comprobación | Pasos | Resultado esperado | Resultado obtenido |
 |---|---|---|---|
-| Login correcto | Pendiente | Sesión iniciada y listado visible | Pendiente |
-| Login incorrecto | Pendiente | Mensaje general sin revelar el email | Pendiente |
-| Ruta privada sin sesión | Pendiente | Redirección al login | Pendiente |
-| Logout | Pendiente | Sesión eliminada y pila limpia | Pendiente |
-| Botón atrás tras logout | Pendiente | No vuelve a pantallas privadas | Pendiente |
-| Listado con datos | Pendiente | Anuncios visibles | Pendiente |
-| Listado vacío | Pendiente | Estado vacío diferenciado | Pendiente |
-| Error al cargar el listado | Pendiente | Error con reintento | Pendiente |
-| Página adicional | Pendiente | Se añaden elementos sin recargar | Pendiente |
-| Fin del listado | Pendiente | Mensaje de fin y sin peticiones extra | Pendiente |
-| Fallo de página adicional | Pendiente | Error recuperable sin perder datos | Pendiente |
-| Pull-to-refresh | Pendiente | Listado reiniciado | Pendiente |
-| Creación válida | Pendiente | Anuncio creado y visible | Pendiente |
-| Creación inválida | Pendiente | Errores junto a los campos | Pendiente |
-| Edición válida | Pendiente | Cambio visible en detalle y listado | Pendiente |
-| Edición inválida | Pendiente | Errores junto a los campos | Pendiente |
-| Cancelar edición | Pendiente | Sin petición y sin cambios | Pendiente |
-| Cancelar borrado | Pendiente | Anuncio conservado | Pendiente |
-| Eliminación | Pendiente | Anuncio eliminado y listado actualizado | Pendiente |
-| Permisos de autor | Pendiente | Acciones solo para el autor | Pendiente |
-| Teclado virtual | Pendiente | Tipo de teclado adecuado | Pendiente |
-| Sesión al recargar | Pendiente | Sesión recuperada | Pendiente |
-| `401` | Pendiente | Sesión limpiada y login solicitado | Pendiente |
+| Arranque de la app | Abrir la app en el emulador | Pantalla de login | Correcto |
+| Login correcto | Introducir `ana@example.com` / `Clasify123!` | Acceso al listado | Correcto |
+| Listado | Abrir la tab Anuncios | Anuncios con título, precio, categoría, estado y fecha | Correcto, 20 anuncios en la primera página |
+| Detalle | Pulsar un anuncio | Detalle del anuncio | Correcto |
+| PWA remota | Abrir `/`, `/manifest.webmanifest`, `/sw.js` y el icono 192 | Respuesta `200` | Correcto |
+| App Android | Instalar y abrir el APK | App nativa operativa | Correcto |
+| Creación desde la UI | Rellenar y publicar un anuncio | Anuncio creado | Pendiente de comprobación manual |
+| Edición desde la UI | Editar un anuncio propio | Cambio visible | Pendiente de comprobación manual |
+| Eliminación desde la UI | Eliminar con confirmación | Anuncio eliminado | Pendiente de comprobación manual |
+| Cámara de Capacitor | Hacer una foto desde crear/editar | Imagen adjunta | Pendiente de comprobación manual |
+| Push real | Activar notificaciones y provocar un evento | Aviso recibido | Pendiente de comprobación con suscripción real |
+| Instalación PWA | Instalar la PWA en el emulador | App instalada | Pendiente de comprobación manual |
+| Offline PWA | Abrir la PWA sin red | Mensaje de sin conexión | Pendiente de comprobación manual |
 
 ## 3. Recorrido completo
 
 | Paso | Datos utilizados | Resultado esperado | Resultado obtenido | Evidencia |
 |---|---|---|---|---|
-| Iniciar sesión | Usuario de prueba | Sesión iniciada | Pendiente | Pendiente |
-| Crear anuncio | Título, descripción, precio, categoría e imagen | Anuncio creado y visible | Pendiente | Pendiente |
-| Localizar en listado | Título o filtro | Anuncio localizado | Pendiente | Pendiente |
-| Consultar detalle | Identificador del anuncio | Detalle correcto y acciones de autor | Pendiente | Pendiente |
-| Editar | Campo modificado | Cambio visible en detalle y listado | Pendiente | Pendiente |
-| Eliminar | Identificador y confirmación | Anuncio eliminado | Pendiente | Pendiente |
-| Cerrar sesión | Acción de logout | Sesión eliminada y sin volver atrás | Pendiente | Pendiente |
+| Iniciar sesión | `ana@example.com` / `Clasify123!` | Sesión iniciada | Correcto | `docs/evidencias/login.png` |
+| Crear anuncio | Título, descripción, precio y categoría | Anuncio creado | Pendiente | — |
+| Localizar en listado | Título o filtro | Anuncio localizado | Correcto para el listado general | `docs/evidencias/listado.png` |
+| Consultar detalle | Identificador del anuncio | Detalle correcto | Correcto | `docs/evidencias/detalle.png` |
+| Editar | Campo modificado | Cambio visible | Pendiente | — |
+| Eliminar | Identificador y confirmación | Anuncio eliminado | Pendiente | — |
+| Cerrar sesión | Acción de logout | Sesión eliminada | Pendiente de comprobación manual | — |
 
 ## 4. PWA
 
-| Comprobación | Resultado esperado | Resultado obtenido |
-|---|---|---|
-| Manifest válido | La app es instalable | Pendiente |
-| Service worker | Se registra correctamente | Pendiente |
-| Instalación | La app se instala y abre en standalone | Pendiente |
-| Sin conexión | Mensaje comprensible | Pendiente |
-| Caché privada | No se cachean datos privados | Pendiente |
-| Despliegue HTTPS | URL accesible | Pendiente |
+- URL de producción: `https://frontend-ionic-chi.vercel.app`.
+- `manifest.webmanifest`, `sw.js` e iconos responden con `200`.
+- El build genera service worker en modo `injectManifest` y precachea 15 recursos.
+- La instalación y el modo offline quedan pendientes de comprobar en el emulador.
+- La PWA desplegada apunta al backend local; para usarla con login real desde Internet hay que
+  configurar `VITE_API_URL` con una URL pública del backend y añadirla a `FRONTEND_ORIGIN`.
 
 ## 5. Notificaciones push
 
-| Comprobación | Resultado esperado | Resultado obtenido |
-|---|---|---|
-| Permiso desde Perfil → Notificaciones | Se explica antes de pedir permiso | Pendiente |
-| Permiso denegado | Mensaje comprensible | Pendiente |
-| Nuevo favorito | Notificación al autor | Pendiente |
-| Nuevo mensaje | Notificación al destinatario | Pendiente |
-| Nueva valoración | Notificación al usuario valorado | Pendiente |
-| Logout | Suscripción eliminada o desactivada | Pendiente |
-| Vídeo | Recorrido en móvil o emulador | Pendiente |
+- El backend incluye la tabla `suscripciones_push`, los endpoints
+  `POST/DELETE /usuarios/me/push-suscripciones` y el envío desde favoritos, mensajes y valoraciones.
+- Las claves VAPID están configuradas en `backend/.env` y la clave pública en
+  `frontend-ionic/.env`.
+- Las pruebas del backend cubren el alta, la baja y la validación de suscripciones.
+- La recepción real de una notificación queda pendiente de probar con una suscripción de un
+  dispositivo o emulador.
 
 ## 6. Capacitor
 
-| Comprobación | Resultado esperado | Resultado obtenido |
-|---|---|---|
-| Proyecto Android/iOS | Generado y ejecutable | Pendiente |
-| Cámara en crear | Imagen seleccionada y subida | Pendiente |
-| Cámara en editar | Imagen seleccionada y subida | Pendiente |
-| Permiso denegado | Mensaje y alternativa de galería | Pendiente |
-| Navegador | Fallback al selector de archivo | Pendiente |
-| Vídeo | Uso de la cámara en emulador o dispositivo | Pendiente |
+- Proyecto Android generado con Capacitor.
+- La app se compila e instala en el emulador `Medium_Phone_API_37.0`.
+- La cámara está integrada en crear/editar con fallback a selector de archivo.
+- La captura real con cámara y la denegación de permiso quedan pendientes de comprobación manual.
+- Los proyectos `android/` e `ios/` no se versionan; se regeneran con `npx cap add`.
 
-## 7. Evidencias y vídeos
+## 7. Evidencias
 
-- **Vídeo del recorrido completo:** pendiente.
-- **Vídeo de la PWA:** pendiente.
-- **Vídeo de notificaciones push:** pendiente.
-- **Vídeo de Capacitor:** pendiente.
-- **Capturas:** pendientes.
-- **Dispositivo o emulador:** pendiente.
-- **Cómo se accedió a la app:** pendiente.
+- `docs/evidencias/login.png`: pantalla de login en el emulador.
+- `docs/evidencias/listado.png`: listado de anuncios tras el login.
+- `docs/evidencias/detalle.png`: detalle de un anuncio.
+- Pendiente: vídeo del recorrido completo en dispositivo o emulador.
 
 ## 8. Limitaciones conocidas
 
 - El logout es del lado del cliente porque el JWT es stateless y no hay lista negra de tokens.
-- No se puede quitar solo la imagen de un anuncio: al editarlo se puede sustituir, pero no dejar el
-  campo vacío sin subir una nueva.
+- No se puede quitar solo la imagen de un anuncio: se puede sustituir, pero no dejar vacía.
 - La mensajería es de texto y sin tiempo real; no incluye adjuntos ni notificaciones por email.
-- El funcionamiento offline de la PWA se limita a lo que defina su estrategia de caché.
+- La PWA desplegada usa el backend local; para un entorno público hay que desplegar el backend o
+  exponerlo por HTTPS.
 - En iOS, las notificaciones push requieren la PWA instalada en la pantalla de inicio.
-- Los proyectos nativos de Capacitor deben regenerarse y compilarse en un entorno con las
-  herramientas de Android o iOS correspondientes.
+- El recorrido completo, la cámara y el vídeo final quedan pendientes de la comprobación manual en
+  el dispositivo o emulador.

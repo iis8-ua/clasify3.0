@@ -10,7 +10,7 @@ Implementar la tab Favoritos, alta y baja de favoritos, listado paginado y confi
 
 ## Technical Context
 
-**Language/Version**: JavaScript ES2022; Vue 3.5.x; Ionic Vue 8.x; Vite 7.x; Pinia 3.x; Ionic Router 8.x; Node.js >=20.6.0 en backend. Las versiones exactas se fijan en `package.json` al crear `frontend-ionic`.
+**Language/Version**: JavaScript ES2022; Vue 3.5.x; Ionic Vue 9.x; Vite 8.x; Pinia 4.x; Ionic Router 9.x; Node.js >=20.6.0 en backend. Las versiones exactas se fijan en `package.json` al crear `frontend-ionic`.
 
 **Primary Dependencies**: Ionic Vue, Vue, Pinia, Ionic Router, Vite, `fetch` nativo. En 010 se añade `vite-plugin-pwa`; en 011, `web-push` en el backend; en 012, Capacitor y `@capacitor/camera`. Pruebas con Vitest y, opcionalmente, Playwright.
 
