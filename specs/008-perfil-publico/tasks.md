@@ -25,14 +25,14 @@
 
 - [ ] T001 Crear `frontend-ionic/src/pages/PerfilPublicoPage.vue` y `src/components/perfil-publico/`.
 - [ ] T002 Crear `frontend-ionic/src/services/perfilPublicoService.js` y `src/stores/perfilPublico.js`.
-- [ ] T003 Añadir la ruta de perfil público al router en `frontend-ionic/src/pages/PerfilPage.vue`.
+- [ ] T003 Añadir la ruta de perfil público al router en `frontend-ionic/src/router/routes.js`.
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-- [ ] T004 Implementar `perfilPublicoService` con perfil, anuncios y valoraciones en `frontend-ionic/src/components/perfil-publico/ValoracionesRecibidas.vue`.
-- [ ] T005 Implementar `stores/perfilPublico.js` con datos y listas en `frontend-ionic/src/pages/PerfilPublicoPage.vue`.
-- [ ] T006 Crear `PerfilPublicoDatos.vue`, `AnunciosUsuario.vue` y `ValoracionesRecibidas.vue` en `frontend-ionic/src/components/perfil-publico/ValoracionesRecibidas.vue`.
-- [ ] T007 Conectar enlaces desde detalle, mensajería y valoraciones en `frontend-ionic/src/components/perfil-publico/ValoracionesRecibidas.vue`.
+- [ ] T004 Implementar `perfilPublicoService` con perfil, anuncios y valoraciones en `frontend-ionic/src/services/perfilPublicoService.js`.
+- [ ] T005 Implementar `stores/perfilPublico.js` con datos y listas en `frontend-ionic/src/stores/perfilPublico.js`.
+- [ ] T006 Crear `frontend-ionic/src/components/perfil-publico/PerfilPublicoDatos.vue`, `frontend-ionic/src/components/perfil-publico/AnunciosUsuario.vue` y `frontend-ionic/src/components/perfil-publico/ValoracionesRecibidas.vue`.
+- [ ] T007 Conectar enlaces desde detalle, mensajería y valoraciones en `frontend-ionic/src/pages/PerfilPublicoPage.vue`.
 
 ## Phase 3: User Story 1 - Consultar el perfil público (Priority: P1)
 
@@ -43,12 +43,13 @@
 ### Tests for User Story 1
 
 - [ ] T008 [P] [US1] Crear `frontend-ionic/tests/perfil-publico/perfilPublicoView.spec.js`.
+- [ ] T009 [P] [US1] Crear `frontend-ionic/tests/perfil-publico/perfilPublicoService.spec.js`.
 
 ### Implementation for User Story 1
 
-- [ ] T009 [US1] Implementar `PerfilPublicoPage.vue` y `PerfilPublicoDatos.vue` en `frontend-ionic/src/pages/PerfilPublicoPage.vue`.
-- [ ] T010 [US1] Cargar perfil con estados de carga, error y no encontrado en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T011 [US1] No mostrar email ni datos privados en `frontend-ionic/src/pages/PerfilPublicoPage.vue`.
+- [ ] T010 [US1] Implementar `PerfilPublicoPage.vue` y `PerfilPublicoDatos.vue` en `frontend-ionic/src/components/perfil-publico/PerfilPublicoDatos.vue`.
+- [ ] T011 [US1] Cargar perfil con estados de carga, error y no encontrado en `frontend-ionic/src/pages/PerfilPublicoPage.vue`.
+- [ ] T012 [US1] No mostrar email ni datos privados en `frontend-ionic/src/pages/PerfilPublicoPage.vue`.
 
 
 ## Phase 4: User Story 2 - Ver los anuncios publicados (Priority: P1)
@@ -59,13 +60,13 @@
 
 ### Tests for User Story 2
 
-- [ ] T012 [P] [US2] Crear `frontend-ionic/tests/perfil-publico/anunciosUsuario.spec.js`.
+- [ ] T013 [P] [US2] Crear `frontend-ionic/tests/perfil-publico/anunciosUsuario.spec.js`.
 
 ### Implementation for User Story 2
 
-- [ ] T013 [US2] Implementar `AnunciosUsuario.vue` con paginación móvil en `frontend-ionic/src/pages/AnunciosListadoPage.vue`.
-- [ ] T014 [US2] Reutilizar `AnuncioCard.vue` y el detalle en `frontend-ionic/src/pages/AnuncioDetallePage.vue`.
-- [ ] T015 [US2] Conservar la posición al volver en `frontend-ionic/src/pages/PerfilPublicoPage.vue`.
+- [ ] T014 [US2] Implementar `AnunciosUsuario.vue` con paginación móvil en `frontend-ionic/src/components/perfil-publico/AnunciosUsuario.vue`.
+- [ ] T015 [US2] Reutilizar `AnuncioCard.vue` y el detalle en `frontend-ionic/src/components/catalog/AnuncioCard.vue`.
+- [ ] T016 [US2] Conservar la posición al volver en `frontend-ionic/src/pages/PerfilPublicoPage.vue`.
 
 
 ## Phase 5: User Story 3 - Consultar valoraciones recibidas (Priority: P2)
@@ -76,13 +77,13 @@
 
 ### Tests for User Story 3
 
-- [ ] T016 [P] [US3] Crear `frontend-ionic/tests/perfil-publico/valoracionesRecibidas.spec.js`.
+- [ ] T017 [P] [US3] Crear `frontend-ionic/tests/perfil-publico/valoracionesRecibidas.spec.js`.
 
 ### Implementation for User Story 3
 
-- [ ] T017 [US3] Implementar `ValoracionesRecibidas.vue` con paginación en `frontend-ionic/src/components/perfil-publico/ValoracionesRecibidas.vue`.
-- [ ] T018 [US3] Reutilizar `ValoracionItem.vue` de 009 en `frontend-ionic/src/pages/PerfilPublicoPage.vue`.
-- [ ] T019 [US3] Mostrar estado vacío si no hay valoraciones en `frontend-ionic/src/components/perfil-publico/ValoracionesRecibidas.vue`.
+- [ ] T018 [US3] Implementar `ValoracionesRecibidas.vue` con paginación en `frontend-ionic/src/components/perfil-publico/ValoracionesRecibidas.vue`.
+- [ ] T019 [US3] Reutilizar `ValoracionItem.vue` de 009 en `frontend-ionic/src/components/valoraciones/ValoracionItem.vue`.
+- [ ] T020 [US3] Mostrar estado vacío si no hay valoraciones en `frontend-ionic/src/pages/PerfilPublicoPage.vue`.
 
 
 ## Phase 6: User Story 4 - Contactar o valorar desde el perfil (Priority: P2)
@@ -93,20 +94,20 @@
 
 ### Tests for User Story 4
 
-- [ ] T020 [P] [US4] Crear `frontend-ionic/tests/perfil-publico/acciones.spec.js`.
+- [ ] T021 [P] [US4] Crear `frontend-ionic/tests/perfil-publico/acciones.spec.js`.
 
 ### Implementation for User Story 4
 
-- [ ] T021 [US4] Añadir acciones de contacto y valoración al perfil público en `frontend-ionic/src/components/perfil-publico/ValoracionesRecibidas.vue`.
-- [ ] T022 [US4] Conectar con 007 y 009 sin duplicar formularios en `frontend-ionic/src/pages/PerfilPublicoPage.vue`.
-- [ ] T023 [US4] Ocultar acciones en el perfil propio en `frontend-ionic/src/pages/PerfilPage.vue`.
+- [ ] T022 [US4] Añadir acciones de contacto y valoración al perfil público en `frontend-ionic/src/pages/PerfilPublicoPage.vue`.
+- [ ] T023 [US4] Conectar con 007 y 009 sin duplicar formularios en `frontend-ionic/src/pages/PerfilPublicoPage.vue`.
+- [ ] T024 [US4] Ocultar acciones en el perfil propio en `frontend-ionic/src/pages/PerfilPage.vue`.
 
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T024 Revisar privacidad, accesibilidad y enlaces del perfil público en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T025 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/tests/integracion/backendReal.spec.js`.
-- [ ] T026 Actualizar `README.md` y `docs/validacion-p5.md` con las comprobaciones del perfil público.
+- [ ] T025 Revisar privacidad, accesibilidad y enlaces del perfil público en `frontend-ionic/src/pages/PerfilPublicoPage.vue`.
+- [ ] T026 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
+- [ ] T027 Actualizar `README.md` y `docs/validacion-p5.md` con las comprobaciones del perfil público.
 
 ## Dependencies & Execution Order
 
