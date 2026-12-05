@@ -82,6 +82,17 @@
                 @abrir="abrirOtro"
               />
             </div>
+
+            <div v-if="similares.length > 0" class="relacionados">
+              <h2>Anuncios similares</h2>
+              <AnuncioCard
+                v-for="similar in similares"
+                :key="similar.id"
+                :anuncio="similar"
+                :categoria-nombre="categorias.nombreDe(similar.id_categoria)"
+                @abrir="abrirOtro"
+              />
+            </div>
           </div>
         </div>
       </StatePanel>
@@ -152,6 +163,7 @@ const anuncio = ref(null)
 const estado = ref('loading')
 const mensajeError = ref('')
 const otrosDelVendedor = ref([])
+const similares = ref([])
 const alerta = reactive({ abierta: false, titulo: '', mensaje: '', botones: [], accion: null })
 const alertaContacto = reactive({ abierta: false })
 const toast = reactive({ abierto: false, mensaje: '', color: 'success' })
@@ -182,6 +194,7 @@ async function cargar() {
     anuncio.value = await anunciosService.detalle(route.params.id)
     estado.value = 'success'
     await cargarOtros()
+    await cargarSimilares()
   } catch (error) {
     estado.value = error?.estado === 404 ? 'empty' : 'error'
     mensajeError.value = error?.mensaje ?? 'No se ha podido cargar el anuncio.'
@@ -198,6 +211,28 @@ async function cargarOtros() {
     otrosDelVendedor.value = (respuesta.datos ?? []).filter((item) => item.id !== anuncio.value.id).slice(0, 4)
   } catch {
     otrosDelVendedor.value = []
+  }
+}
+
+async function cargarSimilares() {
+  if (!anuncio.value?.id_categoria) {
+    similares.value = []
+    return
+  }
+  try {
+    const respuesta = await anunciosService.listar({
+      categoria: anuncio.value.id_categoria,
+      estado: 'disponible',
+      orden: 'fecha_desc',
+      pagina: 1,
+      limite: 8
+    })
+    const idsDelVendedor = new Set(otrosDelVendedor.value.map((item) => item.id))
+    similares.value = (respuesta.datos ?? [])
+      .filter((item) => item.id !== anuncio.value.id && !idsDelVendedor.has(item.id))
+      .slice(0, 4)
+  } catch {
+    similares.value = []
   }
 }
 
