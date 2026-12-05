@@ -67,9 +67,12 @@
 
 ### Implementation for User Story 2
 
-- [ ] T017 [US2] Crear las páginas base `AnunciosTabPage.vue`, `FavoritosTabPage.vue`, `MensajesTabPage.vue` y `PerfilTabPage.vue` en `frontend-ionic/src/pages/PerfilPage.vue`.
-- [ ] T018 [US2] Implementar `frontend-ionic/src/components/layout/AppTabs.vue` con `ion-tabs` e `ion-tab-bar`.
-- [ ] T019 [US2] Implementar el comportamiento del botón atrás y las rutas hijas en `frontend-ionic/src/router/routes.js`.
+- [ ] T017 [US2] Crear `frontend-ionic/src/pages/tabs/AnunciosTabPage.vue` con la pantalla base de Anuncios.
+- [ ] T018 [US2] Crear `frontend-ionic/src/pages/tabs/FavoritosTabPage.vue` con la pantalla base de Favoritos.
+- [ ] T019 [US2] Crear `frontend-ionic/src/pages/tabs/MensajesTabPage.vue` con la pantalla base de Mensajes.
+- [ ] T020 [US2] Crear `frontend-ionic/src/pages/tabs/PerfilTabPage.vue` con la pantalla base de Perfil.
+- [ ] T021 [US2] Implementar `frontend-ionic/src/components/layout/AppTabs.vue` con `ion-tabs` e `ion-tab-bar`.
+- [ ] T022 [US2] Implementar el comportamiento del botón atrás y las rutas hijas en `frontend-ionic/src/router/routes.js`.
 
 
 ## Phase 5: User Story 3 - Estados de interfaz comprensibles (Priority: P2)
@@ -80,13 +83,13 @@
 
 ### Tests for User Story 3
 
-- [ ] T020 [P] [US3] Crear `frontend-ionic/tests/components/states.spec.js` para `StatePanel`.
+- [ ] T023 [P] [US3] Crear `frontend-ionic/tests/components/states.spec.js` para `StatePanel`.
 
 ### Implementation for User Story 3
 
-- [ ] T021 [US3] Implementar `frontend-ionic/src/components/states/StatePanel.vue` con variantes de carga, vacío y error.
-- [ ] T022 [US3] Conectar `src/stores/ui.js` con toasts y mensajes de error globales.
-- [ ] T023 [US3] Añadir estados de error de página adicional y fin de listado reutilizables en `frontend-ionic/src/pages/AnunciosListadoPage.vue`.
+- [ ] T024 [US3] Implementar `frontend-ionic/src/components/states/StatePanel.vue` con variantes de carga, vacío y error.
+- [ ] T025 [US3] Conectar `frontend-ionic/src/stores/ui.js` con toasts y mensajes de error globales.
+- [ ] T026 [US3] Añadir estados de error de página adicional y fin de listado reutilizables en `frontend-ionic/src/pages/AnunciosListadoPage.vue`.
 
 
 ## Phase 6: User Story 4 - Tema y accesibilidad de la base (Priority: P3)
@@ -97,20 +100,21 @@
 
 ### Tests for User Story 4
 
-- [ ] T024 [P] [US4] Crear `frontend-ionic/tests/components/theme.spec.js` y comprobaciones de accesibilidad.
+- [ ] T027 [P] [US4] Crear `frontend-ionic/tests/components/theme.spec.js` y comprobaciones de accesibilidad.
 
 ### Implementation for User Story 4
 
-- [ ] T025 [US4] Implementar el selector de tema en `frontend-ionic/src/theme/theme.js` y `variables.css`.
-- [ ] T026 [US4] Añadir etiquetas, foco visible y textos alternativos en `AppTabs.vue` y `StatePanel.vue` en `frontend-ionic/src/App.vue`.
-- [ ] T027 [US4] Documentar las decisiones de tema y accesibilidad en `frontend-ionic/README.md`.
+- [ ] T028 [US4] Implementar el selector de tema en `frontend-ionic/src/theme/theme.js` y `variables.css`.
+- [ ] T029 [US4] Añadir etiquetas, foco visible y textos alternativos en `AppTabs.vue` y `StatePanel.vue` en `frontend-ionic/src/App.vue`.
+- [ ] T030 [US4] Documentar las decisiones de tema y accesibilidad en `frontend-ionic/README.md`.
+- [ ] T031 [US4] Añadir soporte de áreas seguras y teclado virtual en `frontend-ionic/src/App.vue` y `frontend-ionic/src/theme/variables.css`.
 
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T028 Crear `frontend-ionic/src/pages/NotFoundPage.vue` y conectarla al 404.
-- [ ] T029 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/tests/integracion/backendReal.spec.js`.
-- [ ] T030 Actualizar `README.md`, `docs/validacion-p5.md` y las notas de la spec 001.
+- [ ] T032 Crear `frontend-ionic/src/pages/NotFoundPage.vue` y conectarla al 404.
+- [ ] T033 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
+- [ ] T034 Actualizar `README.md`, `docs/validacion-p5.md` y las notas de la spec 001.
 
 ## Dependencies & Execution Order
 
