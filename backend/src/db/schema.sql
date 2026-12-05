@@ -105,3 +105,16 @@ CREATE TABLE IF NOT EXISTS valoraciones (
   CONSTRAINT fk_valoraciones_valorado
     FOREIGN KEY (id_valorado) REFERENCES usuarios (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS suscripciones_push (
+  id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  id_usuario    INT UNSIGNED NOT NULL,
+  endpoint      VARCHAR(500) NOT NULL,
+  p256dh        VARCHAR(255) NOT NULL,
+  auth          VARCHAR(255) NOT NULL,
+  fecha_creacion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_suscripciones_push_endpoint (endpoint),
+  KEY idx_suscripciones_push_usuario (id_usuario),
+  CONSTRAINT fk_suscripciones_push_usuario
+    FOREIGN KEY (id_usuario) REFERENCES usuarios (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

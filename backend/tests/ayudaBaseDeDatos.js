@@ -36,6 +36,7 @@ async function limpiarTablas() {
     // aquí**. Si se olvida, sus filas se cuelan de un test al siguiente y la suite
     // pasa con datos de otro test, que es la forma más difícil de detectar que hay.
     for (const tabla of [
+      'suscripciones_push',
       'valoraciones',
       'mensajes',
       'conversaciones',

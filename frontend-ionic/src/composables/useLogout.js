@@ -6,6 +6,7 @@ import { usePerfilStore } from '../stores/perfil'
 import { usePerfilPublicoStore } from '../stores/perfilPublico'
 import { useMensajesStore } from '../stores/mensajes'
 import { useValoracionesStore } from '../stores/valoraciones'
+import { useNotificacionesStore } from '../stores/notificaciones'
 
 export function useLogout() {
   const ionRouter = useIonRouter()
@@ -16,8 +17,12 @@ export function useLogout() {
   const perfilPublico = usePerfilPublicoStore()
   const mensajes = useMensajesStore()
   const valoraciones = useValoracionesStore()
+  const notificaciones = useNotificacionesStore()
 
-  return function cerrarSesion() {
+  return async function cerrarSesion() {
+    try {
+      await notificaciones.desactivar()
+    } catch {}
     session.cerrarSesion()
     const version = session.sessionVersion
     anuncios.sincronizarSesion(version)

@@ -3,6 +3,7 @@
 const { consultar, ejecutar } = require('../db/pool');
 const { ApiError } = require('../errors/ApiError');
 const { leerPaginacion, respuestaPaginada, totalDe } = require('../helpers/paginacion');
+const pushService = require('./pushService');
 
 const COLUMNAS_VALORACION = 'id, puntuacion, comentario, fecha, id_valorador, id_valorado';
 
@@ -80,6 +81,10 @@ async function valorar(idValorador, idValorado, { puntuacion, comentario }) {
     `SELECT ${COLUMNAS_VALORACION} FROM valoraciones WHERE id_valorador = ? AND id_valorado = ?`,
     [idValorador, idValorado]
   );
+
+  if (insertado.affectedRows === 1) {
+    void pushService.notificarValoracion({ idValorador, idValorado }).catch(() => {});
+  }
 
   return { nuevo: insertado.affectedRows === 1, valoracion: valoracionDesdeFila(filas[0]) };
 }

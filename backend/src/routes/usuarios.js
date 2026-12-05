@@ -6,6 +6,7 @@ const usuarioService = require('../services/usuarioService');
 const favoritoService = require('../services/favoritoService');
 const conversacionService = require('../services/conversacionService');
 const valoracionService = require('../services/valoracionService');
+const pushService = require('../services/pushService');
 const { autenticar, autenticarSiHayToken } = require('../middleware/auth');
 const { leerPaginacion } = require('../helpers/paginacion');
 const {
@@ -47,6 +48,17 @@ router.get('/me/valoraciones', autenticar, async (req, res) => {
   res.status(200).json(
     await valoracionService.listarPropias(req.usuario.id, leerPaginacion(req.query))
   );
+});
+
+router.post('/me/push-suscripciones', autenticar, async (req, res) => {
+  const suscripcion = req.body?.suscripcion ?? req.body;
+  await pushService.guardar(req.usuario.id, suscripcion);
+  res.status(201).json({ datos: { suscrito: true } });
+});
+
+router.delete('/me/push-suscripciones', autenticar, async (req, res) => {
+  await pushService.eliminar(req.usuario.id);
+  res.status(204).send();
 });
 
 /**

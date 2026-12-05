@@ -5,6 +5,7 @@ const { ApiError } = require('../errors/ApiError');
 const { buscar } = require('./anuncioService');
 const { leerPaginacion, respuestaPaginada, totalDe } = require('../helpers/paginacion');
 const { CAMPOS_LISTADO_ANUNCIO_ALIAS } = require('../helpers/proyecciones');
+const pushService = require('./pushService');
 
 /**
  * Proyección de una fila de `favoritos` para la respuesta.
@@ -56,6 +57,12 @@ async function añadir(idAnuncio, idUsuario) {
     'SELECT id, fecha, id_usuario, id_anuncio FROM favoritos WHERE id_usuario = ? AND id_anuncio = ?',
     [idUsuario, idAnuncio]
   );
+
+  if (resultado.affectedRows === 1) {
+    void pushService
+      .notificarFavorito({ idAnuncio, idAutor: anuncio.id_autor, idActor: idUsuario })
+      .catch(() => {});
+  }
 
   return { nuevo: resultado.affectedRows === 1, favorito: favoritoDesdeFila(filas[0]) };
 }

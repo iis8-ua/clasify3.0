@@ -2,6 +2,7 @@
 
 const { consultar, ejecutar } = require('../db/pool');
 const { leerPaginacion, respuestaPaginada, totalDe } = require('../helpers/paginacion');
+const pushService = require('./pushService');
 
 /** Valor de `?desde=` que devuelve la página de los últimos mensajes. */
 const DESDE_FINAL = 'final';
@@ -36,6 +37,8 @@ async function enviar(idConversacion, idEmisor, texto) {
   const filas = await consultar(`SELECT ${COLUMNAS_MENSAJE} FROM mensajes WHERE id = ?`, [
     resultado.insertId
   ]);
+
+  void pushService.notificarMensaje(idConversacion, idEmisor).catch(() => {});
 
   return mensajeDesdeFila(filas[0]);
 }
