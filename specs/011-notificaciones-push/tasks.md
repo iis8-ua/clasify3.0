@@ -1,6 +1,6 @@
 # Tasks: Notificaciones push
 
-> **Cierre de implementación (2026-12-05)**: las tareas cuyo objetivo está cubierto por la estructura final se marcan como completadas. Algunas rutas de archivo y pruebas concretas se consolidaron en componentes, `tests/unit`, `tests/e2e` y `docs/validacion.md`. Las tareas que dependen de iOS se dejan sin marcar y se identifican como no aplicables porque el alcance es solo Android.
+> **Cierre de implementación (2026-12-05)**: las tareas cuyo objetivo está cubierto por la estructura final se marcan como completadas. Algunas rutas de archivo y pruebas concretas se consolidaron en componentes, `tests/unit`, `tests/e2e` y `docs/validacion.md`. El alcance de la entrega es solo Android; iOS queda fuera de alcance.
 
 
 **Input**: Design documents from `specs/011-notificaciones-push/`
@@ -123,7 +123,6 @@
 - [x] T028 [US5] Mostrar el estado denegado y la ayuda de configuración en `frontend-ionic/src/pages/PerfilNotificacionesPage.vue`.
 - [x] T029 [US5] Eliminar o desactivar la suscripción al cerrar sesión en `frontend-ionic/src/services/notificacionesService.js`.
 - [x] T030 [US5] Permitir reactivar la suscripción tras un nuevo login con permiso en `frontend-ionic/src/pages/PerfilNotificacionesPage.vue`.
-- [ ] T031 [US5] Documentar y comprobar el requisito de PWA instalada en iOS en `docs/validacion.md`. **No aplicable: alcance Android.**
 
 
 ## Phase 8: Polish & Cross-Cutting Concerns
