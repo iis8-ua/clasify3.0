@@ -60,12 +60,13 @@
 ### Tests for User Story 2
 
 - [ ] T012 [P] [US2] Crear `frontend-ionic/tests/auth/login.spec.js` con acceso válido e inválido.
+- [ ] T013 [P] [US2] Crear `frontend-ionic/tests/auth/authService.spec.js` con las llamadas de autenticación.
 
 ### Implementation for User Story 2
 
-- [ ] T013 [US2] Implementar `frontend-ionic/src/components/auth/LoginForm.vue` con validación y errores.
-- [ ] T014 [US2] Implementar `frontend-ionic/src/pages/LoginPage.vue` con carga y mensaje general de credenciales.
-- [ ] T015 [US2] Conectar el login con `authService` y el redirect al destino solicitado en `frontend-ionic/src/services/authService.js`.
+- [ ] T014 [US2] Implementar `frontend-ionic/src/components/auth/LoginForm.vue` con validación y errores.
+- [ ] T015 [US2] Implementar `frontend-ionic/src/pages/LoginPage.vue` con carga y mensaje general de credenciales.
+- [ ] T016 [US2] Conectar el login con `authService` y el redirect al destino solicitado en `frontend-ionic/src/services/authService.js`.
 
 
 ## Phase 5: User Story 3 - Recuperación de la sesión (Priority: P1)
@@ -76,13 +77,15 @@
 
 ### Tests for User Story 3
 
-- [ ] T016 [P] [US3] Crear `frontend-ionic/tests/auth/sessionStore.spec.js` con restauración y `401`.
+- [ ] T017 [P] [US3] Crear `frontend-ionic/tests/auth/sessionStore.spec.js` con restauración y `401`.
+- [ ] T018 [P] [US3] Crear `frontend-ionic/tests/auth/guards.spec.js` con la restauración y la redirección.
 
 ### Implementation for User Story 3
 
-- [ ] T017 [US3] Implementar la restauración con `/auth/yo` en `frontend-ionic/src/stores/session.js`.
-- [ ] T018 [US3] Añadir el estado de comprobación y la limpieza ante `401` en el guard y el store en `frontend-ionic/src/router/guards.js`.
-- [ ] T019 [US3] Persistir y limpiar el token en `localStorage` desde `frontend-ionic/src/stores/session.js`.
+- [ ] T019 [US3] Implementar la restauración con `/auth/yo` en `frontend-ionic/src/stores/session.js`.
+- [ ] T020 [US3] Añadir el estado de comprobación y la limpieza ante `401` en el guard y el store en `frontend-ionic/src/stores/session.js`.
+- [ ] T021 [US3] Persistir y limpiar el token en `localStorage` desde `frontend-ionic/src/stores/session.js`.
+- [ ] T022 [US3] Revisar que la sesión no aparece en URLs, logs ni mensajes en `frontend-ionic/src/stores/session.js` y `frontend-ionic/src/services/http.js`.
 
 
 ## Phase 6: User Story 4 - Cierre de sesión y privacidad (Priority: P1)
@@ -93,20 +96,20 @@
 
 ### Tests for User Story 4
 
-- [ ] T020 [P] [US4] Crear `frontend-ionic/tests/auth/logout.spec.js` con limpieza y pila.
+- [ ] T023 [P] [US4] Crear `frontend-ionic/tests/auth/logout.spec.js` con limpieza y pila.
 
 ### Implementation for User Story 4
 
-- [ ] T021 [US4] Implementar `logout` en `frontend-ionic/src/stores/session.js` con limpieza de token y usuario.
-- [ ] T022 [US4] Limpiar los stores privados y navegar al login como raíz en `frontend-ionic/src/router/index.js`.
-- [ ] T023 [US4] Conectar el cierre de sesión con la limpieza de la suscripción push cuando exista en `frontend-ionic/src/stores/session.js`.
+- [ ] T024 [US4] Implementar `logout` en `frontend-ionic/src/stores/session.js` con limpieza de token y usuario.
+- [ ] T025 [US4] Limpiar los stores privados y navegar al login como raíz en `frontend-ionic/src/router/index.js`.
+- [ ] T026 [US4] Conectar el cierre de sesión con la limpieza de la suscripción push cuando exista en `frontend-ionic/src/stores/session.js`.
 
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T024 Revisar accesibilidad de los formularios de login y registro en `frontend-ionic/src/pages/LoginPage.vue`.
-- [ ] T025 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/tests/integracion/backendReal.spec.js`.
-- [ ] T026 Actualizar `README.md` y `docs/validacion-p5.md` con los resultados de autenticación.
+- [ ] T027 Revisar accesibilidad de los formularios de login y registro en `frontend-ionic/src/pages/LoginPage.vue`.
+- [ ] T028 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
+- [ ] T029 Actualizar `README.md` y `docs/validacion-p5.md` con los resultados de autenticación.
 
 ## Dependencies & Execution Order
 
