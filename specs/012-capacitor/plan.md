@@ -92,8 +92,8 @@ backend/                      # solo 011 o CORS de 012
 - `frontend-ionic/capacitor.config.ts`
 - `frontend-ionic/src/services/camara.js`
 - `frontend-ionic/src/components/anuncios/CampoImagen.vue`
-- `frontend-ionic/android/ (generado, ignorado)`
-- `frontend-ionic/ios/ (generado, ignorado)`
+- `frontend-ionic/android/` (generado e ignorado)
+- `frontend-ionic/ios/` (generado e ignorado)
 - `frontend-ionic/tests/capacitor/camara.spec.js`
 
 **Structure Decision**: Se trabaja en `frontend-ionic/` con la separación de la P5. Se reutilizan servicios y stores de `frontend-vue/` cuando su lógica sigue siendo válida. El backend no se modifica salvo en 011 y en los orígenes CORS de 012.
