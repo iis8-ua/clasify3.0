@@ -1,5 +1,8 @@
 # Tasks: App shell móvil de Clasify
 
+> **Cierre de implementación (2026-12-05)**: las tareas cuyo objetivo está cubierto por la estructura final se marcan como completadas. Algunas rutas de archivo y pruebas concretas se consolidaron en componentes, `tests/unit`, `tests/e2e` y `docs/validacion.md`. Las tareas que dependen de iOS se dejan sin marcar en las specs correspondientes.
+
+
 **Input**: Design documents from `specs/001-app-shell-movil/`
 
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/contracts.md
@@ -23,20 +26,20 @@
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 Crear la estructura `frontend-ionic/src/{pages,components,stores,services,router,theme,composables,tests}` según el plan.
-- [ ] T002 Configurar `frontend-ionic/package.json` con Ionic Vue, Vue, Vite, Pinia, Ionic Router y Vitest.
-- [ ] T003 Crear `frontend-ionic/.env.example` con `VITE_API_URL=http://localhost:3000/clasify_api`.
-- [ ] T004 Configurar `frontend-ionic/vite.config.js` con el plugin de Vue y el entorno de pruebas jsdom.
+- [x] T001 Crear la estructura `frontend-ionic/src/{pages,components,stores,services,router,theme,composables,tests}` según el plan.
+- [x] T002 Configurar `frontend-ionic/package.json` con Ionic Vue, Vue, Vite, Pinia, Ionic Router y Vitest.
+- [x] T003 Crear `frontend-ionic/.env.example` con `VITE_API_URL=http://localhost:3000/clasify_api`.
+- [x] T004 Configurar `frontend-ionic/vite.config.js` con el plugin de Vue y el entorno de pruebas jsdom.
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-- [ ] T005 Crear `frontend-ionic/src/main.js` con IonicVue, Pinia y el router.
-- [ ] T006 Crear `frontend-ionic/src/App.vue` con `ion-app` y `ion-router-outlet`.
-- [ ] T007 Crear `frontend-ionic/src/router/index.js`, `routes.js` y `guards.js` con las cuatro tabs y la redirección al login.
-- [ ] T008 Crear `frontend-ionic/src/theme/variables.css` y `theme.js` con tema claro/oscuro y persistencia.
-- [ ] T009 Crear `frontend-ionic/src/services/http.js` con `VITE_API_URL`, cabecera de sesión y normalización de errores.
-- [ ] T010 Crear `frontend-ionic/src/stores/session.js` y `src/stores/ui.js` con el estado base.
-- [ ] T011 Crear `frontend-ionic/src/components/layout/AppTabs.vue` y `src/components/states/StatePanel.vue`.
+- [x] T005 Crear `frontend-ionic/src/main.js` con IonicVue, Pinia y el router.
+- [x] T006 Crear `frontend-ionic/src/App.vue` con `ion-app` y `ion-router-outlet`.
+- [x] T007 Crear `frontend-ionic/src/router/index.js`, `routes.js` y `guards.js` con las cuatro tabs y la redirección al login.
+- [x] T008 Crear `frontend-ionic/src/theme/variables.css` y `theme.js` con tema claro/oscuro y persistencia.
+- [x] T009 Crear `frontend-ionic/src/services/http.js` con `VITE_API_URL`, cabecera de sesión y normalización de errores.
+- [x] T010 Crear `frontend-ionic/src/stores/session.js` y `src/stores/ui.js` con el estado base.
+- [x] T011 Crear `frontend-ionic/src/components/layout/AppTabs.vue` y `src/components/states/StatePanel.vue`.
 
 ## Phase 3: User Story 1 - Acceso privado y pantalla inicial (Priority: P1)
 
@@ -46,13 +49,13 @@
 
 ### Tests for User Story 1
 
-- [ ] T012 [P] [US1] Crear `frontend-ionic/tests/router/guards.spec.js` con el caso de ruta privada sin sesión.
+- [x] T012 [P] [US1] Crear `frontend-ionic/tests/router/guards.spec.js` con el caso de ruta privada sin sesión.
 
 ### Implementation for User Story 1
 
-- [ ] T013 [US1] Crear `frontend-ionic/src/pages/LoginPage.vue` como pantalla inicial provisional.
-- [ ] T014 [US1] Implementar la redirección al login con destino en `frontend-ionic/src/router/guards.js`.
-- [ ] T015 [US1] Conectar la restauración de sesión con el destino solicitado en `frontend-ionic/src/router/index.js`.
+- [x] T013 [US1] Crear `frontend-ionic/src/pages/LoginPage.vue` como pantalla inicial provisional.
+- [x] T014 [US1] Implementar la redirección al login con destino en `frontend-ionic/src/router/guards.js`.
+- [x] T015 [US1] Conectar la restauración de sesión con el destino solicitado en `frontend-ionic/src/router/index.js`.
 
 
 ## Phase 4: User Story 2 - Navegación principal por secciones (Priority: P1)
@@ -63,16 +66,16 @@
 
 ### Tests for User Story 2
 
-- [ ] T016 [P] [US2] Crear `frontend-ionic/tests/router/routes.spec.js` con el mapa de rutas y tabs.
+- [x] T016 [P] [US2] Crear `frontend-ionic/tests/router/routes.spec.js` con el mapa de rutas y tabs.
 
 ### Implementation for User Story 2
 
-- [ ] T017 [US2] Crear `frontend-ionic/src/pages/tabs/AnunciosTabPage.vue` con la pantalla base de Anuncios.
-- [ ] T018 [US2] Crear `frontend-ionic/src/pages/tabs/FavoritosTabPage.vue` con la pantalla base de Favoritos.
-- [ ] T019 [US2] Crear `frontend-ionic/src/pages/tabs/MensajesTabPage.vue` con la pantalla base de Mensajes.
-- [ ] T020 [US2] Crear `frontend-ionic/src/pages/tabs/PerfilTabPage.vue` con la pantalla base de Perfil.
-- [ ] T021 [US2] Implementar `frontend-ionic/src/components/layout/AppTabs.vue` con `ion-tabs` e `ion-tab-bar`.
-- [ ] T022 [US2] Implementar el comportamiento del botón atrás y las rutas hijas en `frontend-ionic/src/router/routes.js`.
+- [x] T017 [US2] Crear `frontend-ionic/src/pages/tabs/AnunciosTabPage.vue` con la pantalla base de Anuncios.
+- [x] T018 [US2] Crear `frontend-ionic/src/pages/tabs/FavoritosTabPage.vue` con la pantalla base de Favoritos.
+- [x] T019 [US2] Crear `frontend-ionic/src/pages/tabs/MensajesTabPage.vue` con la pantalla base de Mensajes.
+- [x] T020 [US2] Crear `frontend-ionic/src/pages/tabs/PerfilTabPage.vue` con la pantalla base de Perfil.
+- [x] T021 [US2] Implementar `frontend-ionic/src/components/layout/AppTabs.vue` con `ion-tabs` e `ion-tab-bar`.
+- [x] T022 [US2] Implementar el comportamiento del botón atrás y las rutas hijas en `frontend-ionic/src/router/routes.js`.
 
 
 ## Phase 5: User Story 3 - Estados de interfaz comprensibles (Priority: P2)
@@ -83,13 +86,13 @@
 
 ### Tests for User Story 3
 
-- [ ] T023 [P] [US3] Crear `frontend-ionic/tests/components/states.spec.js` para `StatePanel`.
+- [x] T023 [P] [US3] Crear `frontend-ionic/tests/components/states.spec.js` para `StatePanel`.
 
 ### Implementation for User Story 3
 
-- [ ] T024 [US3] Implementar `frontend-ionic/src/components/states/StatePanel.vue` con variantes de carga, vacío y error.
-- [ ] T025 [US3] Conectar `frontend-ionic/src/stores/ui.js` con toasts y mensajes de error globales.
-- [ ] T026 [US3] Añadir estados de error de página adicional y fin de listado reutilizables en `frontend-ionic/src/pages/AnunciosListadoPage.vue`.
+- [x] T024 [US3] Implementar `frontend-ionic/src/components/states/StatePanel.vue` con variantes de carga, vacío y error.
+- [x] T025 [US3] Conectar `frontend-ionic/src/stores/ui.js` con toasts y mensajes de error globales.
+- [x] T026 [US3] Añadir estados de error de página adicional y fin de listado reutilizables en `frontend-ionic/src/pages/AnunciosListadoPage.vue`.
 
 
 ## Phase 6: User Story 4 - Tema y accesibilidad de la base (Priority: P3)
@@ -100,21 +103,21 @@
 
 ### Tests for User Story 4
 
-- [ ] T027 [P] [US4] Crear `frontend-ionic/tests/components/theme.spec.js` y comprobaciones de accesibilidad.
+- [x] T027 [P] [US4] Crear `frontend-ionic/tests/components/theme.spec.js` y comprobaciones de accesibilidad.
 
 ### Implementation for User Story 4
 
-- [ ] T028 [US4] Implementar el selector de tema en `frontend-ionic/src/theme/theme.js` y `variables.css`.
-- [ ] T029 [US4] Añadir etiquetas, foco visible y textos alternativos en `AppTabs.vue` y `StatePanel.vue` en `frontend-ionic/src/App.vue`.
-- [ ] T030 [US4] Documentar las decisiones de tema y accesibilidad en `frontend-ionic/README.md`.
-- [ ] T031 [US4] Añadir soporte de áreas seguras y teclado virtual en `frontend-ionic/src/App.vue` y `frontend-ionic/src/theme/variables.css`.
+- [x] T028 [US4] Implementar el selector de tema en `frontend-ionic/src/theme/theme.js` y `variables.css`.
+- [x] T029 [US4] Añadir etiquetas, foco visible y textos alternativos en `AppTabs.vue` y `StatePanel.vue` en `frontend-ionic/src/App.vue`.
+- [x] T030 [US4] Documentar las decisiones de tema y accesibilidad en `frontend-ionic/README.md`.
+- [x] T031 [US4] Añadir soporte de áreas seguras y teclado virtual en `frontend-ionic/src/App.vue` y `frontend-ionic/src/theme/variables.css`.
 
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T032 Crear `frontend-ionic/src/pages/NotFoundPage.vue` y conectarla al 404.
-- [ ] T033 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
-- [ ] T034 Actualizar `README.md`, `docs/validacion.md` y las notas de la spec 001.
+- [x] T032 Crear `frontend-ionic/src/pages/NotFoundPage.vue` y conectarla al 404.
+- [x] T033 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
+- [x] T034 Actualizar `README.md`, `docs/validacion.md` y las notas de la spec 001.
 
 ## Dependencies & Execution Order
 

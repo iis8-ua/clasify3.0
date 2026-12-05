@@ -1,5 +1,8 @@
 # Tasks: Favoritos y recurso secundario
 
+> **Cierre de implementación (2026-12-05)**: las tareas cuyo objetivo está cubierto por la estructura final se marcan como completadas. Algunas rutas de archivo y pruebas concretas se consolidaron en componentes, `tests/unit`, `tests/e2e` y `docs/validacion.md`. Las tareas que dependen de iOS se dejan sin marcar en las specs correspondientes.
+
+
 **Input**: Design documents from `specs/005-favoritos-tabs/`
 
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/contracts.md
@@ -23,17 +26,17 @@
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 Crear `frontend-ionic/src/pages/FavoritosPage.vue` y `src/components/favoritos/`.
-- [ ] T002 Crear `frontend-ionic/src/services/favoritosService.js` y `src/stores/favoritos.js`.
-- [ ] T003 Añadir la tab Favoritos en `frontend-ionic/src/components/layout/AppTabs.vue` y el router.
+- [x] T001 Crear `frontend-ionic/src/pages/FavoritosPage.vue` y `src/components/favoritos/`.
+- [x] T002 Crear `frontend-ionic/src/services/favoritosService.js` y `src/stores/favoritos.js`.
+- [x] T003 Añadir la tab Favoritos en `frontend-ionic/src/components/layout/AppTabs.vue` y el router.
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-- [ ] T004 Implementar `favoritosService` con listar, añadir y quitar en `frontend-ionic/src/services/favoritosService.js`.
-- [ ] T005 Implementar `stores/favoritos.js` con lista, paginación y actualización en `frontend-ionic/src/stores/favoritos.js`.
-- [ ] T006 Crear `frontend-ionic/src/components/favoritos/BotonFavorito.vue` y `frontend-ionic/src/components/favoritos/BotonQuitarFavorito.vue`.
-- [ ] T007 Conectar el detalle de anuncio con el estado `es_favorito` en `frontend-ionic/src/components/favoritos/BotonFavorito.vue`.
-- [ ] T008 Crear `frontend-ionic/src/components/catalog/AnuncioCard.vue` reutilizable para la lista de favoritos.
+- [x] T004 Implementar `favoritosService` con listar, añadir y quitar en `frontend-ionic/src/services/favoritosService.js`.
+- [x] T005 Implementar `stores/favoritos.js` con lista, paginación y actualización en `frontend-ionic/src/stores/favoritos.js`.
+- [x] T006 Crear `frontend-ionic/src/components/favoritos/BotonFavorito.vue` y `frontend-ionic/src/components/favoritos/BotonQuitarFavorito.vue`.
+- [x] T007 Conectar el detalle de anuncio con el estado `es_favorito` en `frontend-ionic/src/components/favoritos/BotonFavorito.vue`.
+- [x] T008 Crear `frontend-ionic/src/components/catalog/AnuncioCard.vue` reutilizable para la lista de favoritos.
 
 ## Phase 3: User Story 1 - Guardar y quitar favoritos desde el detalle (Priority: P1)
 
@@ -43,14 +46,14 @@
 
 ### Tests for User Story 1
 
-- [ ] T009 [P] [US1] Crear `frontend-ionic/tests/favoritos/botonFavorito.spec.js`.
-- [ ] T010 [P] [US1] Crear `frontend-ionic/tests/favoritos/favoritosService.spec.js` y `frontend-ionic/tests/favoritos/favoritosStore.spec.js`.
+- [x] T009 [P] [US1] Crear `frontend-ionic/tests/favoritos/botonFavorito.spec.js`.
+- [x] T010 [P] [US1] Crear `frontend-ionic/tests/favoritos/favoritosService.spec.js` y `frontend-ionic/tests/favoritos/favoritosStore.spec.js`.
 
 ### Implementation for User Story 1
 
-- [ ] T011 [US1] Implementar `BotonFavorito.vue` con estado y acción en `frontend-ionic/src/components/favoritos/BotonFavorito.vue`.
-- [ ] T012 [US1] Conectar añadir/quitar con `favoritosService` y el store en `frontend-ionic/src/stores/favoritos.js`.
-- [ ] T013 [US1] Ocultar la acción para el autor y manejar errores en `frontend-ionic/src/pages/FavoritosPage.vue`.
+- [x] T011 [US1] Implementar `BotonFavorito.vue` con estado y acción en `frontend-ionic/src/components/favoritos/BotonFavorito.vue`.
+- [x] T012 [US1] Conectar añadir/quitar con `favoritosService` y el store en `frontend-ionic/src/stores/favoritos.js`.
+- [x] T013 [US1] Ocultar la acción para el autor y manejar errores en `frontend-ionic/src/pages/FavoritosPage.vue`.
 
 
 ## Phase 4: User Story 2 - Consultar la sección de favoritos (Priority: P1)
@@ -61,13 +64,13 @@
 
 ### Tests for User Story 2
 
-- [ ] T014 [P] [US2] Crear `frontend-ionic/tests/favoritos/favoritosView.spec.js`.
+- [x] T014 [P] [US2] Crear `frontend-ionic/tests/favoritos/favoritosView.spec.js`.
 
 ### Implementation for User Story 2
 
-- [ ] T015 [US2] Implementar `FavoritosPage.vue` con lista, refresco, vacío y error en `frontend-ionic/src/pages/FavoritosPage.vue`.
-- [ ] T016 [US2] Reutilizar `AnuncioCard.vue` y `usePaginacionMovil` en `frontend-ionic/src/components/catalog/AnuncioCard.vue`.
-- [ ] T017 [US2] Conservar la posición al abrir y volver del detalle en `frontend-ionic/src/pages/FavoritosPage.vue`.
+- [x] T015 [US2] Implementar `FavoritosPage.vue` con lista, refresco, vacío y error en `frontend-ionic/src/pages/FavoritosPage.vue`.
+- [x] T016 [US2] Reutilizar `AnuncioCard.vue` y `usePaginacionMovil` en `frontend-ionic/src/components/catalog/AnuncioCard.vue`.
+- [x] T017 [US2] Conservar la posición al abrir y volver del detalle en `frontend-ionic/src/pages/FavoritosPage.vue`.
 
 
 ## Phase 5: User Story 3 - Quitar un favorito desde la lista (Priority: P2)
@@ -78,20 +81,20 @@
 
 ### Tests for User Story 3
 
-- [ ] T018 [P] [US3] Crear `frontend-ionic/tests/favoritos/favoritosListActions.spec.js`.
+- [x] T018 [P] [US3] Crear `frontend-ionic/tests/favoritos/favoritosListActions.spec.js`.
 
 ### Implementation for User Story 3
 
-- [ ] T019 [US3] Implementar `BotonQuitarFavorito.vue` con `IonAlert` en `frontend-ionic/src/components/favoritos/BotonQuitarFavorito.vue`.
-- [ ] T020 [US3] Actualizar la lista y el botón sin recargar en `frontend-ionic/src/pages/FavoritosPage.vue`.
-- [ ] T021 [US3] Mostrar toast y manejar errores en `frontend-ionic/src/components/favoritos/BotonQuitarFavorito.vue`.
+- [x] T019 [US3] Implementar `BotonQuitarFavorito.vue` con `IonAlert` en `frontend-ionic/src/components/favoritos/BotonQuitarFavorito.vue`.
+- [x] T020 [US3] Actualizar la lista y el botón sin recargar en `frontend-ionic/src/pages/FavoritosPage.vue`.
+- [x] T021 [US3] Mostrar toast y manejar errores en `frontend-ionic/src/components/favoritos/BotonQuitarFavorito.vue`.
 
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T022 Revisar accesibilidad de la tab y de los botones de favorito en `frontend-ionic/src/pages/FavoritosPage.vue`.
-- [ ] T023 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
-- [ ] T024 Actualizar `README.md` y `docs/validacion.md` con las comprobaciones de favoritos.
+- [x] T022 Revisar accesibilidad de la tab y de los botones de favorito en `frontend-ionic/src/pages/FavoritosPage.vue`.
+- [x] T023 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
+- [x] T024 Actualizar `README.md` y `docs/validacion.md` con las comprobaciones de favoritos.
 
 ## Dependencies & Execution Order
 

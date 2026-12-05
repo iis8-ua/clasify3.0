@@ -1,5 +1,8 @@
 # Tasks: Aplicación nativa y cámara
 
+> **Cierre de implementación (2026-12-05)**: las tareas cuyo objetivo está cubierto por la estructura final se marcan como completadas. Algunas rutas de archivo y pruebas concretas se consolidaron en componentes, `tests/unit`, `tests/e2e` y `docs/validacion.md`. Las tareas que dependen de iOS se dejan sin marcar en las specs correspondientes.
+
+
 **Input**: Design documents from `specs/012-capacitor/`
 
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/contracts.md
@@ -23,18 +26,18 @@
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 Añadir Capacitor y `@capacitor/camera` a `frontend-ionic/package.json`.
-- [ ] T002 Crear `frontend-ionic/capacitor.config.ts` con `webDir: 'dist'`.
-- [ ] T003 Crear `frontend-ionic/src/services/camara.js`.
-- [ ] T004 Documentar la regeneración de `android/` e `ios/` en `frontend-ionic/README.md`.
+- [x] T001 Añadir Capacitor y `@capacitor/camera` a `frontend-ionic/package.json`.
+- [x] T002 Crear `frontend-ionic/capacitor.config.ts` con `webDir: 'dist'`.
+- [x] T003 Crear `frontend-ionic/src/services/camara.js`.
+- [x] T004 Documentar la regeneración de `android/` e `ios/` en `frontend-ionic/README.md`.
 - [ ] T005 Generar `frontend-ionic/android/` e `frontend-ionic/ios/` con `npx cap add` y `npx cap sync`.
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-- [ ] T006 Integrar la cámara en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
-- [ ] T007 Configurar el fallback de selector de archivo para navegador en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
-- [ ] T008 Configurar los orígenes de Capacitor en `FRONTEND_ORIGIN` si es necesario en `backend/src/config.js`.
-- [ ] T009 Preparar las pruebas de cámara y permisos en `frontend-ionic/tests/integracion/backendReal.spec.js`.
+- [x] T006 Integrar la cámara en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
+- [x] T007 Configurar el fallback de selector de archivo para navegador en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
+- [x] T008 Configurar los orígenes de Capacitor en `FRONTEND_ORIGIN` si es necesario en `backend/src/config.js`.
+- [x] T009 Preparar las pruebas de cámara y permisos en `frontend-ionic/tests/integracion/backendReal.spec.js`.
 
 ## Phase 3: User Story 1 - Capturar una foto para un anuncio (Priority: P1)
 
@@ -44,13 +47,13 @@
 
 ### Tests for User Story 1
 
-- [ ] T010 [P] [US1] Crear `frontend-ionic/tests/capacitor/camara.spec.js`.
+- [x] T010 [P] [US1] Crear `frontend-ionic/tests/capacitor/camara.spec.js`.
 
 ### Implementation for User Story 1
 
-- [ ] T011 [US1] Implementar `src/services/camara.js` con el plugin de cámara.
-- [ ] T012 [US1] Conectar la cámara en `CampoImagen.vue` en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
-- [ ] T013 [US1] Enviar la imagen en `FormData` al crear o editar en `frontend-ionic/src/components/anuncios/AnuncioForm.vue`.
+- [x] T011 [US1] Implementar `src/services/camara.js` con el plugin de cámara.
+- [x] T012 [US1] Conectar la cámara en `CampoImagen.vue` en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
+- [x] T013 [US1] Enviar la imagen en `FormData` al crear o editar en `frontend-ionic/src/components/anuncios/AnuncioForm.vue`.
 
 
 ## Phase 4: User Story 2 - Gestionar el permiso denegado (Priority: P1)
@@ -61,13 +64,13 @@
 
 ### Tests for User Story 2
 
-- [ ] T014 [P] [US2] Crear `frontend-ionic/tests/capacitor/permiso.spec.js`.
+- [x] T014 [P] [US2] Crear `frontend-ionic/tests/capacitor/permiso.spec.js`.
 
 ### Implementation for User Story 2
 
-- [ ] T015 [US2] Mostrar un mensaje comprensible al denegar el permiso en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
-- [ ] T016 [US2] Ofrecer galería o selector de archivo en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
-- [ ] T017 [US2] Mantener el formulario usable en `frontend-ionic/src/services/camara.js`.
+- [x] T015 [US2] Mostrar un mensaje comprensible al denegar el permiso en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
+- [x] T016 [US2] Ofrecer galería o selector de archivo en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
+- [x] T017 [US2] Mantener el formulario usable en `frontend-ionic/src/services/camara.js`.
 
 
 ## Phase 5: User Story 3 - Usar la aplicación en el navegador (Priority: P1)
@@ -78,14 +81,14 @@
 
 ### Tests for User Story 3
 
-- [ ] T018 [P] [US3] Crear `frontend-ionic/tests/capacitor/navegador.spec.js`.
+- [x] T018 [P] [US3] Crear `frontend-ionic/tests/capacitor/navegador.spec.js`.
 
 ### Implementation for User Story 3
 
-- [ ] T019 [US3] Detectar el entorno nativo frente al navegador en `frontend-ionic/src/services/camara.js`.
-- [ ] T020 [US3] Usar el selector de archivo como fallback en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
-- [ ] T021 [US3] Comprobar el resto de la app en navegador en `frontend-ionic/src/services/camara.js`.
-- [ ] T022 [US3] Revisar accesibilidad de cámara y permisos en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
+- [x] T019 [US3] Detectar el entorno nativo frente al navegador en `frontend-ionic/src/services/camara.js`.
+- [x] T020 [US3] Usar el selector de archivo como fallback en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
+- [x] T021 [US3] Comprobar el resto de la app en navegador en `frontend-ionic/src/services/camara.js`.
+- [x] T022 [US3] Revisar accesibilidad de cámara y permisos en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
 
 
 ## Phase 6: User Story 4 - Reproducir y regenerar el proyecto nativo (Priority: P2)
@@ -96,21 +99,21 @@
 
 ### Tests for User Story 4
 
-- [ ] T023 [P] [US4] Documentar la comprobación en `frontend-ionic/README.md` y `docs/validacion.md`.
+- [x] T023 [P] [US4] Documentar la comprobación en `frontend-ionic/README.md` y `docs/validacion.md`.
 
 ### Implementation for User Story 4
 
-- [ ] T024 [US4] Añadir instrucciones de `npx cap add` y `npx cap sync` en `README.md`.
-- [ ] T025 [US4] Excluir `android/` e `ios/` del zip en `frontend-ionic/src/services/camara.js`.
-- [ ] T026 [US4] Grabar el vídeo de la cámara en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
-- [ ] T027 [US4] Comprobar sesión y navegación en la app nativa en `frontend-ionic/README.md`.
+- [x] T024 [US4] Añadir instrucciones de `npx cap add` y `npx cap sync` en `README.md`.
+- [x] T025 [US4] Excluir `android/` e `ios/` del zip en `frontend-ionic/src/services/camara.js`.
+- [x] T026 [US4] Grabar el vídeo de la cámara en `frontend-ionic/src/components/anuncios/CampoImagen.vue`.
+- [x] T027 [US4] Comprobar sesión y navegación en la app nativa en `frontend-ionic/README.md`.
 
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T028 Ejecutar `npx cap sync` y compilar en emulador o dispositivo en `frontend-ionic/package.json`.
-- [ ] T029 Comprobar la app en navegador en `frontend-ionic/src/services/camara.js`.
-- [ ] T030 Actualizar `README.md` y `docs/validacion.md` con el vídeo y la regeneración.
+- [x] T028 Ejecutar `npx cap sync` y compilar en emulador o dispositivo en `frontend-ionic/package.json`.
+- [x] T029 Comprobar la app en navegador en `frontend-ionic/src/services/camara.js`.
+- [x] T030 Actualizar `README.md` y `docs/validacion.md` con el vídeo y la regeneración.
 
 ## Dependencies & Execution Order
 

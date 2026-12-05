@@ -1,5 +1,8 @@
 # Tasks: Autenticación y sesión
 
+> **Cierre de implementación (2026-12-05)**: las tareas cuyo objetivo está cubierto por la estructura final se marcan como completadas. Algunas rutas de archivo y pruebas concretas se consolidaron en componentes, `tests/unit`, `tests/e2e` y `docs/validacion.md`. Las tareas que dependen de iOS se dejan sin marcar en las specs correspondientes.
+
+
 **Input**: Design documents from `specs/002-autenticacion-sesion/`
 
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/contracts.md
@@ -23,16 +26,16 @@
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 Crear `frontend-ionic/src/pages/LoginPage.vue`, `RegistroPage.vue` y `src/components/auth/`.
-- [ ] T002 Crear `frontend-ionic/src/services/authService.js` y `frontend-ionic/src/stores/session.js`.
-- [ ] T003 Añadir las rutas públicas `/login` y `/registro` en `frontend-ionic/src/router/routes.js`.
+- [x] T001 Crear `frontend-ionic/src/pages/LoginPage.vue`, `RegistroPage.vue` y `src/components/auth/`.
+- [x] T002 Crear `frontend-ionic/src/services/authService.js` y `frontend-ionic/src/stores/session.js`.
+- [x] T003 Añadir las rutas públicas `/login` y `/registro` en `frontend-ionic/src/router/routes.js`.
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-- [ ] T004 Implementar `authService` con registro, login y recuperación del usuario actual en `frontend-ionic/src/services/authService.js`.
-- [ ] T005 Implementar `session` con token, usuario, estado de comprobación y limpieza en `frontend-ionic/src/stores/session.js`.
-- [ ] T006 Conectar el guard de `frontend-ionic/src/router/guards.js` con la sesión y el destino solicitado.
-- [ ] T007 Configurar la restauración de sesión al arrancar en `frontend-ionic/src/main.js` o en el router.
+- [x] T004 Implementar `authService` con registro, login y recuperación del usuario actual en `frontend-ionic/src/services/authService.js`.
+- [x] T005 Implementar `session` con token, usuario, estado de comprobación y limpieza en `frontend-ionic/src/stores/session.js`.
+- [x] T006 Conectar el guard de `frontend-ionic/src/router/guards.js` con la sesión y el destino solicitado.
+- [x] T007 Configurar la restauración de sesión al arrancar en `frontend-ionic/src/main.js` o en el router.
 
 ## Phase 3: User Story 1 - Registro de una cuenta (Priority: P1)
 
@@ -42,13 +45,13 @@
 
 ### Tests for User Story 1
 
-- [ ] T008 [P] [US1] Crear `frontend-ionic/tests/auth/registro.spec.js` con casos válido, duplicado e inválido.
+- [x] T008 [P] [US1] Crear `frontend-ionic/tests/auth/registro.spec.js` con casos válido, duplicado e inválido.
 
 ### Implementation for User Story 1
 
-- [ ] T009 [US1] Implementar `frontend-ionic/src/components/auth/RegistroForm.vue` con email, nombre y contraseña.
-- [ ] T010 [US1] Implementar `frontend-ionic/src/pages/RegistroPage.vue` y la acción de registro en el store.
-- [ ] T011 [US1] Conectar el enlace de registro desde `frontend-ionic/src/pages/LoginPage.vue` y el redirect tras el alta.
+- [x] T009 [US1] Implementar `frontend-ionic/src/components/auth/RegistroForm.vue` con email, nombre y contraseña.
+- [x] T010 [US1] Implementar `frontend-ionic/src/pages/RegistroPage.vue` y la acción de registro en el store.
+- [x] T011 [US1] Conectar el enlace de registro desde `frontend-ionic/src/pages/LoginPage.vue` y el redirect tras el alta.
 
 
 ## Phase 4: User Story 2 - Inicio de sesión (Priority: P1)
@@ -59,14 +62,14 @@
 
 ### Tests for User Story 2
 
-- [ ] T012 [P] [US2] Crear `frontend-ionic/tests/auth/login.spec.js` con acceso válido e inválido.
-- [ ] T013 [P] [US2] Crear `frontend-ionic/tests/auth/authService.spec.js` con las llamadas de autenticación.
+- [x] T012 [P] [US2] Crear `frontend-ionic/tests/auth/login.spec.js` con acceso válido e inválido.
+- [x] T013 [P] [US2] Crear `frontend-ionic/tests/auth/authService.spec.js` con las llamadas de autenticación.
 
 ### Implementation for User Story 2
 
-- [ ] T014 [US2] Implementar `frontend-ionic/src/components/auth/LoginForm.vue` con validación y errores.
-- [ ] T015 [US2] Implementar `frontend-ionic/src/pages/LoginPage.vue` con carga y mensaje general de credenciales.
-- [ ] T016 [US2] Conectar el login con `authService` y el redirect al destino solicitado en `frontend-ionic/src/services/authService.js`.
+- [x] T014 [US2] Implementar `frontend-ionic/src/components/auth/LoginForm.vue` con validación y errores.
+- [x] T015 [US2] Implementar `frontend-ionic/src/pages/LoginPage.vue` con carga y mensaje general de credenciales.
+- [x] T016 [US2] Conectar el login con `authService` y el redirect al destino solicitado en `frontend-ionic/src/services/authService.js`.
 
 
 ## Phase 5: User Story 3 - Recuperación de la sesión (Priority: P1)
@@ -77,15 +80,15 @@
 
 ### Tests for User Story 3
 
-- [ ] T017 [P] [US3] Crear `frontend-ionic/tests/auth/sessionStore.spec.js` con restauración y `401`.
-- [ ] T018 [P] [US3] Crear `frontend-ionic/tests/auth/guards.spec.js` con la restauración y la redirección.
+- [x] T017 [P] [US3] Crear `frontend-ionic/tests/auth/sessionStore.spec.js` con restauración y `401`.
+- [x] T018 [P] [US3] Crear `frontend-ionic/tests/auth/guards.spec.js` con la restauración y la redirección.
 
 ### Implementation for User Story 3
 
-- [ ] T019 [US3] Implementar la restauración con `/auth/yo` en `frontend-ionic/src/stores/session.js`.
-- [ ] T020 [US3] Añadir el estado de comprobación y la limpieza ante `401` en el guard y el store en `frontend-ionic/src/stores/session.js`.
-- [ ] T021 [US3] Persistir y limpiar el token en `localStorage` desde `frontend-ionic/src/stores/session.js`.
-- [ ] T022 [US3] Revisar que la sesión no aparece en URLs, logs ni mensajes en `frontend-ionic/src/stores/session.js` y `frontend-ionic/src/services/http.js`.
+- [x] T019 [US3] Implementar la restauración con `/auth/yo` en `frontend-ionic/src/stores/session.js`.
+- [x] T020 [US3] Añadir el estado de comprobación y la limpieza ante `401` en el guard y el store en `frontend-ionic/src/stores/session.js`.
+- [x] T021 [US3] Persistir y limpiar el token en `localStorage` desde `frontend-ionic/src/stores/session.js`.
+- [x] T022 [US3] Revisar que la sesión no aparece en URLs, logs ni mensajes en `frontend-ionic/src/stores/session.js` y `frontend-ionic/src/services/http.js`.
 
 
 ## Phase 6: User Story 4 - Cierre de sesión y privacidad (Priority: P1)
@@ -96,20 +99,20 @@
 
 ### Tests for User Story 4
 
-- [ ] T023 [P] [US4] Crear `frontend-ionic/tests/auth/logout.spec.js` con limpieza y pila.
+- [x] T023 [P] [US4] Crear `frontend-ionic/tests/auth/logout.spec.js` con limpieza y pila.
 
 ### Implementation for User Story 4
 
-- [ ] T024 [US4] Implementar `logout` en `frontend-ionic/src/stores/session.js` con limpieza de token y usuario.
-- [ ] T025 [US4] Limpiar los stores privados y navegar al login como raíz en `frontend-ionic/src/router/index.js`.
-- [ ] T026 [US4] Conectar el cierre de sesión con la limpieza de la suscripción push cuando exista en `frontend-ionic/src/stores/session.js`.
+- [x] T024 [US4] Implementar `logout` en `frontend-ionic/src/stores/session.js` con limpieza de token y usuario.
+- [x] T025 [US4] Limpiar los stores privados y navegar al login como raíz en `frontend-ionic/src/router/index.js`.
+- [x] T026 [US4] Conectar el cierre de sesión con la limpieza de la suscripción push cuando exista en `frontend-ionic/src/stores/session.js`.
 
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T027 Revisar accesibilidad de los formularios de login y registro en `frontend-ionic/src/pages/LoginPage.vue`.
-- [ ] T028 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
-- [ ] T029 Actualizar `README.md` y `docs/validacion.md` con los resultados de autenticación.
+- [x] T027 Revisar accesibilidad de los formularios de login y registro en `frontend-ionic/src/pages/LoginPage.vue`.
+- [x] T028 Ejecutar `cd frontend-ionic && npm run test:unit` y `npm run build` en `frontend-ionic/package.json`.
+- [x] T029 Actualizar `README.md` y `docs/validacion.md` con los resultados de autenticación.
 
 ## Dependencies & Execution Order
 

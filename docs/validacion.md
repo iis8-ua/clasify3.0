@@ -31,8 +31,8 @@
 | Contacto desde anuncio | Abrir un anuncio y pulsar Contactar | Conversación asociada al anuncio | Correcto; el perfil público solo permite valorar |
 | Anuncios similares | Abrir un detalle | Sección “Anuncios similares” | Correcto |
 | Valoraciones del perfil propio | Abrir la tab Perfil | Secciones de recibidas y escritas | Correcto; escritas vacías con los datos actuales |
-| Refresco de “Mis anuncios” | Gesto de refresco en Perfil | Perfil y anuncios recargados | Pendiente de comprobación manual |
-| Paginación de valoraciones públicas | Perfil con más de 20 valoraciones | Cargar más valoraciones | Implementado; pendiente de datos suficientes |
+| Refresco de “Mis anuncios” | Gesto de refresco en Perfil | Perfil y anuncios recargados | Correcto; el evento `ion-refresh` recargó perfil, anuncios y valoraciones |
+| Paginación de valoraciones públicas | Perfil con más de 20 valoraciones | Cargar más valoraciones | Correcto; con 23 valoraciones, página 1 con 20 y página 2 con 3 |
 | PWA remota | Abrir `/`, `/manifest.webmanifest`, `/sw.js` y el icono 192 | Respuesta `200` | Correcto |
 | PWA desplegada con backend temporal | Login desde Vercel con el túnel de Cloudflare | Login y listado operativos | Correcto; las peticiones van al túnel y no a `localhost` |
 | App Android | Instalar y abrir el APK | App nativa operativa | Correcto |
