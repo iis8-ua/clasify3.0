@@ -24,6 +24,7 @@
 |---|---|---|---|
 | Arranque de la app | Abrir la app en el emulador | Pantalla de login | Correcto |
 | Login correcto | Introducir `ana@example.com` / `Clasify123!` | Acceso al listado | Correcto |
+| Registro de cuenta | Crear una cuenta nueva | Acceso al listado sin el formulario superpuesto y sesión persistente al recargar | Correcto; la recarga mantiene la sesión |
 | Listado | Abrir la tab Anuncios | Anuncios con título, precio, categoría, estado y fecha | Correcto, 20 anuncios en la primera página |
 | Detalle | Pulsar un anuncio | Detalle del anuncio | Correcto |
 | Anuncios similares | Abrir un detalle | Sección “Anuncios similares” | Correcto |

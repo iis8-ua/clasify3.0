@@ -180,6 +180,7 @@ páginas. Dos anuncios están vendidos.
 | Frontend `npm run test:unit` | 3 archivos, 7 pruebas correctas |
 | Frontend `npm run build` | Correcto; PWA con 15 recursos precacheados |
 | Android `npx cap run android` | Build e instalación correctos en emulador |
+| Registro y recarga de sesión | Registro correcto, sin formulario superpuesto; la recarga mantiene la sesión |
 | Recorrido completo en emulador | Login, creación, localización, detalle, edición, eliminación y logout correctos; el login aparece sin recargar |
 | Cámara en emulador | Permiso denegado con aviso y fallback; captura y subida de foto correctas |
 | PWA desplegada con túnel | Login, listado y PWA operativos contra el backend temporal; peticiones al túnel y no a `localhost` |

@@ -68,14 +68,12 @@ import {
   IonPage,
   IonText,
   IonTitle,
-  IonToolbar,
-  useIonRouter
+  IonToolbar
 } from '@ionic/vue'
 import { useSessionStore } from '../stores/session'
 
 const session = useSessionStore()
 const router = useRouter()
-const ionRouter = useIonRouter()
 const nombre = ref('')
 const email = ref('')
 const password = ref('')
@@ -99,7 +97,7 @@ async function registrar() {
   cargando.value = true
   try {
     await session.registrar({ nombre: nombre.value.trim(), email: email.value.trim(), password: password.value })
-    ionRouter.push('/tabs/anuncios', 'root', 'replace')
+    window.location.replace('/tabs/anuncios')
   } catch (excepcion) {
     error.value = excepcion?.mensaje ?? 'No se ha podido crear la cuenta.'
   } finally {

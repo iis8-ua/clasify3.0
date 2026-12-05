@@ -23,7 +23,6 @@ import '@ionic/vue/css/palettes/dark.class.css'
 import './theme/variables.css'
 
 const pinia = createPinia()
-const app = createApp(App).use(IonicVue).use(pinia).use(router)
 const session = useSessionStore(pinia)
 useTemaStore(pinia).aplicar()
 
@@ -43,6 +42,7 @@ configurarHttp({
 })
 
 session.restaurarSesion().finally(() => {
+  const app = createApp(App).use(IonicVue).use(pinia).use(router)
   router.isReady().then(() => {
     app.mount('#app')
   })
