@@ -24,11 +24,11 @@
           </div>
 
           <div class="acciones">
-            <ion-button expand="block" :disabled="!anuncios.length" @click="contactar">Contactar</ion-button>
             <ion-button expand="block" fill="outline" @click="mostrarValoracion = !mostrarValoracion">
               {{ mostrarValoracion ? 'Cancelar valoración' : 'Valorar' }}
             </ion-button>
           </div>
+          <p class="detalle">Para contactar, abre uno de sus anuncios.</p>
 
           <div v-if="mostrarValoracion" class="valoracion-form">
             <ion-list>
@@ -89,18 +89,6 @@
     </ion-content>
 
     <ion-alert
-      :is-open="alertaContacto.abierta"
-      header="Contactar"
-      message="Escribe un mensaje para iniciar la conversación."
-      :inputs="[{ name: 'texto', type: 'textarea', placeholder: 'Hola, me interesa tu anuncio.' }]"
-      :buttons="[
-        { text: 'Cancelar', role: 'cancel' },
-        { text: 'Enviar', handler: (datos) => enviarContacto(datos.texto) }
-      ]"
-      @did-dismiss="alertaContacto.abierta = false"
-    />
-
-    <ion-alert
       :is-open="alertaEliminar.abierta"
       header="Eliminar valoración"
       message="¿Quieres eliminar tu valoración?"
@@ -142,7 +130,6 @@ import {
 } from '@ionic/vue'
 import AnuncioCard from '../components/AnuncioCard.vue'
 import StatePanel from '../components/StatePanel.vue'
-import { mensajesService } from '../services/mensajesService'
 import { perfilPublicoService } from '../services/perfilPublicoService'
 import { valoracionesService } from '../services/valoracionesService'
 import { useCategoriasStore } from '../stores/categorias'
@@ -171,7 +158,6 @@ const mostrarValoracion = ref(false)
 const puntuacion = ref(5)
 const comentario = ref('')
 const guardandoValoracion = ref(false)
-const alertaContacto = reactive({ abierta: false })
 const alertaEliminar = reactive({ abierta: false, id: null })
 const toast = reactive({ abierto: false, mensaje: '', color: 'success' })
 
@@ -261,21 +247,6 @@ async function cargarMasValoraciones(evento) {
 
 function abrirAnuncio(id) {
   router.push(`/tabs/anuncios/${id}`)
-}
-
-function contactar() {
-  if (!anuncios.value.length) return
-  alertaContacto.abierta = true
-}
-
-async function enviarContacto(texto) {
-  if (!texto?.trim() || !anuncios.value.length) return
-  try {
-    const respuesta = await mensajesService.iniciar(anuncios.value[0].id, texto.trim())
-    router.push(`/tabs/mensajes/${respuesta.conversacion?.id ?? respuesta.id}`)
-  } catch (error) {
-    mostrarToast(error?.mensaje ?? 'No se ha podido iniciar la conversación.', 'danger')
-  }
 }
 
 async function guardarValoracion() {

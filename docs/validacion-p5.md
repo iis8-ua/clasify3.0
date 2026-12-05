@@ -27,6 +27,7 @@
 | Registro de cuenta | Crear una cuenta nueva | Acceso al listado sin el formulario superpuesto y sesión persistente al recargar | Correcto; la recarga mantiene la sesión |
 | Listado | Abrir la tab Anuncios | Anuncios con título, precio, categoría, estado y fecha | Correcto, 20 anuncios en la primera página |
 | Detalle | Pulsar un anuncio | Detalle del anuncio | Correcto |
+| Contacto desde anuncio | Abrir un anuncio y pulsar Contactar | Conversación asociada al anuncio | Correcto; el perfil público solo permite valorar |
 | Anuncios similares | Abrir un detalle | Sección “Anuncios similares” | Correcto |
 | Valoraciones del perfil propio | Abrir la tab Perfil | Secciones de recibidas y escritas | Correcto; escritas vacías con los datos actuales |
 | Refresco de “Mis anuncios” | Gesto de refresco en Perfil | Perfil y anuncios recargados | Pendiente de comprobación manual |

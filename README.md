@@ -165,7 +165,7 @@ páginas. Dos anuncios están vendidos.
 - Subida de imagen y cámara en la app nativa.
 - Favoritos con tab propia, alta/baja y confirmación.
 - Perfil propio, edición, cambio de contraseña y “Mis anuncios”.
-- Mensajería: bandeja, hilo y envío de mensajes.
+- Mensajería: bandeja, hilo y envío de mensajes. El contacto se inicia desde el detalle del anuncio.
 - Perfil público, anuncios y valoraciones.
 - Tema claro/oscuro.
 - PWA instalable, service worker, aviso de actualización y mensaje sin conexión.
