@@ -80,6 +80,9 @@
                 </ion-button>
               </ion-item>
             </ion-list>
+            <ion-infinite-scroll :disabled="!hayMasValoraciones" @ion-infinite="cargarMasValoraciones">
+              <ion-infinite-scroll-content loading-text="Cargando más valoraciones…" />
+            </ion-infinite-scroll>
           </StatePanel>
         </div>
       </StatePanel>
@@ -161,6 +164,9 @@ const paginasAnuncios = ref(0)
 const valoraciones = ref([])
 const estadoValoraciones = ref('loading')
 const errorValoraciones = ref('')
+const paginaValoraciones = ref(1)
+const paginasValoraciones = ref(0)
+const cargandoValoraciones = ref(false)
 const mostrarValoracion = ref(false)
 const puntuacion = ref(5)
 const comentario = ref('')
@@ -176,6 +182,7 @@ const fechaAlta = computed(() => {
   return Number.isNaN(fecha.getTime()) ? '—' : new Intl.DateTimeFormat('es-ES').format(fecha)
 })
 const hayMasAnuncios = computed(() => paginaAnuncios.value < paginasAnuncios.value)
+const hayMasValoraciones = computed(() => paginaValoraciones.value < paginasValoraciones.value)
 
 onIonViewWillEnter(() => {
   categorias.cargar()
@@ -188,7 +195,7 @@ async function cargar() {
   try {
     perfil.value = await perfilPublicoService.perfil(route.params.id)
     estadoPerfil.value = 'success'
-    await Promise.all([cargarAnuncios(1, true), cargarValoraciones()])
+    await Promise.all([cargarAnuncios(1, true), cargarValoraciones(1, true)])
   } catch (error) {
     estadoPerfil.value = error?.estado === 404 ? 'empty' : 'error'
     errorPerfil.value = error?.mensaje ?? 'No se ha podido cargar el perfil.'
@@ -217,15 +224,39 @@ async function cargarMasAnuncios(evento) {
   evento.target.complete()
 }
 
-async function cargarValoraciones() {
+async function cargarValoraciones(numero = 1, reemplazar = true) {
+  if (cargandoValoraciones.value) return
+  cargandoValoraciones.value = true
+  if (reemplazar) {
+    estadoValoraciones.value = 'loading'
+    errorValoraciones.value = ''
+  }
   try {
-    const respuesta = await perfilPublicoService.valoraciones(route.params.id, { pagina: 1, limite: 20 })
-    valoraciones.value = respuesta.datos
+    const respuesta = await perfilPublicoService.valoraciones(route.params.id, {
+      pagina: numero,
+      limite: 20
+    })
+    valoraciones.value = reemplazar ? respuesta.datos : [...valoraciones.value, ...respuesta.datos]
+    paginaValoraciones.value = respuesta.paginacion.pagina
+    paginasValoraciones.value = respuesta.paginacion.paginas
     estadoValoraciones.value = valoraciones.value.length > 0 ? 'success' : 'empty'
   } catch (error) {
-    estadoValoraciones.value = 'error'
-    errorValoraciones.value = error?.mensaje ?? 'No se han podido cargar las valoraciones.'
+    if (reemplazar) {
+      estadoValoraciones.value = 'error'
+      errorValoraciones.value = error?.mensaje ?? 'No se han podido cargar las valoraciones.'
+    }
+  } finally {
+    cargandoValoraciones.value = false
   }
+}
+
+async function cargarMasValoraciones(evento) {
+  if (!hayMasValoraciones.value) {
+    evento.target.complete()
+    return
+  }
+  await cargarValoraciones(paginaValoraciones.value + 1, false)
+  evento.target.complete()
 }
 
 function abrirAnuncio(id) {
