@@ -1,0 +1,37 @@
+# Enunciado local
+Practica5.html
+Practica5_files/
+
+# Dependencias y artefactos
+node_modules/
+dist/
+build/
+coverage/
+dev-dist/
+.vite/
+*.log
+*.tsbuildinfo
+test-results/
+playwright-report/
+cypress/videos/
+cypress/screenshots/
+
+# Variables de entorno (la plantilla sí se versiona)
+.env
+.env.*
+!.env.example
+
+# Uploads de usuarios
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Capacitor: proyectos nativos regenerables
+frontend-ionic/android/
+frontend-ionic/ios/
+frontend-ionic/.capacitor/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
