@@ -1,0 +1,203 @@
+/* For information on how to create your own theme, please refer to:
+http://ionicframework.com/docs/theming/ */
+
+.auth-content {
+  --background: var(--ion-background-color);
+}
+
+.auth-card {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.auth-card h1 {
+  margin-bottom: 4px;
+}
+
+.auth-card p {
+  color: var(--ion-color-medium);
+}
+
+.state-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.state-panel--error {
+  color: var(--ion-color-danger);
+}
+
+.sin-conexion {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  z-index: 1000;
+  padding: 8px 16px;
+  background: var(--ion-color-warning);
+  color: var(--ion-color-warning-contrast);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.sin-imagen,
+.detalle-sin-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  background: var(--ion-color-light);
+  color: var(--ion-color-medium);
+}
+
+.detalle-imagen {
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+}
+
+.detalle .precio {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+}
+
+.fila-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fila-titulo h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.descripcion {
+  white-space: pre-wrap;
+}
+
+.acciones {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ion-color-medium);
+  font-size: 0.85rem;
+}
+
+.perfil,
+.perfil-publico {
+  padding-bottom: 32px;
+}
+
+.cabecera-perfil {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px;
+}
+
+.cabecera-perfil h1 {
+  margin: 0 0 4px;
+}
+
+.cabecera-perfil .detalle {
+  margin: 2px 0;
+  color: var(--ion-color-medium);
+}
+
+.avatar-texto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.hilo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.mensaje {
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--ion-color-light);
+}
+
+.mensaje.propio {
+  align-self: flex-end;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+}
+
+.mensaje p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.mensaje small {
+  opacity: 0.7;
+  font-size: 0.7rem;
+}
+
+.envio {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  padding: 8px;
+}
+
+.envio ion-textarea {
+  flex: 1;
+}
+
+.valoracion-form {
+  margin: 16px 0;
+}
+
+.campo-imagen {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0;
+}
+
+.previsualizacion img {
+  max-height: 180px;
+  object-fit: cover;
+}
+
+.input-oculto {
+  display: none;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aviso {
+  color: var(--ion-color-medium);
+  font-size: 0.9rem;
+}
